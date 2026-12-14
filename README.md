@@ -1,6 +1,6 @@
 # hero-ai-contract
 
-Playing Heroes Have Souls? [Open the player guide](docs/player-guide.md).
+Playing Heroes Have Souls? [Open the player guide](docs/guides/).
 
 Kotlin Multiplatform shared contracts (DTOs + JSON schema) between game bridge, AI server and dashboard.
 
