@@ -1,6 +1,6 @@
 # Hero AI Suite — Documentation Index
 
-[Explore shipped gameplay and HTTP flows in the v1.0.0 Feature Map](architecture/feature-map-v1.0.0.md).
+Playing Heroes Have Souls? [Open the Player Guide](player-guide.md) or [explore shipped gameplay and HTTP flows in the Feature Map](architecture/feature-map.md).
 
 Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-server`, `hero-ai-dashboard`, and the Hero AI wire of `game-bridge`).
 
@@ -12,11 +12,13 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 |---|---|---|
 | 1 | Why does HVTK Lab exist & how do PRs/Issues work? | [`hvtk-lab/.github`](https://github.com/hvtk-lab/.github) (`CONSTITUTION.md`, `WORKFLOW.md`) |
 | 2 | What must an agent know before editing this repo? | `<repo>/AGENTS.md` |
-| 3 | How is the Hero AI system structured end-to-end? | [`architecture/system-overview.md`](./architecture/system-overview.md) |
-| 4 | What is on the wire (DTOs & golden fixtures)? | `hero-ai-contract` Kotlin modules + exported JSON fixtures |
-| 5 | Why was a single technical decision made? | [`engineering/adr/`](./engineering/adr/) |
-| 6 | How is a specific subsystem designed technically? | [`engineering/technical-designs/`](./engineering/technical-designs/) |
-| 7 | What are we building now / next? | GitHub Issues in `hero-ai-contract` (cross-repo) or each repo |
+| 3 | How do I play and configure Heroes Have Souls? | [`player-guide.md`](./player-guide.md) |
+| 4 | How is the Hero AI system structured end-to-end? | [`architecture/system-overview.md`](./architecture/system-overview.md) |
+| 5 | What actually shipped in gameplay and HTTP flows? | [`architecture/feature-map.md`](./architecture/feature-map.md) |
+| 6 | What is on the wire (DTOs & golden fixtures)? | `hero-ai-contract` Kotlin modules + exported JSON fixtures |
+| 7 | Why was a single technical decision made? | [`engineering/adr/`](./engineering/adr/) |
+| 8 | How is a specific subsystem designed technically? | [`engineering/technical-designs/`](./engineering/technical-designs/) |
+| 9 | What are we building now / next? | GitHub Issues in `hero-ai-contract` (cross-repo) or each repo |
 
 ## 1. Repositories in the Hero AI Suite
 
