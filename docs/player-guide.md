@@ -4,7 +4,7 @@
 
 Try following two officers in the same city. Check their relationship today, spend a few weeks traveling, then open the Journal. Who paid a visit? Did they part on good terms?
 
-Open a question for the rules and a quick experiment. Expand **Technical details** inside it for the code and a way to check the result. See the [Feature Map](../architecture/feature-map-v1.0.0.md) for the full system.
+Open a question for the rules and a quick experiment. Expand **Technical details** inside it for the code and a way to check the result. See the [Feature Map](architecture/feature-map.md) for the full system.
 
 <details>
 <summary><strong>01 · How do I know my campaign is connected?</strong></summary>
@@ -23,7 +23,7 @@ The mod starts automatically. You can close the window and keep playing while of
 - **API** `GET /ready`, then `POST /api/v1/session/sync`. Inspect `GET /api/v1/status` separately.
 - **Processing** Sidecar.Host starts or reuses the local server. `BridgeConnection.Pump` syncs the campaign through `SessionService.syncSession`.
 - **Verify** Check the application identity and protocol first. After loading, confirm that the active campaign matches the save. Readiness alone only confirms that the service can respond.
-- **Source** [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [SessionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#one-trip-through-the-system)
+- **Source** [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [SessionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) | [Feature Map](architecture/feature-map.md#one-trip-through-the-system)
 
 </details>
 
@@ -44,7 +44,7 @@ By default, rounds happen every seven days. If you travel from day 100 to day 11
 - **API** `POST /api/v1/events/batch` with `day_tick`.
 - **Processing** `Plugin.CollectSnapshot` sends the roster. `EventIngestionService.handleDayTick` uses `DailySocialProcessor.scheduledGameDays` to catch up on at most eight rounds.
 - **Verify** With day 100 as the last round and a single jump to 117, entries for 107 and 114 were both recorded at 117. In a test campaign, rewinding to 110 should remove both from the active timeline, including the entry dated 107.
-- **Source** [Plugin](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/Plugin.cs) | [EventIngestionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/EventIngestionService.kt) | [DailySocialProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/DailySocialProcessor.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#one-trip-through-the-system)
+- **Source** [Plugin](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/Plugin.cs) | [EventIngestionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/EventIngestionService.kt) | [DailySocialProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/DailySocialProcessor.kt) | [Feature Map](architecture/feature-map.md#one-trip-through-the-system)
 
 </details>
 
@@ -65,7 +65,7 @@ After more than 372 days without contact, monthly checks can start reducing posi
 - **API** `POST /api/v1/events/batch` with `day_tick`.
 - **Processing** `MonthlyDecayProcessor` checks inactivity when the month changes. `FriendshipStageUpdater` reclassifies ordinary friendships.
 - **Verify** Compare 600 and 599 points. The stages are close friend and friend. Repeat with a sworn pair and confirm that the special bond survives.
-- **Source** [MonthlyDecayProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/MonthlyDecayProcessor.kt) | [FriendshipStageUpdater](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/FriendshipStageUpdater.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#rules-that-affect-what-the-player-sees)
+- **Source** [MonthlyDecayProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/MonthlyDecayProcessor.kt) | [FriendshipStageUpdater](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/FriendshipStageUpdater.kt) | [Feature Map](architecture/feature-map.md#rules-that-affect-what-the-player-sees)
 
 </details>
 
@@ -84,7 +84,7 @@ Yes. Officers who fight together in a tactical battle can build trust. Victory g
 - **API** `POST /api/v1/events/batch` with `battle_ended`.
 - **Processing** `EventIngestionService.handleBattleEnded` passes participants to `BattleBondProcessor`. Each pair is counted once.
 - **Verify** With three distinct participants, check three pairs. Compare victory and defeat with the same roster.
-- **Source** [EventIngestionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/EventIngestionService.kt) | [BattleBondProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/BattleBondProcessor.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#rules-that-affect-what-the-player-sees)
+- **Source** [EventIngestionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/EventIngestionService.kt) | [BattleBondProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/BattleBondProcessor.kt) | [Feature Map](architecture/feature-map.md#rules-that-affect-what-the-player-sees)
 
 </details>
 
@@ -116,7 +116,7 @@ Meeting every requirement still leaves room for chance. When an officer approach
 - **API** `POST /api/v1/events/batch` with `day_tick`. A response uses `player_decision` on the same endpoint.
 - **Processing** `MonthlyMajorEventsProcessor` evaluates romance before `tryEvaluateSwornBrotherhood`. A player prompt waits for `SocialSession.SubmitChoice`, then `PlayerDecisionProcessor` handles the answer.
 - **Verify** Isolate the oath checks with an otherwise eligible pair. Compare compatibility 15 and 16 at 1,000 effective points. Check eligibility separately from whether a prompt appears.
-- **Source** [MonthlyMajorEventsProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/MonthlyMajorEventsProcessor.kt) | [SocialSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/SocialSession.cs) | [PlayerDecisionProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/PlayerDecisionProcessor.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#monthly-eligibility)
+- **Source** [MonthlyMajorEventsProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/MonthlyMajorEventsProcessor.kt) | [SocialSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/SocialSession.cs) | [PlayerDecisionProcessor](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/PlayerDecisionProcessor.kt) | [Feature Map](architecture/feature-map.md#monthly-eligibility)
 
 </details>
 
@@ -139,7 +139,7 @@ Use the language button to switch between English, 简体中文, 繁體中文, �
 - **API** `GET /api/v1/social/journal` for all officers or one officer. `POST /api/v1/social/journal` for a group of participant IDs.
 - **Processing** `SocialSession.ReadMetrics` calls `NativeMetrics.Read` in game. `SocialSession.ReadJournal` calls `BridgeConnection.ReadJournal` with the campaign and session epoch.
 - **Verify** Compare scores at the same instant. Confirm the group request contains the intended IDs and that clearing the filter restores the full list.
-- **Source** [SocialSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/SocialSession.cs) | [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [BridgeHttpClient](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeHttpClient.cs) | [Feature Map](../architecture/feature-map-v1.0.0.md#http-and-game-boundaries)
+- **Source** [SocialSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/SocialSession.cs) | [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [BridgeHttpClient](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeHttpClient.cs) | [Feature Map](architecture/feature-map.md#http-and-game-boundaries)
 
 </details>
 
@@ -167,7 +167,7 @@ Open **F10 → Heroes Have Souls** in TKManager. Changes apply to upcoming round
 - **API** `PUT /api/v1/social/settings` sends changes. Use `GET /api/v1/social/settings` to inspect them.
 - **Processing** `Plugin.BindSimulationSettings` persists preferences in BepInEx. `BridgeConnection.SyncSettings` sends them before simulation batches and on reconnect. `SocialSettingsStore` keeps them in memory.
 - **Verify** Set a three-day interval in a test campaign. From a fresh round, advance six days and check for two scheduled rounds. After restarting and reconnecting, read the settings again.
-- **Source** [Plugin](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/Plugin.cs) | [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [SocialSettings](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/SocialSettings.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#http-and-game-boundaries)
+- **Source** [Plugin](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/Plugin.cs) | [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [SocialSettings](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/SocialSettings.kt) | [Feature Map](architecture/feature-map.md#http-and-game-boundaries)
 
 </details>
 
@@ -189,7 +189,7 @@ Open **F10 → Heroes Have Souls** in TKManager. Changes apply to upcoming round
 - **API** `GET /api/v1/commands` retrieves pending work. `POST /api/v1/commands/ack` confirms applied commands.
 - **Processing** `BridgeConnection.Pump` updates `WorldSession`. The plugin handles score adjustments, bond changes and notifications. Player choices wait for a response.
 - **Verify** Check that `ApplyMetrics` targets a player and an NPC. Only `SWORN_SIBLING` and `SPOUSE` reach the native bond writer in `ApplyRelation`. On an acknowledgement retry, check that scores change only once.
-- **Source** [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [WorldSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/WorldSession.cs) | [Plugin](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/Plugin.cs) | [CommandQueueService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/CommandQueueService.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#http-and-game-boundaries)
+- **Source** [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [WorldSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/WorldSession.cs) | [Plugin](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/Plugin.cs) | [CommandQueueService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/CommandQueueService.kt) | [Feature Map](architecture/feature-map.md#http-and-game-boundaries)
 
 </details>
 
@@ -214,7 +214,7 @@ Open **F10 → Heroes Have Souls** in TKManager. Changes apply to upcoming round
 - **API** Compare `GET /ready`, `GET /api/v1/status` and `GET /api/v1/social/journal` for the synced session.
 - **Processing** `SocialSession.CanPresent` checks whether the window can appear. The Journal also needs an active session and a successful server request.
 - **Verify** Distinguish a successful empty result from a failed request. After loading an earlier save, confirm the session belongs to that campaign before comparing dates.
-- **Source** [SocialSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/SocialSession.cs) | [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [SessionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) | [Feature Map](../architecture/feature-map-v1.0.0.md#verification-paths)
+- **Source** [SocialSession](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Plugin/SocialSession.cs) | [BridgeConnection](https://github.com/hvtk-lab/game-bridge/blob/v1.0.0/src/Hvtk.Bridge.Core/BridgeConnection.cs) | [SessionService](https://github.com/hvtk-lab/hero-ai-server/blob/v1.0.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) | [Feature Map](architecture/feature-map.md#verification-paths)
 
 </details>
 

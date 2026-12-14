@@ -1,6 +1,6 @@
 # Hero AI — System Overview
 
-[Explore shipped gameplay and HTTP flows in the v1.0.0 Feature Map](feature-map-v1.0.0.md).
+[Explore shipped gameplay and HTTP flows in the Feature Map](feature-map.md).
 
 ## 1. High-Level Topology
 
