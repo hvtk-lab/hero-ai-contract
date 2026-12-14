@@ -1,5 +1,7 @@
 # Hero AI Suite — Documentation Index
 
+[Explore shipped gameplay and HTTP flows in the v1.0.0 Feature Map](architecture/feature-map-v1.0.0.md).
+
 Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-server`, `hero-ai-dashboard`, and the Hero AI wire of `game-bridge`).
 
 *Organization-wide Constitution, Workflow, and PR template live in [`hvtk-lab/.github`](https://github.com/hvtk-lab/.github).*

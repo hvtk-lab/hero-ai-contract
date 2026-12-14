@@ -1,5 +1,7 @@
 # Hero AI — System Overview
 
+[Explore shipped gameplay and HTTP flows in the v1.0.0 Feature Map](feature-map-v1.0.0.md).
+
 ## 1. High-Level Topology
 
 The Hero AI Suite separates in-game Unity IL2CPP hooks from business logic, persistence, and UI:
