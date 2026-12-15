@@ -1273,6 +1273,7 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationMetric
 
 public final class io/github/hvtklab/heroai/contract/social/model/RelationType : java/lang/Enum {
 	public static final field ACQUAINTED Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field BROTHER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field CHILDREN Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/RelationType$Companion;
 	public static final field FATHER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
@@ -1281,7 +1282,7 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationType :
 	public static final field LOVER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field MOTHER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field RELATIVE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
-	public static final field SIBLING Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field SISTER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field SPOUSE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field STRANGER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field SWORN_SIBLING Lio/github/hvtklab/heroai/contract/social/model/RelationType;

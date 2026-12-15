@@ -4,16 +4,17 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class RelationType {
+    HOSTILE,
     STRANGER,
     ACQUAINTED,
     FRIEND,
-    HOSTILE,
+    RELATIVE,
+    BROTHER,
+    SISTER,
+    CHILDREN,
+    FATHER,
+    MOTHER,
     SWORN_SIBLING,
     LOVER,
     SPOUSE,
-    FATHER,
-    MOTHER,
-    CHILDREN,
-    SIBLING,
-    RELATIVE,
 }
