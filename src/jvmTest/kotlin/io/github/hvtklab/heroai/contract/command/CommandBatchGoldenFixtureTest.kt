@@ -70,7 +70,7 @@ class CommandBatchGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "command-batch-response.json",
+            fileName = "server-command-batch-response.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<ServerCommandBatchResponse>(it) },
@@ -88,7 +88,7 @@ class CommandBatchGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "command-ack-request.json",
+            fileName = "bridge-ack-commands-request.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<BridgeAckCommandsRequest>(it) },

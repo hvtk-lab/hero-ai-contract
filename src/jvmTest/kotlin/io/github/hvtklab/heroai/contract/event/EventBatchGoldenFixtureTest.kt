@@ -69,7 +69,7 @@ class EventBatchGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "event-batch-request.json",
+            fileName = "bridge-send-events-request.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<BridgeSendEventsRequest>(it) },
@@ -85,7 +85,7 @@ class EventBatchGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "event-batch-ack-response.json",
+            fileName = "server-event-ack-response.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<ServerEventAckResponse>(it) },

@@ -22,7 +22,7 @@
                         "gratitude": 0,
                         "approval": 0
                     },
-                    "playerRelation": "SWORN_SIBLING",
+                    "playerRelation": "SWORN_BOND",
                     "gender": "MALE",
                     "age": 30,
                     "traits": [
@@ -40,7 +40,7 @@
                     "isCivil": false,
                     "merit": 14500,
                     "nativeRelations": {
-                        "hero_liubei": "SWORN_SIBLING"
+                        "hero_liubei": "SWORN_BOND"
                     },
                     "historicalAffinity": {
                         "hero_liubei": 8
