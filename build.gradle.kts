@@ -11,7 +11,7 @@ val contractVersion: String = providers.gradleProperty("version").orNull
     ?.takeIf { it != "unspecified" }
     ?: "0.1.0-SNAPSHOT"
 
-group = "io.github.hvtklab.heroai.contract"
+group = "io.github.hvtklab.heroai"
 version = contractVersion
 
 kotlin {

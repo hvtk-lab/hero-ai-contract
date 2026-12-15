@@ -21,8 +21,7 @@ Use `vX.Y.Z` for stable releases or append `-alpha01`, `-beta01` or `-rc01`
 versions as prereleases. Artifact versions omit the leading `v`.
 
 Use `https://maven.pkg.github.com/hvtk-lab/hero-ai-contract` with package read
-access for group `io.github.hvtklab.heroai.contract`. Request the same version
-of `common`, `bridge` and `dashboard`. The publishing workflow uses its job token.
+access for group `io.github.hvtklab.heroai` and artifact `contract`. The publishing workflow uses its job token.
 
 Verify fixtures against the release tag and reviewed commit before extraction.
 
