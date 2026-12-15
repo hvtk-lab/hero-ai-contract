@@ -14,6 +14,5 @@ enum class RelationType {
     PARENT,
     CHILD,
     SIBLING,
-    RIVAL,
     HOSTILE,
 }

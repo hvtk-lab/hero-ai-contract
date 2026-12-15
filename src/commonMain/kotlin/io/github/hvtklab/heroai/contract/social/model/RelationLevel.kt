@@ -8,9 +8,9 @@ enum class RelationLevel(val tier: Int) {
     GRUDGE(-2),
     AT_ODDS(-1),
     UNACQUAINTED(0),
-    ACQUAINTANCE(1),
+    ACQUAINTED(1),
     FRIEND(2),
     GOOD_FRIEND(3),
-    CLOSE_FRIEND(4),
+    BEST_FRIEND(4),
     BONDED(5),
 }

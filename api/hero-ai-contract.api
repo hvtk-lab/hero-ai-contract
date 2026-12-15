@@ -1214,11 +1214,11 @@ public final class io/github/hvtklab/heroai/contract/social/model/HeroPair$Compa
 }
 
 public final class io/github/hvtklab/heroai/contract/social/model/RelationLevel : java/lang/Enum {
-	public static final field ACQUAINTANCE Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field ACQUAINTED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field ANTAGONISTIC Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field AT_ODDS Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field BEST_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field BONDED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
-	public static final field CLOSE_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/RelationLevel$Companion;
 	public static final field FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field GOOD_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
@@ -1280,7 +1280,6 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationType :
 	public static final field HOSTILE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field LOVER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field PARENT Lio/github/hvtklab/heroai/contract/social/model/RelationType;
-	public static final field RIVAL Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field SIBLING Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field SPOUSE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field STRANGER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
