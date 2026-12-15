@@ -162,16 +162,16 @@ public final class io/github/hvtklab/heroai/contract/command/ServerCommandBatchR
 
 public final class io/github/hvtklab/heroai/contract/command/SetRelationCommand : io/github/hvtklab/heroai/contract/command/ServerCommand {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/command/SetRelationCommand$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-JMVCCy4 ()Ljava/lang/String;
 	public final fun component2 ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
-	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public final fun copy-Pde72qw (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
-	public static synthetic fun copy-Pde72qw$default (Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public final fun copy-Pde72qw (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/RelationType;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
+	public static synthetic fun copy-Pde72qw$default (Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/RelationType;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getCommandId-JMVCCy4 ()Ljava/lang/String;
 	public final fun getPair ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
-	public final fun getRelationType ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
+	public final fun getRelationType ()Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -881,8 +881,8 @@ public final class io/github/hvtklab/heroai/contract/hero/HeroRef$Companion {
 
 public final class io/github/hvtklab/heroai/contract/hero/HeroSnapshot {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/hero/HeroSnapshot$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-wklxklI ()Ljava/lang/String;
 	public final fun component10 ()Ljava/util/List;
 	public final fun component11 ()Lio/github/hvtklab/heroai/contract/hero/HeroStats;
@@ -896,11 +896,11 @@ public final class io/github/hvtklab/heroai/contract/hero/HeroSnapshot {
 	public final fun component4-uQltG-o ()Ljava/lang/String;
 	public final fun component5-Vhlg96M ()Ljava/lang/String;
 	public final fun component6 ()Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;
-	public final fun component7 ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
+	public final fun component7 ()Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public final fun component8 ()Lio/github/hvtklab/heroai/contract/hero/HeroGender;
 	public final fun component9 ()Ljava/lang/Integer;
-	public final fun copy-5WTOS3g (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;Z)Lio/github/hvtklab/heroai/contract/hero/HeroSnapshot;
-	public static synthetic fun copy-5WTOS3g$default (Lio/github/hvtklab/heroai/contract/hero/HeroSnapshot;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;ZILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/hero/HeroSnapshot;
+	public final fun copy-5WTOS3g (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;Z)Lio/github/hvtklab/heroai/contract/hero/HeroSnapshot;
+	public static synthetic fun copy-5WTOS3g$default (Lio/github/hvtklab/heroai/contract/hero/HeroSnapshot;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/hero/HeroGender;Ljava/lang/Integer;Ljava/util/List;Lio/github/hvtklab/heroai/contract/hero/HeroStats;ZILjava/util/Map;Ljava/util/Map;ZILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/hero/HeroSnapshot;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAge ()Ljava/lang/Integer;
 	public final fun getCityId-uQltG-o ()Ljava/lang/String;
@@ -912,7 +912,7 @@ public final class io/github/hvtklab/heroai/contract/hero/HeroSnapshot {
 	public final fun getName ()Ljava/lang/String;
 	public final fun getNativePlayerMetrics ()Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;
 	public final fun getNativeRelations ()Ljava/util/Map;
-	public final fun getPlayerRelation ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
+	public final fun getPlayerRelation ()Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public final fun getProvinceId-Vhlg96M ()Ljava/lang/String;
 	public final fun getStats ()Lio/github/hvtklab/heroai/contract/hero/HeroStats;
 	public final fun getTraits ()Ljava/util/List;
@@ -1213,47 +1213,24 @@ public final class io/github/hvtklab/heroai/contract/social/model/HeroPair$Compa
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/hvtklab/heroai/contract/social/model/HeroRelationLevel : java/lang/Enum {
-	public static final field ACQUAINTANCE Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field ANTAGONISTIC Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field AT_ODDS Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field BONDED Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field CLOSE_FRIEND Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel$Companion;
-	public static final field FRIEND Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field GOOD_FRIEND Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field GRUDGE Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static final field UNACQUAINTED Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
+public final class io/github/hvtklab/heroai/contract/social/model/RelationLevel : java/lang/Enum {
+	public static final field ACQUAINTANCE Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field ANTAGONISTIC Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field AT_ODDS Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field BONDED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field CLOSE_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/RelationLevel$Companion;
+	public static final field FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field GOOD_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field GRUDGE Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field UNACQUAINTED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getTier ()I
-	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 }
 
-public final class io/github/hvtklab/heroai/contract/social/model/HeroRelationLevel$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class io/github/hvtklab/heroai/contract/social/model/HeroRelationType : java/lang/Enum {
-	public static final field ACQUAINTANCE Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field CHILD Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field CLOSE_FRIEND Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType$Companion;
-	public static final field FRIEND Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field HOSTILE Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field LOVER Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field PARENT Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field RIVAL Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field SIBLING Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field SPOUSE Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field STRANGER Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static final field SWORN_SIBLING Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
-}
-
-public final class io/github/hvtklab/heroai/contract/social/model/HeroRelationType$Companion {
+public final class io/github/hvtklab/heroai/contract/social/model/RelationLevel$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -1294,6 +1271,29 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationMetric
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/social/model/RelationType : java/lang/Enum {
+	public static final field ACQUAINTANCE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field CHILD Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field CLOSE_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/RelationType$Companion;
+	public static final field FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field HOSTILE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field LOVER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field PARENT Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field RIVAL Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field SIBLING Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field SPOUSE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field STRANGER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field SWORN_SIBLING Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/model/RelationType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/hvtklab/heroai/contract/social/overview/SocialOverviewDto {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/overview/SocialOverviewDto$Companion;
 	public fun <init> (Lio/github/hvtklab/heroai/contract/session/ServerStatusDto;Ljava/util/List;Ljava/util/List;)V
@@ -1328,21 +1328,21 @@ public final class io/github/hvtklab/heroai/contract/social/overview/SocialOverv
 
 public final class io/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto$Companion;
-	public fun <init> (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;)V
-	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/hvtklab/heroai/contract/hero/HeroRef;
 	public final fun component2 ()Lio/github/hvtklab/heroai/contract/hero/HeroRef;
-	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public final fun component4 ()Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;
-	public final fun component5 ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public final fun copy (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;)Lio/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto;
-	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto;
+	public final fun component5 ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun copy (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;)Lio/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/model/RelationType;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/overview/SocialRelationshipDto;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHeroA ()Lio/github/hvtklab/heroai/contract/hero/HeroRef;
 	public final fun getHeroB ()Lio/github/hvtklab/heroai/contract/hero/HeroRef;
 	public final fun getMetrics ()Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;
-	public final fun getRelationLevel ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationLevel;
-	public final fun getRelationType ()Lio/github/hvtklab/heroai/contract/social/model/HeroRelationType;
+	public final fun getRelationLevel ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun getRelationType ()Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

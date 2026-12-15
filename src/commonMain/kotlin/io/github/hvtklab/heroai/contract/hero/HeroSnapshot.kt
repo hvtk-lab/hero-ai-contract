@@ -1,7 +1,7 @@
 package io.github.hvtklab.heroai.contract.hero
 
 import io.github.hvtklab.heroai.contract.hero.HeroGender
-import io.github.hvtklab.heroai.contract.social.model.HeroRelationType
+import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.common.id.CityId
 import io.github.hvtklab.heroai.contract.common.id.FactionId
@@ -17,14 +17,14 @@ data class HeroSnapshot(
     val cityId: CityId? = null,
     val provinceId: ProvinceId? = null,
     val nativePlayerMetrics: RelationMetrics = RelationMetrics(),
-    val playerRelation: HeroRelationType = HeroRelationType.STRANGER,
+    val playerRelation: RelationType = RelationType.STRANGER,
     val gender: HeroGender = HeroGender.UNKNOWN,
     val age: Int? = null,
     val traits: List<String> = emptyList(),
     val stats: HeroStats = HeroStats(),
     val isCivil: Boolean = false,
     val merit: Int = 0,
-    val nativeRelations: Map<HeroId, HeroRelationType> = emptyMap(),
+    val nativeRelations: Map<HeroId, RelationType> = emptyMap(),
     val historicalAffinity: Map<HeroId, Int> = emptyMap(),
     val isPlayerCrush: Boolean = false,
 ) {

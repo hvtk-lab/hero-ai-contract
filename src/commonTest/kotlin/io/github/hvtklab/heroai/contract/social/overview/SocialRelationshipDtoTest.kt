@@ -3,8 +3,8 @@ package io.github.hvtklab.heroai.contract.social.overview
 import io.github.hvtklab.heroai.contract.ContractJson
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroRef
-import io.github.hvtklab.heroai.contract.social.model.HeroRelationLevel
-import io.github.hvtklab.heroai.contract.social.model.HeroRelationType
+import io.github.hvtklab.heroai.contract.social.model.RelationLevel
+import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -16,9 +16,9 @@ class SocialRelationshipDtoTest {
         val dto = SocialRelationshipDto(
             heroA = HeroRef(HeroId("hero_caocao"), "Cao Cao"),
             heroB = HeroRef(HeroId("hero_dongzhuo"), "Dong Zhuo"),
-            relationType = HeroRelationType.HOSTILE,
+            relationType = RelationType.HOSTILE,
             metrics = RelationMetrics(favor = -193),
-            relationLevel = HeroRelationLevel.GRUDGE,
+            relationLevel = RelationLevel.GRUDGE,
         )
 
         val encoded = ContractJson.encodeToString(dto)
@@ -39,7 +39,7 @@ class SocialRelationshipDtoTest {
         """.trimIndent()
 
         val decoded = ContractJson.decodeFromString<SocialRelationshipDto>(legacyJson)
-        assertEquals(HeroRelationType.FRIEND, decoded.relationType)
+        assertEquals(RelationType.FRIEND, decoded.relationType)
         assertEquals(320, decoded.metrics.total)
         assertNull(decoded.relationLevel)
     }

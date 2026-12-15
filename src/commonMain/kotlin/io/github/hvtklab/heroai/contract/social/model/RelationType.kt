@@ -3,7 +3,7 @@ package io.github.hvtklab.heroai.contract.social.model
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class HeroRelationType {
+enum class RelationType {
     STRANGER,
     ACQUAINTANCE,
     FRIEND,

@@ -3,7 +3,7 @@ package io.github.hvtklab.heroai.contract.social.model
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class HeroRelationLevel(val tier: Int) {
+enum class RelationLevel(val tier: Int) {
     ANTAGONISTIC(-3),
     GRUDGE(-2),
     AT_ODDS(-1),
