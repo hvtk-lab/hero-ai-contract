@@ -35,7 +35,7 @@ class CommandBatchGoldenFixtureTest {
                 SetRelationCommand(
                     commandId = CommandId("cmd_002"),
                     pair = HeroPair.of(HeroId("hero_liubei"), HeroId("hero_guanyu")),
-                    relationType = RelationType.SWORN_SIBLING,
+                    relationType = RelationType.SWORN_BOND,
                 ),
                 ShowNotificationCommand(
                     commandId = CommandId("cmd_003"),
