@@ -41,7 +41,7 @@ class SessionSyncGoldenFixtureTest {
 
     @Test
     fun sessionSyncResponseMatchesGoldenFixture() {
-        val sample = SessionSyncResponse(
+        val sample = ServerSyncSessionResponse(
             campaignKey = CampaignKey("a1b2c3d4e5f60708"),
             rewoundFromDay = 68580,
             serverVersion = "0.1.0",
@@ -49,10 +49,10 @@ class SessionSyncGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "session-sync-response.json",
+            fileName = "server-sync-session-response.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
-            decode = { ContractJsonPretty.decodeFromString<SessionSyncResponse>(it) },
+            decode = { ContractJsonPretty.decodeFromString<ServerSyncSessionResponse>(it) },
         )
     }
 }
