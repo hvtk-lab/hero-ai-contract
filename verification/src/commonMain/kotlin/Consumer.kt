@@ -1,6 +1,6 @@
-import io.github.hvtklab.heroai.contract.bridge.session.SessionSyncResponse
 import io.github.hvtklab.heroai.contract.common.GameDate
-import io.github.hvtklab.heroai.contract.dashboard.ServerStatusDto
+import io.github.hvtklab.heroai.contract.session.ServerStatusDto
+import io.github.hvtklab.heroai.contract.session.SessionSyncResponse
 
-// GameDate must be available transitively through the published modules.
+// Verify all feature packages resolve through the single published contract artifact.
 data class Consumer(val session: SessionSyncResponse, val date: GameDate, val status: ServerStatusDto)

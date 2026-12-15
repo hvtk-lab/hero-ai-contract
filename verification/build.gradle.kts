@@ -11,7 +11,6 @@ kotlin {
     jvm()
     wasmJs { browser() }
     sourceSets.commonMain.dependencies {
-        implementation("io.github.hvtklab.heroai.contract:bridge:$contractVersion")
-        implementation("io.github.hvtklab.heroai.contract:dashboard:$contractVersion")
+        implementation("io.github.hvtklab.heroai.contract:hero-ai-contract:$contractVersion")
     }
 }
