@@ -4,7 +4,7 @@ dependencyResolutionManagement {
     repositories {
         exclusiveContent {
             forRepository { maven { url = uri("../build/verification/maven") } }
-            filter { includeGroup("io.github.hvtklab.heroai.contract") }
+            filter { includeGroup("io.github.hvtklab.heroai") }
         }
         mavenCentral()
     }
