@@ -1281,11 +1281,10 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationType :
 	public static final field HOSTILE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field LOVER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field MOTHER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
-	public static final field RELATIVE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field SISTER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field SPOUSE Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field STRANGER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
-	public static final field SWORN_SIBLING Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field SWORN_BOND Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/RelationType;
