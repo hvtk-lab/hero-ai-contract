@@ -16,5 +16,5 @@
 ```powershell
 .\gradlew.bat apiCheck jvmTest compileKotlinWasmJs
 .\gradlew.bat apiDump
-.\gradlew.bat :contract:bridge:jvmTest -PupdateFixtures=true
+.\gradlew.bat jvmTest -PupdateFixtures=true
 ```
