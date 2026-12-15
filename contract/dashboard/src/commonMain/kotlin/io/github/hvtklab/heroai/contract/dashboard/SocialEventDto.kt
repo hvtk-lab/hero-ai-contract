@@ -11,4 +11,6 @@ data class SocialEventDto(
     val category: String,
     val description: String,
     val localizedDescription: LocalizedText? = null,
+    val primaryReasonCode: String? = null,
+    val reasonDetails: List<String> = emptyList(),
 )

@@ -36,21 +36,25 @@ public final class io/github/hvtklab/heroai/contract/dashboard/ServerStatusDto$C
 
 public final class io/github/hvtklab/heroai/contract/dashboard/SocialEventDto {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/dashboard/SocialEventDto$Companion;
-	public fun <init> (JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;)V
-	public synthetic fun <init> (JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()J
 	public final fun component2 ()Lio/github/hvtklab/heroai/contract/common/GameDate;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;
-	public final fun copy (JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;)Lio/github/hvtklab/heroai/contract/dashboard/SocialEventDto;
-	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/dashboard/SocialEventDto;JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/dashboard/SocialEventDto;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;Ljava/lang/String;Ljava/util/List;)Lio/github/hvtklab/heroai/contract/dashboard/SocialEventDto;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/dashboard/SocialEventDto;JLio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/dashboard/SocialEventDto;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCategory ()Ljava/lang/String;
 	public final fun getDate ()Lio/github/hvtklab/heroai/contract/common/GameDate;
 	public final fun getDescription ()Ljava/lang/String;
 	public final fun getId ()J
 	public final fun getLocalizedDescription ()Lio/github/hvtklab/heroai/contract/common/i18n/LocalizedText;
+	public final fun getPrimaryReasonCode ()Ljava/lang/String;
+	public final fun getReasonDetails ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
