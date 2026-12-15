@@ -4,7 +4,7 @@ import io.github.hvtklab.heroai.contract.common.id.CampaignKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class SessionSyncResponse(
+data class ServerSyncSessionResponse(
     val campaignKey: CampaignKey,
     val rewoundFromDay: Int? = null,
     val serverVersion: String,

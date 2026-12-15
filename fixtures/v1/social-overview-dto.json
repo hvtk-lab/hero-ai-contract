@@ -1,0 +1,74 @@
+{
+    "status": {
+        "online": true,
+        "activeCampaign": {
+            "playerId": "hero_caocao",
+            "scenarioId": "scenario_190",
+            "playerName": "Cao Cao",
+            "birthYear": 155
+        },
+        "activeCampaignKey": "a1b2c3d4e5f60708",
+        "lastGameDate": {
+            "year": 190,
+            "month": 3,
+            "day": 15
+        },
+        "activeMemoryCount": 12
+    },
+    "relationships": [
+        {
+            "heroA": {
+                "heroId": "hero_caocao",
+                "name": "Cao Cao",
+                "factionId": "faction_wei"
+            },
+            "heroB": {
+                "heroId": "hero_dongzhuo",
+                "name": "Dong Zhuo"
+            },
+            "relationType": "HOSTILE",
+            "metrics": {
+                "favor": -193,
+                "respect": 0,
+                "gratitude": 0,
+                "approval": 0
+            },
+            "relationLevel": "GRUDGE"
+        }
+    ],
+    "recentEvents": [
+        {
+            "id": 42,
+            "date": {
+                "year": 190,
+                "month": 3,
+                "day": 15
+            },
+            "category": "ROMANCE",
+            "description": "Cao Cao confessed to Diao Chan.",
+            "localizedDescription": {
+                "templateKey": "journal.confession",
+                "params": {},
+                "fallbackText": "Cao Cao confessed to Diao Chan."
+            },
+            "primaryReason": {
+                "code": "HIGH_COMPATIBILITY",
+                "params": {
+                    "score": "24"
+                }
+            },
+            "reasonDetails": [
+                {
+                    "code": "SHARED_HOBBY",
+                    "params": {
+                        "hobby": "Poetry"
+                    }
+                }
+            ]
+        }
+    ],
+    "isCrush": true,
+    "crushHeroIds": [
+        "hero_diaochan"
+    ]
+}
