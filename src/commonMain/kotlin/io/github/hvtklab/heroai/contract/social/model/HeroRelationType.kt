@@ -15,4 +15,5 @@ enum class HeroRelationType {
     CHILD,
     SIBLING,
     RIVAL,
+    HOSTILE,
 }
