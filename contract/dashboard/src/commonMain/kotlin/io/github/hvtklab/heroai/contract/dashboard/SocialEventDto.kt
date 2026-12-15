@@ -11,6 +11,12 @@ data class SocialEventDto(
     val category: String,
     val description: String,
     val localizedDescription: LocalizedText? = null,
-    val primaryReasonCode: String? = null,
-    val reasonDetails: List<String> = emptyList(),
-)
+    val primaryReason: SocialReasonDto? = null,
+    val reasonDetails: List<SocialReasonDto> = emptyList(),
+) {
+    init {
+        require(primaryReason == null || reasonDetails.none { it.code == primaryReason.code }) {
+            "reasonDetails must not repeat the primaryReason code"
+        }
+    }
+}
