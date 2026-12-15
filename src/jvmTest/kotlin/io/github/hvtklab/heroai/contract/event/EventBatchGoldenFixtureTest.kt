@@ -6,7 +6,7 @@ import io.github.hvtklab.heroai.contract.common.GameDate
 import io.github.hvtklab.heroai.contract.hero.HeroGender
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.hero.HeroStats
-import io.github.hvtklab.heroai.contract.social.model.HeroRelationType
+import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.common.id.CampaignKey
 import io.github.hvtklab.heroai.contract.common.id.CityId
@@ -33,7 +33,7 @@ class EventBatchGoldenFixtureTest {
                             cityId = CityId("city_xiapi"),
                             provinceId = ProvinceId("province_xu"),
                             nativePlayerMetrics = RelationMetrics(favor = 75),
-                            playerRelation = HeroRelationType.SWORN_SIBLING,
+                            playerRelation = RelationType.SWORN_BOND,
                             gender = HeroGender.MALE,
                             age = 30,
                             traits = listOf("loyal", "brave"),
@@ -46,7 +46,7 @@ class EventBatchGoldenFixtureTest {
                                 will = 93,
                             ),
                             merit = 14500,
-                            nativeRelations = mapOf(HeroId("hero_liubei") to HeroRelationType.SWORN_SIBLING),
+                            nativeRelations = mapOf(HeroId("hero_liubei") to RelationType.SWORN_BOND),
                             historicalAffinity = mapOf(HeroId("hero_liubei") to 8),
                         ),
                     ),
@@ -69,7 +69,7 @@ class EventBatchGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "event-batch-request.json",
+            fileName = "bridge-send-events-request.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<BridgeSendEventsRequest>(it) },
@@ -85,7 +85,7 @@ class EventBatchGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "event-batch-ack-response.json",
+            fileName = "server-event-ack-response.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<ServerEventAckResponse>(it) },

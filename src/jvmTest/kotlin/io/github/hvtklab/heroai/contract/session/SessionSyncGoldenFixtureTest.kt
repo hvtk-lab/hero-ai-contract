@@ -32,7 +32,7 @@ class SessionSyncGoldenFixtureTest {
         )
 
         assertMatchesGoldenFixture(
-            fileName = "session-sync-request.json",
+            fileName = "bridge-sync-session-request.json",
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<BridgeSyncSessionRequest>(it) },

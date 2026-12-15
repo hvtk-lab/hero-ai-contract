@@ -23,7 +23,7 @@
                 "heroA": "hero_guanyu",
                 "heroB": "hero_liubei"
             },
-            "relationType": "SWORN_SIBLING"
+            "relationType": "SWORN_BOND"
         },
         {
             "type": "show_notification",
