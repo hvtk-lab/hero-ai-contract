@@ -1,9 +1,8 @@
 # Technical Design: Native Social Snapshots
 
 - ADR: [ADR-0003](../adr/0003-native-relationships.md)
-- Status: **Wire format and bridge capture implemented on `feat/native-social`
-  (unmerged). Porting the contract to `main` is pending; server reconciliation
-  and live verification are also pending.**
+- Status: **Contract ported to `main`; bridge capture, server reconciliation,
+  and live verification are pending.**
 
 ## Summary
 
@@ -16,13 +15,11 @@ Legacy `nativeRelations` mixes historical metadata and selected runtime links.
 The server seeds unordered pairs and the journal hides strangers. These paths
 cannot reconstruct missing direction or a role such as child versus father.
 
-On current `main`, `HeroSnapshot` still has no `nativeSocial` field. The
-bridge has since landed related native work (PR #55 sworn normalization,
-PR #61 isolated native bindings), but neither the contract DTO nor the
-bridge capture from `feat/native-social` is merged. Phase 2 source commits
-on that branch: contract `b1d8d6d` (DTO, golden fixtures, tests) and
-`c138f39` (TD status), bridge `729376a` (wire, partner names) and
-`0a5fab6` (capture). Port selectively; do not merge the branch wholesale.
+The contract DTO, golden fixture, and tests were ported selectively from
+the Phase 2 branch commit `b1d8d6d`; the bridge capture commits from that
+branch (`729376a` wire and partner names, `0a5fab6` capture) are not yet
+merged and land separately. Do not merge `feat/native-social` wholesale:
+its docs versions are superseded by the research consolidation in PR3.
 
 ## Proposed Design
 

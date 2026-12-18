@@ -27,8 +27,11 @@ data class HeroSnapshot(
     val nativeRelations: Map<HeroId, RelationType> = emptyMap(),
     val historicalAffinity: Map<HeroId, Int> = emptyMap(),
     val isPlayerCrush: Boolean = false,
+    val nativeSocial: NativeSocialDto? = null,
 ) {
     init {
+        require(nativeSocial?.outgoingLevels?.containsKey(heroId) != true) { "self level" }
+        require(nativeSocial?.rolesByPartner?.containsKey(heroId) != true) { "self role" }
         require(age == null || age >= 0) { "age must be non-negative" }
     }
 }
