@@ -45,9 +45,27 @@
                     "historicalAffinity": {
                         "hero_liubei": 8
                     },
-                    "isPlayerCrush": false
+                    "isPlayerCrush": false,
+                    "nativeSocial": {
+                        "playerProgress": {
+                            "stageCode": 7,
+                            "level": 5,
+                            "total": 75
+                        },
+                        "outgoingLevels": {
+                            "hero_other": -3
+                        },
+                        "rolesByPartner": {
+                            "hero_child": [
+                                "CHILD"
+                            ]
+                        }
+                    }
                 }
-            ]
+            ],
+            "partnerNames": {
+                "hero_child": "Guan Ping"
+            }
         },
         {
             "type": "battle_ended",

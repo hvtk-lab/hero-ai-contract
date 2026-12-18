@@ -6,6 +6,9 @@ import io.github.hvtklab.heroai.contract.common.GameDate
 import io.github.hvtklab.heroai.contract.hero.HeroGender
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.hero.HeroStats
+import io.github.hvtklab.heroai.contract.hero.NativePartnerRole
+import io.github.hvtklab.heroai.contract.hero.NativePlayerProgressDto
+import io.github.hvtklab.heroai.contract.hero.NativeSocialDto
 import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.common.id.CampaignKey
@@ -25,6 +28,7 @@ class EventBatchGoldenFixtureTest {
             events = listOf(
                 DayTickEvent(
                     date = GameDate(year = 190, month = 3, day = 15),
+                    partnerNames = mapOf(HeroId("hero_child") to "Guan Ping"),
                     heroes = listOf(
                         HeroSnapshot(
                             heroId = HeroId("hero_guanyu"),
@@ -46,6 +50,11 @@ class EventBatchGoldenFixtureTest {
                                 will = 93,
                             ),
                             merit = 14500,
+                            nativeSocial = NativeSocialDto(
+                                playerProgress = NativePlayerProgressDto(stageCode = 7, level = 5, total = 75),
+                                outgoingLevels = mapOf(HeroId("hero_other") to -3),
+                                rolesByPartner = mapOf(HeroId("hero_child") to setOf(NativePartnerRole.CHILD)),
+                            ),
                             nativeRelations = mapOf(HeroId("hero_liubei") to RelationType.SWORN_BOND),
                             historicalAffinity = mapOf(HeroId("hero_liubei") to 8),
                         ),
