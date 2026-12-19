@@ -1,7 +1,7 @@
 # TD-0002 — Native social snapshots
 
 - Decision [ADR-0003](../adr/0003-native-relationships.md)
-- Status **Wire format implemented locally. Capture and reconciliation pending.**
+- Status **Wire format and bridge capture implemented locally. Server reconciliation and live verification pending.**
 
 ## Summary
 
