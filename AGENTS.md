@@ -3,7 +3,7 @@
 *Repository-specific instructions for `hvtk-lab/hero-ai-contract` only.*
 
 ## 1. Governance & Context
-1. **Org Constitution & Workflow**: `hvtk-lab/.github` ([`CONSTITUTION.md`](https://github.com/hvtk-lab/.github/blob/main/CONSTITUTION.md), [`WORKFLOW.md`](https://github.com/hvtk-lab/.github/blob/main/WORKFLOW.md))
+1. **Org Constitution & Workflow**: `hvtk-lab/.github` ([`CONSTITUTION.md`](../.github/CONSTITUTION.md), [`WORKFLOW.md`](../.github/WORKFLOW.md))
 2. **Hero AI Suite Doc Map**: [`docs/README.md`](docs/README.md)
 
 ## 2. Boundary Invariants (`hero-ai-contract`)
