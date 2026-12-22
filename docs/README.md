@@ -1,6 +1,6 @@
 # Hero AI Suite — Documentation Index
 
-Playing Heroes Have Souls? [Open the Player Guide](player-guide.md) or [explore shipped gameplay and HTTP flows in the Feature Map](architecture/feature-map.md).
+Playing Heroes Have Souls? [Open the Player Guide](https://hvtk-lab.github.io/game-companion/) or [explore shipped gameplay and HTTP flows in the Feature Map](architecture/feature-map.md).
 
 Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-server`, `hero-ai-dashboard`, and the Hero AI wire of `game-bridge`).
 
@@ -12,7 +12,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 |---|---|---|
 | 1 | Why does HVTK Lab exist & how do PRs/Issues work? | [`hvtk-lab/.github`](https://github.com/hvtk-lab/.github) (`CONSTITUTION.md`, `WORKFLOW.md`) |
 | 2 | What must an agent know before editing this repo? | `<repo>/AGENTS.md` |
-| 3 | How do I play and configure Heroes Have Souls? | [`player-guide.md`](./player-guide.md) |
+| 3 | How do I play and configure Heroes Have Souls? | [Player Guide (`game-companion`)](https://hvtk-lab.github.io/game-companion/) |
 | 4 | How is the Hero AI system structured end-to-end? | [`architecture/system-overview.md`](./architecture/system-overview.md) |
 | 5 | What actually shipped in gameplay and HTTP flows? | [`architecture/feature-map.md`](./architecture/feature-map.md) |
 | 6 | What is on the wire (DTOs & golden fixtures)? | `hero-ai-contract` Kotlin modules + exported JSON fixtures |
