@@ -36,7 +36,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 - [Product Vision](./vision/product-vision.md) — how NPCs act independently and deliberate with the player or each other
   - [Autonomous Decision Making](./vision/autonomous-decision-making.md) — what a hero knows and how they choose
   - [Deliberation](./vision/deliberation.md) — proposals, disagreement, and consent
-  - [Social Simulation](./vision/social-simulation.md) — relationships and near-term milestones
+  - [Social Simulation](./vision/social-simulation.md) — how relationships and decisions shape each other
 - [Relationship Domain](./architecture/relationship-domain.md) — directional axes, native/simulated/effective states, conflict policy
 
 ## 3. Engineering Index

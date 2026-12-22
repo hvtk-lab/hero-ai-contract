@@ -57,8 +57,8 @@ flowchart LR
 | Pending transition | A simulated change not yet confirmed by native execution |
 
 Only the first two exist as captured/simulated data today; the
-reconciliation engine that derives the last two is Milestone 1
-(shadow mode first — see `docs/vision/social-simulation.md`).
+reconciliation engine that derives the last two is planned in
+[issue #27](https://github.com/hvtk-lab/hero-ai-contract/issues/27).
 Until it lands, simulated and native states must stay separately
 labelled, and success must not be reported from simulation alone.
 
@@ -82,7 +82,5 @@ for preserving them are in TD-0002.
 - Stale level entries on NPC ↔ NPC sworn pairs are cleared on load;
   level promotion to 5 is player-path only (bridge PR #55).
 
-A single general reconciliation policy per axis (type, level, path,
-metrics — each with its own winner and transition rules) is designed
-in Milestone 1; the rules above are the existing local precedents it
-must stay consistent with.
+Reconciliation should evaluate each axis separately and preserve these
+rules when deciding which transitions are valid.

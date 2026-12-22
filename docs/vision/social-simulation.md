@@ -17,26 +17,25 @@ Keep observed relationships separate from simulated intentions. Learn
 caps, thresholds, and eligibility from native behavior. Where a rule
 remains unknown, record actual outcomes and respect native limits.
 
-## Milestones
+## How relationships influence decisions
 
-### Milestone 1 — Native Relationship Reconciliation (current)
+Imagine a commander receiving a request for reinforcements from a rival.
+She respects his judgment in battle but doubts he will repay a favor.
+She might send scouts first, ask their lord to guarantee support, or
+march immediately if the danger outweighs her doubts.
 
-Make server and game agree on relationships without duplicates,
-silent overwrites, or false success reports: directional native capture,
-verified mutations, persistence with timeline rewind, three-way
-reconciliation in shadow mode first, then controlled synchronization.
+## How shared experiences change relationships
 
-Exit criteria: for any pair, we can answer what the game stores, what
-the mod intends, and whether the game applied and persisted a requested
-change — correctly across tick, monthly processing, save, and reload.
+She marches and saves his flank, but arrives later than he expected.
+She remembers risking her troops for a rival. He remembers waiting
+without knowing whether help would come. Each account can shape their
+next encounter, and learning why she was delayed may change his mind.
 
-### Milestone 2 — Autonomous Social Simulation
+## How social consequences emerge over time
 
-Directional dispositions, personality and native-constraint awareness,
-social memories, biography baseline, and autonomous intentions —
-including NPC ↔ NPC sworn brotherhood decided on both sides.
-
-### Milestone 3 — Emergent Social World
-
-Friendship and rivalry dynamics, loyalty and betrayal, reconciliation
-between NPCs, evolving dispositions, and explainable social history.
+Months later, he may volunteer to cover her retreat. Repeated cooperation
+could turn rivalry into trust and eventually make an oath plausible.
+If he refuses instead, she may seek another ally. A third officer who
+hears only about the refusal may draw a different lesson. The history
+of the campaign depends on who acted, who learned of it, and what each
+person understood.
