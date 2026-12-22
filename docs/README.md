@@ -21,6 +21,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 | 9 | What are we building now / next? | GitHub Issues in `hero-ai-contract` (cross-repo) or each repo |
 | 10 | Where is the product going? | [`vision/product-vision.md`](./vision/product-vision.md) |
 | 11 | What is the relationship model (axes, states, conflicts)? | [`architecture/relationship-domain.md`](./architecture/relationship-domain.md) |
+| 12 | How does the native game store/resolve relationships? | [`research/native-social/`](./research/native-social/README.md) |
 
 ## 1. Repositories in the Hero AI Suite
 
@@ -44,5 +45,9 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 - **ADRs**:
   - [ADR-0001: Decoupled Local Kotlin Sidecar](./engineering/adr/0001-local-kotlin-sidecar.md)
   - [ADR-0002: Golden JSON Fixtures for Kotlin–C# Sync](./engineering/adr/0002-golden-json-fixtures.md)
+  - [ADR-0003: Preserve Native Relationship Observations](./engineering/adr/0003-native-relationships.md)
 - **Technical Designs**:
   - [TD-0001: Campaign Isolation and Save/Load Rewind](./engineering/technical-designs/0001-campaign-isolation-and-rewind.md)
+  - [TD-0002: Native Social Snapshots](./engineering/technical-designs/0002-native-social-snapshots.md)
+- **Research**:
+  - [Native Social Research](./research/native-social/README.md) — native relationship storage, progression, sworn-brotherhood duplicate root cause, romance/marriage probe

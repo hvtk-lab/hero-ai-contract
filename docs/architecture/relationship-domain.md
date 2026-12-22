@@ -1,9 +1,9 @@
 # Relationship Domain
 
 The conceptual model for relationships in the Hero AI Suite. Native
-storage evidence lives in `docs/research/native-social/` (companion PR);
-wire semantics in `docs/engineering/technical-designs/0002-native-social-snapshots.md`;
-the observation decision in `docs/engineering/adr/0003-native-relationships.md`.
+storage evidence lives in [`research/native-social/`](../research/native-social/README.md);
+wire semantics in [TD-0002](../engineering/technical-designs/0002-native-social-snapshots.md);
+the observation decision in [ADR-0003](../engineering/adr/0003-native-relationships.md).
 
 ## Directional by Default
 
