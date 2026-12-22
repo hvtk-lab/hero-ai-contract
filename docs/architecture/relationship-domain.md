@@ -9,8 +9,10 @@ the observation decision in `docs/engineering/adr/0003-native-relationships.md`.
 
 Attitudes are directed: A toward B and B toward A are separate facts
 and may differ or be absent independently (Guo Tu → Zhang He is
-Antagonistic −3; the reverse has no entry). A `HeroPair` is used only
-for genuinely shared, symmetric data such as compatibility. Never
+Antagonistic −3; the reverse has no entry). Existing relationship
+models and commands use `HeroPair` to identify an unordered pair.
+For new observations, use explicit source and target IDs for attitudes
+and reserve the pair alone for shared data such as compatibility. Never
 infer a reverse entry, a mutual bond, or exact scores from one
 direction.
 
@@ -24,9 +26,9 @@ direction.
 | Metrics | Component counters (player ↔ NPC) | Favor, Respect, Gratitude, Approval |
 | Bond | The mod's own social bond (e.g. `SWORN_BOND`) | Simulation-side commitment |
 
-Paths are parallel branches, not one ladder: friendship, sworn,
-romance, and blood progress independently, and roles from different
-branches can coexist. `Stranger` type with level −3 is valid, stage
+Friendship, sworn, romance, and blood are distinct progression branches.
+Which roles can coexist and which transitions are allowed need native
+verification for each branch. `Stranger` type with level −3 is valid, stage
 None can carry a negative level, and a native sworn pair legitimately
 has **no level entry** — so no generic rule like
 `max(native.level, mod.level)` may be applied across axes.
@@ -68,12 +70,15 @@ a complete read), and **Explicit zero** (key present, value 0).
 Collapsing these states is what loses directionality; the wire rules
 for preserving them are in TD-0002.
 
-## Conflict Policy (Current Facts)
+## Existing Conflict Rules and Their Scope
 
-- Priority **Spouse > Lover > Sworn**: stale sworn entries beside a
-  spouse/lover bond are cleared by the bridge, including on load.
-- The server blocks sworn bonds for lovers, spouses, and NPCs marked
-  as the player's crush (hero-ai-server #37).
+- The bridge clears stale sworn entries when a spouse or lover bond
+  exists, including on load (bridge PR #55). This cleanup rule does
+  not establish a global priority order for server reconciliation.
+- The server blocks sworn bonds between lovers or spouses. A player-marked
+  crush also blocks sworn proposals between the player and that NPC.
+  The mark does not restrict the NPC's sworn proposals with other NPCs
+  (hero-ai-server PR #37).
 - Stale level entries on NPC ↔ NPC sworn pairs are cleared on load;
   level promotion to 5 is player-path only (bridge PR #55).
 
