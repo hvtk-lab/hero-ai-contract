@@ -19,6 +19,8 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 | 7 | Why was a single technical decision made? | [`engineering/adr/`](./engineering/adr/) |
 | 8 | How is a specific subsystem designed technically? | [`engineering/technical-designs/`](./engineering/technical-designs/) |
 | 9 | What are we building now / next? | GitHub Issues in `hero-ai-contract` (cross-repo) or each repo |
+| 10 | Where is the product going? | [`vision/social-simulation.md`](./vision/social-simulation.md) |
+| 11 | What is the relationship model (axes, states, conflicts)? | [`architecture/relationship-domain.md`](./architecture/relationship-domain.md) |
 
 ## 1. Repositories in the Hero AI Suite
 
@@ -29,7 +31,12 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 | [`hero-ai-dashboard`](https://github.com/hvtk-lab/hero-ai-dashboard) | Kotlin (`Compose Multiplatform` Desktop/Web) | On-demand UI for memories, hierarchy, suggestions, LLM config |
 | [`game-bridge`](https://github.com/hvtk-lab/game-bridge) | C# (`.NET` / BepInEx 6 IL2CPP / Harmony) | Thin in-game forwarder & command executor |
 
-## 2. Engineering Index
+## 2. Product & Architecture
+
+- [Vision: Social Simulation](./vision/social-simulation.md) — why NPCs get an independent social life, and the milestone direction
+- [Relationship Domain](./architecture/relationship-domain.md) — directional axes, native/simulated/effective states, conflict policy
+
+## 3. Engineering Index
 
 - **ADRs**:
   - [ADR-0001: Decoupled Local Kotlin Sidecar](./engineering/adr/0001-local-kotlin-sidecar.md)
