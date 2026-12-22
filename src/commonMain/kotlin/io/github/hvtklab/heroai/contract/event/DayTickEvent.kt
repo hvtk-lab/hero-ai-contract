@@ -12,5 +12,5 @@ data class DayTickEvent(
     val date: GameDate,
     val heroes: List<HeroSnapshot>,
     /** Display names for referenced partners outside the simulation roster. */
-    val partnerNames: Map<HeroId, String>? = null,
+    val referencedHeroNames: Map<HeroId, String>? = null,
 ) : BridgeEvent
