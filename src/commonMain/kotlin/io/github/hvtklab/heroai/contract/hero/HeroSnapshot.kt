@@ -1,6 +1,6 @@
 package io.github.hvtklab.heroai.contract.hero
 
-import io.github.hvtklab.heroai.contract.hero.HeroGender
+import io.github.hvtklab.heroai.contract.social.observation.NativeSocialSnapshot
 import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.common.id.CityId
@@ -27,8 +27,10 @@ data class HeroSnapshot(
     val nativeRelations: Map<HeroId, RelationType> = emptyMap(),
     val historicalAffinity: Map<HeroId, Int> = emptyMap(),
     val isPlayerCrush: Boolean = false,
+    val nativeSocial: NativeSocialSnapshot? = null,
 ) {
     init {
+        nativeSocial?.validateOwner(heroId)
         require(age == null || age >= 0) { "age must be non-negative" }
     }
 }

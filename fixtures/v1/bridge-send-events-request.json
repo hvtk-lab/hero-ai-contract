@@ -45,9 +45,110 @@
                     "historicalAffinity": {
                         "hero_liubei": 8
                     },
-                    "isPlayerCrush": false
+                    "isPlayerCrush": false,
+                    "nativeSocial": {
+                        "playerRelationship": {
+                            "type": "SWORN_BOND",
+                            "stage": "BROTHER",
+                            "level": "BONDED",
+                            "metrics": {
+                                "favor": 75,
+                                "respect": 0,
+                                "gratitude": 0,
+                                "approval": 0
+                            },
+                            "total": 75
+                        },
+                        "outgoingLevels": {},
+                        "familyRoles": {
+                            "hero_child": [
+                                "CHILD"
+                            ]
+                        },
+                        "swornBonds": [
+                            "hero_liubei"
+                        ],
+                        "romanticBonds": [],
+                        "spouses": []
+                    }
+                },
+                {
+                    "heroId": "hero_guotu",
+                    "name": "Guo Tu",
+                    "nativePlayerMetrics": {
+                        "favor": 0,
+                        "respect": 0,
+                        "gratitude": 0,
+                        "approval": 0
+                    },
+                    "playerRelation": "STRANGER",
+                    "gender": "UNKNOWN",
+                    "traits": [],
+                    "stats": {
+                        "leadership": 50,
+                        "valor": 50,
+                        "intelligence": 50,
+                        "politics": 50,
+                        "charm": 50,
+                        "will": 50
+                    },
+                    "isCivil": false,
+                    "merit": 0,
+                    "nativeRelations": {},
+                    "historicalAffinity": {},
+                    "isPlayerCrush": false,
+                    "nativeSocial": {
+                        "outgoingLevels": {
+                            "hero_zhanghe": "ANTAGONISTIC"
+                        }
+                    }
+                },
+                {
+                    "heroId": "hero_zhanghe",
+                    "name": "Zhang He",
+                    "nativePlayerMetrics": {
+                        "favor": 0,
+                        "respect": 0,
+                        "gratitude": 0,
+                        "approval": 0
+                    },
+                    "playerRelation": "STRANGER",
+                    "gender": "UNKNOWN",
+                    "traits": [],
+                    "stats": {
+                        "leadership": 50,
+                        "valor": 50,
+                        "intelligence": 50,
+                        "politics": 50,
+                        "charm": 50,
+                        "will": 50
+                    },
+                    "isCivil": false,
+                    "merit": 0,
+                    "nativeRelations": {},
+                    "historicalAffinity": {},
+                    "isPlayerCrush": false,
+                    "nativeSocial": {
+                        "outgoingLevels": {},
+                        "familyRoles": {
+                            "hero_zhangxiong": [
+                                "CHILD"
+                            ]
+                        },
+                        "romanticBonds": [
+                            "hero_lover",
+                            "hero_spouse"
+                        ],
+                        "spouses": [
+                            "hero_spouse"
+                        ]
+                    }
                 }
-            ]
+            ],
+            "referencedHeroNames": {
+                "hero_child": "Guan Ping",
+                "hero_zhangxiong": "Zhang Xiong"
+            }
         },
         {
             "type": "battle_ended",

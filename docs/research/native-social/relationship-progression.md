@@ -18,9 +18,20 @@ brotherhood with a blood relation: the traces found no evidence that setting
 the Brother stage is what makes an NPC ↔ NPC sworn bond display (see
 [sworn-brotherhood.md](./sworn-brotherhood.md)).
 
-For the wire, TD-0002 records the observed numeric mapping: stage 0 is
-None, codes 1–6 are the two Friend/GoodFriend/BestFriend variants, 7–9 sworn
-progression, 10–14 romantic stages, 15–17 blood relatives. Stage 0 can
+The installed interop enum confirms the following code order. The earlier
+progression trace identifies the second friendship variant as opposite-sex.
+Use the observed stage even if the participants' metadata is unavailable.
+
+| Native codes in progression order | Contract path |
+|---|---|
+| 0 | NONE |
+| 1, 3, 5 | FRIENDSHIP |
+| 2, 4, 6 | OPPOSITE_SEX_FRIENDSHIP |
+| 7, 8, 9 | SWORN_BROTHERHOOD |
+| 10, 11, 12, 13 and the separate Lover stage 14 | ROMANCE |
+| 15, 16, 17 | BLOOD_RELATION |
+
+These are build-specific values, not wire ordinals. Stage 0 can
 accompany level −3, and level 5 can accompany several stages. Unknown stage
 and level numbers must be preserved, never clamped or reinterpreted.
 

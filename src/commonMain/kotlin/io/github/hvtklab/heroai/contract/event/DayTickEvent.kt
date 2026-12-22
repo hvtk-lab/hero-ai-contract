@@ -1,6 +1,7 @@
 package io.github.hvtklab.heroai.contract.event
 
 import io.github.hvtklab.heroai.contract.common.GameDate
+import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -10,4 +11,6 @@ import kotlinx.serialization.Serializable
 data class DayTickEvent(
     val date: GameDate,
     val heroes: List<HeroSnapshot>,
+    /** Display names for referenced partners outside the simulation roster. */
+    val referencedHeroNames: Map<HeroId, String>? = null,
 ) : BridgeEvent

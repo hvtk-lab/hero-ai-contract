@@ -1,56 +1,59 @@
 # Technical Design: Native Social Snapshots
 
 - ADR: [ADR-0003](../adr/0003-native-relationships.md)
-- Status: **Wire format and bridge capture implemented on `feat/native-social`
-  (unmerged). Porting the contract to `main` is pending; server reconciliation
-  and live verification are also pending.**
+- Status: Contract in review. Bridge capture, persistence and live verification pending.
 
-## Summary
+## Source mapping
 
-Extend v1 hero rows with optional `nativeSocial` and day ticks with optional
-`partnerNames`. Only send these fields when the corresponding reads succeed.
+Each hero ID owns outgoing observations. The session supplies the player ID.
+The legacy nativeRelations map mixes history and runtime data and collapses multiple roles.
+Do not use it to construct the independent sources below.
 
-## Current State
+| Native source | Wire field | Consumer and verification |
+|---|---|---|
+| Directory outside the roster | DayTickEvent.referencedHeroNames | Resolve by ID for display only. Roster names win. Names need not be unique. |
+| Officer List for the NPC relative to the player | nativeSocial.playerRelationship | Read type, stage, displayed level, four metrics and native total together. Omit on the player row or if any read fails. |
+| CDGIJNJECOF | nativeSocial.outgoingLevels | Compare directed entries. A sworn pair can have no level entry. |
+| Native family roles by partner | nativeSocial.familyRoles | Resolve CHILD vs FATHER from the owner perspective. Preserve multiple roles. |
+| CBNFNNLDMML keys | nativeSocial.swornBonds | Check each direction independently after a sworn command. |
+| MMLDBKMOPMP keys | nativeSocial.romanticBonds | Check romance membership, including spouses. |
+| DNHEHPOACFA IDs | nativeSocial.spouses | Check marriage separately from dictionary membership. Preserve discrepancies. |
 
-Legacy `nativeRelations` mixes historical metadata and selected runtime links.
-The server seeds unordered pairs and the journal hides strangers. These paths
-cannot reconstruct missing direction or a role such as child versus father.
+Bond sets expose membership only. Keep scores and tier diagnostics in the bridge
+until the consumer requires their semantics. See [storage research](../../research/native-social/relationship-storage.md).
 
-On current `main`, `HeroSnapshot` still has no `nativeSocial` field. The
-bridge has since landed related native work (PR #55 sworn normalization,
-PR #61 isolated native bindings), but neither the contract DTO nor the
-bridge capture from `feat/native-social` is merged. Phase 2 source commits
-on that branch: contract `b1d8d6d` (DTO, golden fixtures, tests) and
-`c138f39` (TD status), bridge `729376a` (wire, partner names) and
-`0a5fab6` (capture). Port selectively; do not merge the branch wholesale.
+## Wire semantics
 
-## Proposed Design
+ContractJson omits null fields. Missing and explicit null both mean unavailable.
+Replace only a present source for its owner. An empty collection clears that source.
+An absent key in a complete map differs from an entry with value zero. Never send
+partial reads as complete or delete data for an omitted owner.
 
-### Wire semantics
+The atomic player observation takes precedence over legacy playerRelation and
+nativePlayerMetrics. Continue filling those fields for older consumers from the
+same read when available. Defaults in legacy payloads cannot prove a native
+read succeeded. Use native total even when it differs from the four counters.
+The legacy favor key carries the first contextual counter.
 
-| Field | Meaning |
-|---|---|
-| `heroId` | Owner of all outgoing observations, including on the player row |
-| `nativeSocial.outgoingLevels` | Partner ID to raw signed level, including explicit zero |
-| `nativeSocial.rolesByPartner` | Partner ID to the set of roles held by that partner relative to the owner |
-| `nativeSocial.playerProgress` | Atomic read of stageCode, displayed numeric level and native total for a non-player row |
-| `playerRelation`, `nativePlayerMetrics` | Existing Officer List relation and metrics. The v1 key `favor` carries the first contextual counter |
-| `partnerNames` | Day tick dictionary for referenced IDs outside the roster. Roster names take precedence |
+### Vocabulary and unknown codes
 
-Missing or null means unavailable. For each present level or role map, replace
-only that owner's corresponding map. An empty map clears it. A missing key in
-a complete map means absent. Never send a partial map as complete. Omitted
-owners imply no deletion. Never add directory entries to simulation rounds.
-Only attach `playerProgress` alongside successfully captured type and metrics.
-Use the native total even when it differs from the sum. Preserve unknown stage
-and level numbers. Unknown role codes require a compatible wire update.
+Bridge Interop maps native codes to string enums in `social/model`.
+`social/observation` models the sources at one instant. A stage determines its
+path locally. Do not send an extra path field or derive a stage from gender.
+For example, `NONE` can coexist with `ANTAGONISTIC` and `BONDED` alone does
+not establish a sworn bond. See [progression](../../research/native-social/relationship-progression.md).
 
-For the observed game build, stage 0 is None. Codes 1–6 are the two variants
-of Friend, GoodFriend and BestFriend. Codes 7–9 cover sworn progression,
-10–14 romantic stages and 15–17 blood relatives. Stage 0 can accompany level
-−3. Level 5 can accompany several stages. Thresholds and personality modifiers
-belong to gameplay, outside the serializer. See
-[`research/native-social/`](../../research/native-social/README.md).
+| Observation | Known | Unmapped |
+|---|---|---|
+| Player stage | `"stage":"BROTHER"` | `"stage":"UNKNOWN","unknownStageCode":99` |
+| Player level | `"level":"BONDED"` | Omit level and supply `"unknownLevelCode":8`. No synthetic tier. |
+| Outgoing entry | `"outgoingLevels":{"a":"UNACQUAINTED"}` | `"outgoingLevels":{},"unknownOutgoingLevelCodes":{"a":8}` |
+
+Replace both outgoing maps as a single source. Their keys must be disjoint.
+When outgoingLevels is present, an omitted supplement means no unmapped codes.
+Omit both when the read fails. A target is absent only if missing from both
+maps of a complete read. Preserve unknowns for diagnostics and skip decisions
+that require their meaning. A new wire enum name requires consumer support.
 
 ## Migration and Rollout
 
@@ -68,7 +71,8 @@ belong to gameplay, outside the serializer. See
 ## Testing and Verification
 
 Kotlin tests cover legacy decoding, missing versus empty versus zero, unknown
-codes, self links and one-way levels. The event fixture exercises C# round-trip.
+codes, self links and one-way levels. Verify the event fixture in C# when
+updating the bridge wire types.
 Before enabling capture verify the following in a live campaign.
 
 - Guo Tu has −3 toward Zhang He. The reverse can be absent.
