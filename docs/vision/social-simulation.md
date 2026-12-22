@@ -1,45 +1,21 @@
-# Vision — Social Simulation
+# Social Simulation
 
-*Why we are building it and where it is going. This is direction, not a
-spec: required behavior belongs in `docs/specs/`, evidence in
-`docs/research/`, mechanisms in technical designs.*
+Relationships are the first application of [NPC agency](product-vision.md).
+A hero might independently repay a debt, ask the player whether an ally
+can be trusted, or approach that ally directly. What happens next gives
+each participant a different experience to remember.
 
-## Why
+## First prototype — NPC sworn brotherhood
 
-The game's heroes should have a social life of their own, not only
-reactions to the player. The mod's long-term value is NPCs who form,
-test, and remember relationships with each other — friendships,
-rivalries, sworn bonds — in ways the player can observe, join, or
-disrupt, rather than a second skin over player-triggered events.
+One hero may want to swear an oath while the other still distrusts them.
+Use each hero's memories and attitudes to explain their choices. Let each
+side decide independently, then distinguish mutual agreement from a bond
+confirmed by the game. See [Deliberation](deliberation.md) and the
+[Relationship Domain](../architecture/relationship-domain.md).
 
-Two truths bound everything below:
-
-- **The native game is the ground truth for game state.** What the game
-  stores and displays is what "is". The mod observes it, and may only
-  change it through verified native paths.
-- **The mod simulation is the source of new intention.** Experiences,
-  proposals, and progress the game does not model live in the server,
-  clearly separated from native observations (ADR-0003).
-
-Success also means the Constitution's floor holds throughout: no save
-corruption, deterministic tests before in-game reliance, and decisions a
-developer can replay and explain.
-
-## Direction
-
-- **Behavior:** Utility-style scoring of candidate actions, with a
-  decision trace as the explanation surface. Direction only — no
-  specific algorithm is specified yet.
-- **Personality baseline (later layer):** historical heroes may receive
-  an initial disposition bias derived from biography. Decisions already
-  taken: biography is only a starting bias, never foreknowledge — an
-  NPC in 190 does not know a betrayal of 198; the game's own character
-  writing is the primary source, external history is secondary; any
-  extracted profile is produced offline, reviewed, and versioned, so
-  gameplay needs no player API key, no internet, and no local model.
-- **No invented native rules:** caps, thresholds, and eligibility come
-  from tracing the game. Where native behavior is unknown, the mod
-  tracks actual outcomes instead of simulating a guessed formula.
+Keep observed relationships separate from simulated intentions. Learn
+caps, thresholds, and eligibility from native behavior. Where a rule
+remains unknown, record actual outcomes and respect native limits.
 
 ## Milestones
 
@@ -64,10 +40,3 @@ including NPC ↔ NPC sworn brotherhood decided on both sides.
 
 Friendship and rivalry dynamics, loyalty and betrayal, reconciliation
 between NPCs, evolving dispositions, and explainable social history.
-
-## Non-Goals
-
-- No standalone documentation repository or spec framework; docs live
-  with the code they describe (org `DOCUMENTATION.md`).
-- No runtime LLM requirement for gameplay.
-- No mod-side override of native limits or progression rules.
