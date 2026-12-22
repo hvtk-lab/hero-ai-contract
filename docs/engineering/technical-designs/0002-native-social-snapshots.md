@@ -83,8 +83,10 @@ Measure full snapshot size and tick latency before enabling capture. Verify
 special relationship branches against the running build before implementing
 any simulation equivalents.
 
-Command outcomes are not yet grounded in native confirmation: the bridge ACKs
-its own writes. A future contract revision should distinguish applied,
+Verification varies by command. Player romance checks the native bond before
+reporting success. Metric adjustments do not report the actual delta, and
+the server cannot yet confirm NPC sworn bonds from a later native snapshot.
+A future contract revision should distinguish applied,
 already-satisfied, partially-applied, rejected, deferred, failed and
 unverified outcomes, verified by re-reading native storage after execution
 (T1) and after tick/reload. Until then, simulated and native states must stay

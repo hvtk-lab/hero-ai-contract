@@ -36,10 +36,9 @@ selection for that call; that is not what happened here.
 
 ## Design consequences
 
-- A server-side "accepted" label is not evidence of native state. Until
-  native confirmation exists (see
-  [sworn-brotherhood.md](./sworn-brotherhood.md) open items), keep simulated
-  outcomes and native observations separately labelled.
+- A server-side "accepted" label records the proposal decision. The bridge
+  separately checks the native player bond when settling the ceremony.
+  Keep those two outcomes distinct in diagnostics.
 - Ceremony execution must verify the resolved participant **before**
   dispatching native writes, and verify the resulting storage afterwards.
   Bridge PRs #57/#62 (bind romance events to the accepted NPC; resolve the

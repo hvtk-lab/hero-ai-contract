@@ -1,7 +1,8 @@
 # Native Social Research
 
-Reverse-engineering notes on how *Heroes Have Souls* stores and resolves
-relationships natively, consolidated from two untracked workspace files
+These notes describe how the base game (Steam app `3020510`) stores and
+resolves relationships and how the *Heroes Have Souls* mod interacts with
+that state. They were consolidated from two untracked workspace files
 (`native-social-research.md`, `native-social-worksheet.md`) and reconciled
 against merged PRs and current `main` source. Claims are tagged **Fact**
 unless marked *Inference* or `?` (not yet measured).
@@ -61,9 +62,18 @@ Design decisions derived from this research live in
   so far touch progression thresholds, not proven metric maxima. Until
   traced, track *actual* applied deltas and observed values; do not invent
   a mod-side cap formula.
-- Command acknowledgement: the bridge ACKs its own writes, and no NPC ↔ NPC
-  row appears in the server snapshot, so "success" is not yet grounded in
-  native confirmation. See the command-verification open item in TD-0002.
+- Player romance checks the native bond. How should the server confirm
+  actual metric deltas and NPC ↔ NPC bonds from later snapshots? See
+  [TD-0002](../../engineering/technical-designs/0002-native-social-snapshots.md).
+
+## Bridge implementation references
+
+| Change | Merged PR |
+|---|---|
+| NPC sworn normalization and duplicate rows | [#55](https://github.com/hvtk-lab/game-bridge/pull/55) |
+| Romance target binding and bond verification | [#57](https://github.com/hvtk-lab/game-bridge/pull/57) |
+| Native binding isolation | [#61](https://github.com/hvtk-lab/game-bridge/pull/61) |
+| Ceremony opening speaker | [#62](https://github.com/hvtk-lab/game-bridge/pull/62) |
 
 ## Guardrail rule (worksheet-first)
 

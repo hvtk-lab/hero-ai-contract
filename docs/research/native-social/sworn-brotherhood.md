@@ -74,9 +74,9 @@ Two cautions for future work:
       untested for the tier fix.
 - [ ] Loading a pre-sworn save carries no future bond/memory (T7).
 - [ ] Retry creates no duplicate bond/journal entry.
-- [ ] Success reported only on native confirmation — **still open**: the
-      bridge ACKs its own write, and the server snapshot shows no row for
-      NPC ↔ NPC pairs.
+- [ ] Confirm the NPC sworn bond on the server from a subsequent native
+      snapshot. The bridge's command acknowledgement alone cannot establish
+      that the bond persisted through a tick or reload.
 - [ ] A stale snapshot cannot overwrite a valid result or reactivate
       completed commands.
 - [ ] No unintended player/kin changes; no false blood relation (Brother
@@ -95,8 +95,8 @@ call site before calling the fix traced.
 
 ## Investigation procedure
 
-The step-by-step runtime verification protocol (worksheet template, T0–T7
-milestones, symptom triage, completion checklist) lives with the
-implementation in `game-bridge/docs/native/relationship-verification.md`.
+The companion protocol is pending merge into `game-bridge`. Its draft on
+`docs/native-relationship-verification` at `docs/native/relationship-verification.md`
+covers the worksheet template, T0–T7 milestones, symptom triage and checklist.
 Findings traced while following it are recorded here and in the sibling
 research files.
