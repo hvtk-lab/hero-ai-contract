@@ -60,4 +60,4 @@ jobs:
           prerelease=false
           if [[ "$VERSION" == *-* ]]; then prerelease=true; fi
           gh release create "$GITHUB_REF_NAME" "build/verification/fixtures-$VERSION.zip" \
-            --verify-tag --generate-notes --prerelease="$prerelease"
+            --title "$VERSION" --verify-tag --generate-notes --prerelease="$prerelease"
