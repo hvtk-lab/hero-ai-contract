@@ -1,14 +1,19 @@
 # Heroes Have Souls — Product Vision
 
-Every hero should be able to observe the world, form a judgment, pursue
-personal goals, and take part in decisions that shape history. A campaign
-should unfold through the choices of many people, including those outside
-the player's sight.
+Every hero, including the player, experiences the Three Kingdoms from
+one person's perspective. A campaign unfolds through the choices of many
+people, including those outside the player's sight. What one person
+remembers as an act of loyalty, another may remember as a betrayal.
 
 Our long-term aim is to make the range of actions available to the player
 progressively available to NPCs. For each player action, ask what an NPC
 would need to know, why they might want to act, and whose authority or
 consent they would need.
+
+Ask the reverse question too. If an NPC in this office would have to wait
+for a report, earn someone's trust or seek permission, what gives the
+player access to that information or power? The player decides what their
+hero values. Other people decide how to respond.
 
 ## Three ways to pursue a goal
 
@@ -36,6 +41,12 @@ Both the flow of information and the distribution of authority matter.
 
 ## How the pieces fit
 
+- [Player experience](player-experience.md) explores freedom of choice
+  under the same social and informational limits that shape NPC decisions.
+- [Hero identity](hero-identity.md) and [social context](social-context.md)
+  explain why personal values, family obligations and public duties can clash.
+- [Information and beliefs](information-and-beliefs.md) follows a fact
+  from witness to report to the conclusions different listeners draw.
 - [Autonomous decision making](autonomous-decision-making.md) connects
   observation, personal judgment, action, and learning.
 - [Deliberation](deliberation.md) describes how people exchange information,
@@ -43,6 +54,8 @@ Both the flow of information and the distribution of authority matter.
 - [Social simulation](social-simulation.md) is our first application.
   Relationships shape whose advice a hero trusts, and the consequences
   of acting on that advice can change the relationship.
+- [AI-assisted simulation](ai-assisted-simulation.md) explores how optional
+  language models could help heroes interpret events and express themselves.
 
 Recruitment, faction politics, military planning, diplomacy, and
 administration are possible future applications. These examples describe

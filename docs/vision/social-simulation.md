@@ -1,6 +1,6 @@
 # Social Simulation
 
-Relationships are the first application of [NPC agency](product-vision.md).
+Relationships are the first application of the [product vision](product-vision.md).
 A hero might independently repay a debt, ask the player whether an ally
 can be trusted, or approach that ally directly. What happens next gives
 each participant a different experience to remember.
@@ -12,6 +12,13 @@ Use each hero's memories and attitudes to explain their choices. Let each
 side decide independently, then distinguish mutual agreement from a bond
 confirmed by the game. See [Deliberation](deliberation.md) and the
 [Relationship Domain](../architecture/relationship-domain.md).
+
+An oath can be personally welcome and politically dangerous. A clan elder
+may fear divided loyalties. A commander may ask whether the oath extends
+to a future war between factions. Either participant could seek advice,
+delay the ceremony or decline without losing respect for the other.
+If the player later hears about the refusal, the source of the news
+determines how much of that private discussion they can learn.
 
 Keep observed relationships separate from simulated intentions. Learn
 caps, thresholds, and eligibility from native behavior. Where a rule
