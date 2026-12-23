@@ -14,13 +14,10 @@ Do not use it to construct the independent sources below.
 | Directory outside the roster | DayTickEvent.referencedHeroNames | Resolve by ID for display only. Roster names win. Names need not be unique. |
 | Officer List for the NPC relative to the player | nativeSocial.playerRelationship | Read type, stage, displayed level, four metrics and native total together. Omit on the player row or if any read fails. |
 | CDGIJNJECOF | nativeSocial.outgoingLevels | Compare directed entries. A sworn pair can have no level entry. |
-| Native family roles by partner | nativeSocial.familyRoles | One kinship role per partner, relative to the owner. |
-| CBNFNNLDMML keys | nativeSocial.swornBonds | Check each direction independently after a sworn command. |
-| MMLDBKMOPMP keys | nativeSocial.romanticBonds | Check romance membership, including spouses. |
-| DNHEHPOACFA IDs | nativeSocial.spouses | Check marriage separately from dictionary membership. Preserve discrepancies. |
+| Family, sworn, romance and spouse sources | nativeSocial.specialRelations | One normalized role per directed partner. |
 
-Bond sets expose membership only. Keep scores and tier diagnostics in the bridge
-until the consumer requires their semantics. See [storage research](../../research/native-social/relationship-storage.md).
+Keep storage-specific scores, tier data and conflicting inputs in bridge
+diagnostics. See [storage research](../../research/native-social/relationship-storage.md).
 
 ## Wire semantics
 
@@ -35,20 +32,25 @@ same read when available. Defaults in legacy payloads cannot prove a native
 read succeeded. Use native total even when it differs from the four counters.
 The legacy favor key carries the first contextual counter.
 
-### Family capture
+### Special relations
 
-On a child's row, `"familyRoles":{"dad":"FATHER"}` describes the father.
-On the father's row the child may appear as `CHILD`. Read each direction
-independently. A family `BROTHER` is a sibling. Sworn membership belongs
-in `swornBonds` and progression belongs in the stage field.
+Read both directions independently. A child's row may report
+`"specialRelations":{"dad":"FATHER"}` and the father's row may report
+`CHILD`. A sibling (`BROTHER` or `SISTER`), a `SWORN_BOND` and a player
+progression stage named `BROTHER` have different meanings.
 
-Deduplicate identical observations. If two distinct roles resolve for one
-partner, log the owner, partner and conflicting inputs in the bridge. Omit
-the owner's entire `familyRoles` map for this tick, retaining other complete
-sources. The consumer keeps the last confirmed family map. An empty map
-would clear it, and sending only the remaining partners would silently drop
-the conflicting partner. Never choose a winner by input order or mutate the
-save during capture.
+Normalize per owner before serialization. Deduplicate identical observations.
+A spouse listed in both native romance sources maps to `SPOUSE` once.
+Classify a romance dictionary entry as `LOVER` only after verifying absence
+from the spouse list. For stale sworn membership beside a confirmed lover
+or spouse, use the romantic role under the existing bridge #55 policy.
+Keep outgoing levels independent. Capture never edits a save.
+
+If an input is unavailable or a conflict remains unresolved (for example
+`FATHER` and `BROTHER` for the same partner), log the owner, partner and
+relevant inputs. Omit the owner's entire `specialRelations` map for that tick.
+Preserve the previous confirmed map and send other complete observations.
+Never select a role by iteration order. An empty map clears all roles.
 
 ### Vocabulary and unknown codes
 
@@ -60,22 +62,21 @@ not establish a sworn bond. See [progression](../../research/native-social/relat
 
 | Observation | Known | Unmapped |
 |---|---|---|
-| Player stage | `"stage":"BROTHER"` | `"stage":"UNKNOWN","unknownStageCode":99` |
-| Player level | `"level":"BONDED"` | Omit level and supply `"unknownLevelCode":8`. No synthetic tier. |
-| Outgoing entry | `"outgoingLevels":{"a":"UNACQUAINTED"}` | `"outgoingLevels":{},"unknownOutgoingLevelCodes":{"a":8}` |
+| Player stage | `"stage":{"stage":"BROTHER"}` | `"stage":{"unknownCode":99}` |
+| Player level | `"level":{"level":"BONDED"}` | `"level":{"unknownCode":8}` |
+| Outgoing entry | `"outgoingLevels":{"a":{"level":"UNACQUAINTED"}}` | `"outgoingLevels":{"a":{"unknownCode":8}}` |
 
-Replace both outgoing maps as a single source. Their keys must be disjoint.
-When outgoingLevels is present, an omitted supplement means no unmapped codes.
-Omit both when the read fails. A target is absent only if missing from both
-maps of a complete read. Preserve unknowns for diagnostics and skip decisions
-that require their meaning. A new wire enum name requires consumer support.
+Every wrapper requires exactly one non-null value, either its enum or
+`unknownCode`. A successful read of an unmapped number keeps the code
+in place. A failed read makes the corresponding observation unavailable.
+Skip decisions that require the meaning of an unknown code.
 
 ## Migration and Rollout
 
-The unreleased array values from #29 are replaced by scalar enum strings.
-Refresh bridge fixtures and rebuild development consumers together. Array
-payloads are rejected, including singletons. Released v2.1.0 payloads omit
-this optional source and remain readable.
+The unreleased #29 format used separate membership collections, flat
+stage and level values and a supplemental unknown-code map. Replace these
+together before enabling capture. Do not mix development snapshots from
+the two formats. Released v2.1.0 payloads omit `nativeSocial` and remain readable.
 
 1. Rebuild Kotlin consumers with the new artifact. Optional JSON fields preserve
    old payloads but Kotlin constructor signatures change. Update C# fixture pins.

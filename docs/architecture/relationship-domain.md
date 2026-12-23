@@ -27,8 +27,10 @@ direction.
 | Bond | The mod's own social bond (e.g. `SWORN_BOND`) | Simulation-side commitment |
 
 Friendship, sworn, romance, and blood are distinct progression branches.
-Which roles can coexist and which transitions are allowed need native
-verification for each branch. `Stranger` type with level −3 is valid, stage
+The bridge resolves one special role per directed partner. A spouse listed
+in both native romance sources appears once as `SPOUSE`. An independent
+level can still describe attitude toward that partner. Verify allowed
+transitions per branch. `Stranger` type with level −3 is valid, stage
 None can carry a negative level, and a native sworn pair legitimately
 has **no level entry** — so no generic rule like
 `max(native.level, mod.level)` may be applied across axes.

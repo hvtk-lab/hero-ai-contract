@@ -12,13 +12,15 @@ import io.github.hvtklab.heroai.contract.common.id.ProvinceId
 import io.github.hvtklab.heroai.contract.hero.HeroGender
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.hero.HeroStats
-import io.github.hvtklab.heroai.contract.social.model.FamilyRole
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.social.model.RelationStage
 import io.github.hvtklab.heroai.contract.social.model.RelationType
+import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerMetrics
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerRelationship
+import io.github.hvtklab.heroai.contract.social.observation.NativeRelationLevel
+import io.github.hvtklab.heroai.contract.social.observation.NativeRelationStage
 import io.github.hvtklab.heroai.contract.social.observation.NativeSocialSnapshot
 import kotlin.test.Test
 
@@ -59,16 +61,16 @@ class EventBatchGoldenFixtureTest {
                             nativeSocial = NativeSocialSnapshot(
                                 playerRelationship = NativePlayerRelationship(
                                     type = RelationType.SWORN_BOND,
-                                    stage = RelationStage.BROTHER,
-                                    level = RelationLevel.BONDED,
+                                    stage = NativeRelationStage(RelationStage.BROTHER),
+                                    level = NativeRelationLevel(RelationLevel.BONDED),
                                     metrics = NativePlayerMetrics(favor = 75, respect = 0, gratitude = 0, approval = 0),
                                     total = 75,
                                 ),
                                 outgoingLevels = emptyMap(),
-                                familyRoles = mapOf(HeroId("hero_child") to FamilyRole.CHILD),
-                                swornBonds = setOf(HeroId("hero_liubei")),
-                                romanticBonds = emptySet(),
-                                spouses = emptySet(),
+                                specialRelations = mapOf(
+                                    HeroId("hero_child") to SpecialRelationType.CHILD,
+                                    HeroId("hero_liubei") to SpecialRelationType.SWORN_BOND,
+                                ),
                             ),
                             nativeRelations = mapOf(HeroId("hero_liubei") to RelationType.SWORN_BOND),
                             historicalAffinity = mapOf(HeroId("hero_liubei") to 8),
@@ -77,7 +79,10 @@ class EventBatchGoldenFixtureTest {
                             heroId = HeroId("hero_guotu"),
                             name = "Guo Tu",
                             nativeSocial = NativeSocialSnapshot(
-                                outgoingLevels = mapOf(HeroId("hero_zhanghe") to RelationLevel.ANTAGONISTIC),
+                                outgoingLevels = mapOf(
+                                    HeroId("hero_zhanghe") to NativeRelationLevel(RelationLevel.ANTAGONISTIC),
+                                    HeroId("hero_unknown") to NativeRelationLevel(unknownCode = 8),
+                                ),
                             ),
                         ),
                         HeroSnapshot(
@@ -85,9 +90,11 @@ class EventBatchGoldenFixtureTest {
                             name = "Zhang He",
                             nativeSocial = NativeSocialSnapshot(
                                 outgoingLevels = emptyMap(),
-                                familyRoles = mapOf(HeroId("hero_zhangxiong") to FamilyRole.CHILD),
-                                romanticBonds = setOf(HeroId("hero_lover"), HeroId("hero_spouse")),
-                                spouses = setOf(HeroId("hero_spouse")),
+                                specialRelations = mapOf(
+                                    HeroId("hero_zhangxiong") to SpecialRelationType.CHILD,
+                                    HeroId("hero_lover") to SpecialRelationType.LOVER,
+                                    HeroId("hero_spouse") to SpecialRelationType.SPOUSE,
+                                ),
                             ),
                         ),
                     ),

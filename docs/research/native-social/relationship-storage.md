@@ -89,5 +89,5 @@ partner ID across `family`, `father`, `mother`, `children`, `brother` and
 `couple` for any of 1,294 owners. To repeat, split each field on semicolons,
 take the trimmed ID before the first slash and compare nonempty IDs per owner.
 This observation covers one installation. Runtime saves and custom scenarios
-can differ. See [TD-0002](../../engineering/technical-designs/0002-native-social-snapshots.md#family-capture)
+can differ. See [TD-0002](../../engineering/technical-designs/0002-native-social-snapshots.md#special-relations)
 for the conflict policy.

@@ -49,8 +49,12 @@
                     "nativeSocial": {
                         "playerRelationship": {
                             "type": "SWORN_BOND",
-                            "stage": "BROTHER",
-                            "level": "BONDED",
+                            "stage": {
+                                "stage": "BROTHER"
+                            },
+                            "level": {
+                                "level": "BONDED"
+                            },
                             "metrics": {
                                 "favor": 75,
                                 "respect": 0,
@@ -60,14 +64,10 @@
                             "total": 75
                         },
                         "outgoingLevels": {},
-                        "familyRoles": {
-                            "hero_child": "CHILD"
-                        },
-                        "swornBonds": [
-                            "hero_liubei"
-                        ],
-                        "romanticBonds": [],
-                        "spouses": []
+                        "specialRelations": {
+                            "hero_child": "CHILD",
+                            "hero_liubei": "SWORN_BOND"
+                        }
                     }
                 },
                 {
@@ -97,7 +97,12 @@
                     "isPlayerCrush": false,
                     "nativeSocial": {
                         "outgoingLevels": {
-                            "hero_zhanghe": "ANTAGONISTIC"
+                            "hero_zhanghe": {
+                                "level": "ANTAGONISTIC"
+                            },
+                            "hero_unknown": {
+                                "unknownCode": 8
+                            }
                         }
                     }
                 },
@@ -128,16 +133,11 @@
                     "isPlayerCrush": false,
                     "nativeSocial": {
                         "outgoingLevels": {},
-                        "familyRoles": {
-                            "hero_zhangxiong": "CHILD"
-                        },
-                        "romanticBonds": [
-                            "hero_lover",
-                            "hero_spouse"
-                        ],
-                        "spouses": [
-                            "hero_spouse"
-                        ]
+                        "specialRelations": {
+                            "hero_zhangxiong": "CHILD",
+                            "hero_lover": "LOVER",
+                            "hero_spouse": "SPOUSE"
+                        }
                     }
                 }
             ],
