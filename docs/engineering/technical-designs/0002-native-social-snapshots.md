@@ -13,11 +13,11 @@ Do not use it to construct the independent sources below.
 |---|---|---|
 | Directory outside the roster | DayTickEvent.referencedHeroNames | Resolve by ID for display only. Roster names win. Names need not be unique. |
 | Officer List for the NPC relative to the player | nativeSocial.playerRelationship | Read type, stage, displayed level, four metrics and native total together. Omit on the player row or if any read fails. |
-| CDGIJNJECOF | nativeSocial.outgoingLevels | Compare directed entries. A sworn pair can have no level entry. |
+| Native directional relationship levels | nativeSocial.outgoingLevels | Compare directed entries. A sworn pair can have no level entry. |
 | Family, sworn, romance and spouse sources | nativeSocial.specialRelations | One normalized role per directed partner. |
 
 Keep storage-specific scores, tier data and conflicting inputs in bridge
-diagnostics. See [storage research](../../research/native-social/relationship-storage.md).
+diagnostics. See [relationship findings](../../research/native-social/relationship-model.md).
 
 ## Wire semantics
 

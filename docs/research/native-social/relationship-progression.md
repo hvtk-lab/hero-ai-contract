@@ -1,7 +1,13 @@
 # Native Relationship Progression
 
-**Fact**, unless marked *Inference* / `?`. From the surveyed build; direct
-transitions and NPC ↔ NPC applicability are not confirmed for every branch.
+**Confirmed within the recorded survey.** The [progression study](https://github.com/hvtk-lab/hero-ai-contract/pull/28)
+describes the player-facing branches below. The [native enum survey](https://github.com/hvtk-lab/game-bridge/blob/cc7b0ee8b080d6fa9c1af02528032c2f4b203166/docs/native/investigations/native-layout.md)
+records the build-specific mapping. The arrows group related stages in order.
+
+**Unknown.** Direct transitions and NPC-only applicability were not verified
+for every branch. To check a threshold, compare otherwise identical player
+pairs immediately below, at and above it. Record the starting stage, traits,
+counters and resulting stage.
 
 ## Recorded stages (18)
 
@@ -13,27 +19,9 @@ transitions and NPC ↔ NPC applicability are not confirmed for every branch.
 - `Lover`
 - `SameBlood → SameBloodBetter → SameBloodBest`
 
-`Brother` and `SameBlood` are separate branches. Do not conflate a sworn
-brotherhood with a blood relation: the traces found no evidence that setting
-the Brother stage is what makes an NPC ↔ NPC sworn bond display (see
-[sworn-brotherhood.md](./sworn-brotherhood.md)).
-
-The installed interop enum confirms the following code order. The earlier
-progression trace identifies the second friendship variant as opposite-sex.
-Use the observed stage even if the participants' metadata is unavailable.
-
-| Native codes in progression order | Contract path |
-|---|---|
-| 0 | NONE |
-| 1, 3, 5 | FRIENDSHIP |
-| 2, 4, 6 | OPPOSITE_SEX_FRIENDSHIP |
-| 7, 8, 9 | SWORN_BROTHERHOOD |
-| 10, 11, 12, 13 and the separate Lover stage 14 | ROMANCE |
-| 15, 16, 17 | BLOOD_RELATION |
-
-These are build-specific values, not wire ordinals. Stage 0 can
-accompany level −3, and level 5 can accompany several stages. Unknown stage
-and level numbers must be preserved, never clamped or reinterpreted.
+`Brother` and `SameBlood` describe separate branches. A player-facing stage
+alone cannot establish an [NPC sworn relationship](social-bonds.md).
+Stage None can accompany a negative level. Several stages can share level 5.
 
 ## Traced thresholds
 
@@ -46,9 +34,7 @@ and level numbers must be preserved, never clamped or reinterpreted.
 
 Rise and fall thresholds differ (hysteresis): two pairs at the same 650
 points can legitimately sit at Friend vs GoodFriend depending on history.
-Store the stage and process transitions; do not recompute stage from the
-total at every tick. When debugging, check whether native rewrites the
-stage after a tick.
+**Inferred.** A total alone cannot reconstruct the current stage.
 
 ## Personality effects (traced branches only)
 
@@ -58,7 +44,7 @@ stage after a tick.
 | CautiousFriends | +100 to friendship-entry threshold |
 | Sincere | +50 to threshold, and +20 Friendship on promotion in some branches |
 
-**Not confirmed:** whether these personalities change metric maxima. A
+**Unknown.** The effect of these personalities on metric maxima remains unverified. A
 cautious NPC may need more points to reach BestFriend while sharing the
 same maximum Respect as anyone else. Keep the mechanisms separate when
 tracing: metric cap, gain modifier, progression threshold, eligibility.
@@ -77,7 +63,4 @@ metrics directionally:
 | −5 | −750 | −750 |
 | −6 | −950 | −950 |
 
-**Fact** for player initialization; the direction chooses the target
-metric. Do **not** reuse this table as a general NPC conversion formula.
-For historical sworn pairs, follow `HKMNCMHPBLP` to find where runtime
-state is written, and check whether that path is usable after init.
+**Unknown.** No equivalent conversion was established for ordinary NPC pairs.
