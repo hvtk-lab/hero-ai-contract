@@ -21,7 +21,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 | 9 | What are we building now / next? | GitHub Issues in `hero-ai-contract` (cross-repo) or each repo |
 | 10 | Where is the product going? | [`vision/product-vision.md`](./vision/product-vision.md) |
 | 11 | What is the relationship model (axes, states, conflicts)? | [`architecture/relationship-domain.md`](./architecture/relationship-domain.md) |
-| 12 | How does the native game store/resolve relationships? | [`research/native-social/`](./research/native-social/README.md) |
+| 12 | Which native relationship behaviors affect the suite? | [`research/native-social/`](./research/native-social/README.md) |
 
 ## 1. Repositories in the Hero AI Suite
 
@@ -50,4 +50,4 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
   - [TD-0001: Campaign Isolation and Save/Load Rewind](./engineering/technical-designs/0001-campaign-isolation-and-rewind.md)
   - [TD-0002: Native Social Snapshots](./engineering/technical-designs/0002-native-social-snapshots.md)
 - **Research**:
-  - [Native Social Research](./research/native-social/README.md) — native relationship storage, progression, sworn-brotherhood duplicate root cause, romance/marriage probe
+  - [Native Social Research](./research/native-social/README.md) — directionality, progression and evidence of social bonds

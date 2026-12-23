@@ -36,7 +36,7 @@ Start with the player action below. Follow the linked source to see which side o
 
 **Meetings.** A province needs at least two officers with province IDs. Same city and faction increase selection weight. Each officer participates at most once per round. The pair quota rounds eligible count × yearly target × interval / 720 and clamps it between one and half the eligible count. At defaults, 300 eligible officers yield 44 target pairs per round. The yearly target is an average. Marching or busy officers can still appear ([HVTK-35](https://linear.app/neronguyen/issue/HVTK-35)).
 
-**Battles.** Each unordered pair among captured participants on a side receives a result-dependent change (victory gives stronger gains; both winning and losing sides are tracked). Capture covers both tactical battles (`Wa_*` hooks) and world-map auto-resolved / AI-only battles (`BKEDHFGELMK.OGKPFMILMOF`), deduplicated by `(Pointer, Date, Side)`.
+**Battles.** Each unordered pair among captured participants on a side receives a result-dependent change (victory gives stronger gains; both winning and losing sides are tracked). Capture covers tactical battles and world-map battles resolved automatically or fought entirely by AI. Repeated observations of the same battle, date and side count once.
 
 **Friendship and decay.** Ordinary stages start at 100 for acquaintance, 300 for friend and 600 for close friend. A higher score alone cannot create an oath. Monthly decay requires a positive last interaction day and more than 372 days of inactivity. Each positive metric loses at least one point when decay applies. Spouses, sworn siblings, parents, children and siblings are exempt. Lovers and rivals are outside ordinary friendship reclassification.
 
