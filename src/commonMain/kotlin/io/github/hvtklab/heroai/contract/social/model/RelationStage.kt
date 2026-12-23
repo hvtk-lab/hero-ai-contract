@@ -4,8 +4,7 @@ import kotlinx.serialization.Serializable
 
 /** Paths describe the observed stage. They do not imply an allowed transition. */
 @Serializable
-enum class RelationStage(val path: RelationPath?) {
-    UNKNOWN(null),
+enum class RelationStage(val path: RelationPath) {
     NONE(RelationPath.NONE),
 
     FRIEND(RelationPath.FRIENDSHIP),

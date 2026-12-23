@@ -1,6 +1,6 @@
 # ADR-0003 — Preserve native relationship observations
 
-- Status: **Accepted** (contract revision in review; bridge capture and
+- Status: **Accepted** (bridge capture and
   server reconciliation pending; see
   [TD-0002](../technical-designs/0002-native-social-snapshots.md))
 
@@ -13,14 +13,17 @@ Player metrics can reflect historical data from either direction.
 
 ## Decision
 
-The hero row owns independent directional levels, family roles, sworn bonds,
-romantic dictionary membership and spouse-list membership. Capture each
-source completely or omit it. Read player type, stage, displayed level,
-metrics and total together. The session supplies the player identity.
-The contract owns stable domain names. Bridge Interop translates build-specific
-codes into string enums and preserves unmapped codes separately. Derive the
-path only for known stages. Use hero IDs for every link and key display names
-by ID outside the simulation roster.
+The contract defines the domain vocabulary. Bridge Interop validates and
+normalizes native storage before sending a snapshot. Each owner reports
+one special role per partner, directional levels and an atomic player
+relationship. A spouse can appear in two native collections but has one
+wire role. Keep raw conflicts in bridge diagnostics. Omit any incomplete
+map without suppressing the other observations.
+
+Wrap a known level or stage and its unmapped alternative in one value.
+Exactly one of the enum and the raw code must be present. Derive the path
+only for known stages. The session supplies player identity. Key referenced
+names by hero ID outside the simulation roster.
 
 ## Outcomes
 
