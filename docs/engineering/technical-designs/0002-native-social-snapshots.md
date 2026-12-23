@@ -1,12 +1,12 @@
 # Technical Design: Native Social Snapshots
 
 - ADR: [ADR-0003](../adr/0003-native-relationships.md)
-- Status: Contract in review. Bridge capture, persistence and live verification pending.
+- Status: Bridge capture, persistence and live verification pending.
 
 ## Source mapping
 
 Each hero ID owns outgoing observations. The session supplies the player ID.
-The legacy nativeRelations map mixes history and runtime data and collapses multiple roles.
+The legacy nativeRelations map mixes history and runtime data and collapses independent sources.
 Do not use it to construct the independent sources below.
 
 | Native source | Wire field | Consumer and verification |
@@ -14,7 +14,7 @@ Do not use it to construct the independent sources below.
 | Directory outside the roster | DayTickEvent.referencedHeroNames | Resolve by ID for display only. Roster names win. Names need not be unique. |
 | Officer List for the NPC relative to the player | nativeSocial.playerRelationship | Read type, stage, displayed level, four metrics and native total together. Omit on the player row or if any read fails. |
 | CDGIJNJECOF | nativeSocial.outgoingLevels | Compare directed entries. A sworn pair can have no level entry. |
-| Native family roles by partner | nativeSocial.familyRoles | Resolve CHILD vs FATHER from the owner perspective. Preserve multiple roles. |
+| Native family roles by partner | nativeSocial.familyRoles | One kinship role per partner, relative to the owner. |
 | CBNFNNLDMML keys | nativeSocial.swornBonds | Check each direction independently after a sworn command. |
 | MMLDBKMOPMP keys | nativeSocial.romanticBonds | Check romance membership, including spouses. |
 | DNHEHPOACFA IDs | nativeSocial.spouses | Check marriage separately from dictionary membership. Preserve discrepancies. |
@@ -34,6 +34,21 @@ nativePlayerMetrics. Continue filling those fields for older consumers from the
 same read when available. Defaults in legacy payloads cannot prove a native
 read succeeded. Use native total even when it differs from the four counters.
 The legacy favor key carries the first contextual counter.
+
+### Family capture
+
+On a child's row, `"familyRoles":{"dad":"FATHER"}` describes the father.
+On the father's row the child may appear as `CHILD`. Read each direction
+independently. A family `BROTHER` is a sibling. Sworn membership belongs
+in `swornBonds` and progression belongs in the stage field.
+
+Deduplicate identical observations. If two distinct roles resolve for one
+partner, log the owner, partner and conflicting inputs in the bridge. Omit
+the owner's entire `familyRoles` map for this tick, retaining other complete
+sources. The consumer keeps the last confirmed family map. An empty map
+would clear it, and sending only the remaining partners would silently drop
+the conflicting partner. Never choose a winner by input order or mutate the
+save during capture.
 
 ### Vocabulary and unknown codes
 
@@ -56,6 +71,11 @@ maps of a complete read. Preserve unknowns for diagnostics and skip decisions
 that require their meaning. A new wire enum name requires consumer support.
 
 ## Migration and Rollout
+
+The unreleased array values from #29 are replaced by scalar enum strings.
+Refresh bridge fixtures and rebuild development consumers together. Array
+payloads are rejected, including singletons. Released v2.1.0 payloads omit
+this optional source and remain readable.
 
 1. Rebuild Kotlin consumers with the new artifact. Optional JSON fields preserve
    old payloads but Kotlin constructor signatures change. Update C# fixture pins.

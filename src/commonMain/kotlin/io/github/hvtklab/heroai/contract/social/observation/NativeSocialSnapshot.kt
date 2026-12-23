@@ -12,7 +12,8 @@ data class NativeSocialSnapshot(
     val outgoingLevels: Map<HeroId, RelationLevel>? = null,
     /** Disjoint supplement to outgoingLevels, replaced together with that map. */
     val unknownOutgoingLevelCodes: Map<HeroId, Int>? = null,
-    val familyRoles: Map<HeroId, Set<FamilyRole>>? = null,
+    /** Each partner has one kinship role relative to this owner. Omit the entire map on conflict. */
+    val familyRoles: Map<HeroId, FamilyRole>? = null,
     val swornBonds: Set<HeroId>? = null,
     val romanticBonds: Set<HeroId>? = null,
     val spouses: Set<HeroId>? = null,

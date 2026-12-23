@@ -61,9 +61,7 @@
                         },
                         "outgoingLevels": {},
                         "familyRoles": {
-                            "hero_child": [
-                                "CHILD"
-                            ]
+                            "hero_child": "CHILD"
                         },
                         "swornBonds": [
                             "hero_liubei"
@@ -131,9 +129,7 @@
                     "nativeSocial": {
                         "outgoingLevels": {},
                         "familyRoles": {
-                            "hero_zhangxiong": [
-                                "CHILD"
-                            ]
+                            "hero_zhangxiong": "CHILD"
                         },
                         "romanticBonds": [
                             "hero_lover",

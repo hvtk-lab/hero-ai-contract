@@ -65,7 +65,7 @@ class EventBatchGoldenFixtureTest {
                                     total = 75,
                                 ),
                                 outgoingLevels = emptyMap(),
-                                familyRoles = mapOf(HeroId("hero_child") to setOf(FamilyRole.CHILD)),
+                                familyRoles = mapOf(HeroId("hero_child") to FamilyRole.CHILD),
                                 swornBonds = setOf(HeroId("hero_liubei")),
                                 romanticBonds = emptySet(),
                                 spouses = emptySet(),
@@ -85,7 +85,7 @@ class EventBatchGoldenFixtureTest {
                             name = "Zhang He",
                             nativeSocial = NativeSocialSnapshot(
                                 outgoingLevels = emptyMap(),
-                                familyRoles = mapOf(HeroId("hero_zhangxiong") to setOf(FamilyRole.CHILD)),
+                                familyRoles = mapOf(HeroId("hero_zhangxiong") to FamilyRole.CHILD),
                                 romanticBonds = setOf(HeroId("hero_lover"), HeroId("hero_spouse")),
                                 spouses = setOf(HeroId("hero_spouse")),
                             ),

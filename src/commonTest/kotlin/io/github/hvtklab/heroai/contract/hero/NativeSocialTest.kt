@@ -51,6 +51,23 @@ class NativeSocialTest {
     }
 
     @Test
+    fun familyRoleIsScalarAndRelativeToTheOwner() {
+        val json = """{"familyRoles":{"a":"FATHER","b":"CHILD"}}"""
+        val snapshot = ContractJson.decodeFromString<NativeSocialSnapshot>(json)
+        assertEquals(mapOf(a to FamilyRole.FATHER, b to FamilyRole.CHILD), snapshot.familyRoles)
+        assertEquals(json, ContractJson.encodeToString(snapshot))
+    }
+
+    @Test
+    fun rejectArrayValuedFamilyRoles() {
+        for (roles in listOf("""["FATHER"]""", """["FATHER","BROTHER"]""", "[]")) {
+            assertFailsWith<SerializationException> {
+                ContractJson.decodeFromString<NativeSocialSnapshot>("""{"familyRoles":{"b":$roles}}""")
+            }
+        }
+    }
+
+    @Test
     fun independentSourcesDoNotSynthesizeReverseLevelsOrRoles() {
         val rows = listOf(
             HeroSnapshot(a, "A", nativeSocial = NativeSocialSnapshot(
@@ -115,7 +132,7 @@ class NativeSocialTest {
     fun rejectSelfReferencesForEverySource() {
         for (source in listOf(
             NativeSocialSnapshot(outgoingLevels = mapOf(a to RelationLevel.UNACQUAINTED)),
-            NativeSocialSnapshot(familyRoles = mapOf(a to setOf(FamilyRole.CHILD))),
+            NativeSocialSnapshot(familyRoles = mapOf(a to FamilyRole.CHILD)),
             NativeSocialSnapshot(swornBonds = setOf(a)),
             NativeSocialSnapshot(romanticBonds = setOf(a)),
             NativeSocialSnapshot(spouses = setOf(a)),
