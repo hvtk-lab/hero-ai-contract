@@ -5,15 +5,24 @@ one person's perspective. A campaign unfolds through the choices of many
 people, including those outside the player's sight. What one person
 remembers as an act of loyalty, another may remember as a betrayal.
 
-Our long-term aim is to make the range of actions available to the player
-progressively available to NPCs. For each player action, ask what an NPC
-would need to know, why they might want to act, and whose authority or
-consent they would need.
+Our long-term aim is to replace automated decisions across the campaign
+map for every faction, including work the player delegates. The same
+people who remember a broken promise should decide whom to appoint,
+where to send supplies and whether to risk an army to relieve an ally.
+The base game keeps control of tactics inside battles.
 
-Ask the reverse question too. If an NPC in this office would have to wait
-for a report, earn someone's trust or seek permission, what gives the
-player access to that information or power? The player decides what their
-hero values. Other people decide how to respond.
+For each action available to the player, ask what an NPC would need to
+know, why they might act and whose authority or consent they would need.
+The player keeps the native strategic overview and chooses how to govern.
+Knowing where every army stands cannot tell a ruler who will answer a
+call for help.
+
+## History sets the opening conditions
+
+Prioritize the history of this save. Biographies and historical ties can
+shape initial expectations. An alliance that never formed in recorded
+history can become the foundation of a campaign. A famous oath may never
+be sworn. A more historically directed mode is a possible later experiment.
 
 ## Three ways to pursue a goal
 
@@ -41,8 +50,8 @@ Both the flow of information and the distribution of authority matter.
 
 ## How the pieces fit
 
-- [Player experience](player-experience.md) explores freedom of choice
-  under the same social and informational limits that shape NPC decisions.
+- [Player experience](player-experience.md) explores the challenge of
+  governing through people with their own interests.
 - [Hero identity](hero-identity.md) and [social context](social-context.md)
   explain why personal values, family obligations and public duties can clash.
 - [Information and beliefs](information-and-beliefs.md) follows a fact
@@ -54,17 +63,19 @@ Both the flow of information and the distribution of authority matter.
 - [Social simulation](social-simulation.md) is our first application.
   Relationships shape whose advice a hero trusts, and the consequences
   of acting on that advice can change the relationship.
+- [Authority and delegation](authority-and-delegation.md) and
+  [faction governance](faction-and-governance.md) connect personal choices
+  to the way a growing territory is governed.
+- [Strategic automation](strategic-automation.md) follows a plan from
+  council to campaign. [Native game integration](native-game-integration.md)
+  sets the boundaries for taking over decisions safely.
 - [AI-assisted simulation](ai-assisted-simulation.md) explores how optional
   language models could help heroes interpret events and express themselves.
-
-Recruitment, faction politics, military planning, diplomacy, and
-administration are possible future applications. These examples describe
-direction. They do not promise support for any particular game action.
 
 ## Boundaries
 
 The game determines which changes have taken effect. The server owns
-simulated intentions, experiences, and proposals. The bridge observes
+simulated intentions, experiences, proposals and strategic plans. The bridge observes
 the game and executes supported actions through verified native paths.
 Preserve saves, test invariants deterministically, and keep decisions
 explainable and replayable. Gameplay must work offline without an API

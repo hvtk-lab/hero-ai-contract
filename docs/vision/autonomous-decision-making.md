@@ -23,6 +23,12 @@ at the time, even after the campaign reveals what really happened.
 4. Observe the outcome and update the hero's memory. A failed request may
    change future choices even when the game state stays the same.
 
+The weight of personal ambition, family safety, a sworn promise and the
+faction's survival can differ between heroes and change during a lifetime.
+An officer might obey an order at great personal cost, then refuse a
+similar order after seeing how the ruler treated the survivors.
+See [authority and delegation](authority-and-delegation.md).
+
 Utility scoring is one candidate for comparing alternatives. A decision
 trace should let a developer reconstruct which facts the hero knew, which
 options were available, and why one was chosen. The scoring algorithm is

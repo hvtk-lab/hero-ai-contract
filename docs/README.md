@@ -34,7 +34,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 
 ## 2. Product & Architecture
 
-- [Vision](./vision/README.md) — how players and NPCs shape a campaign through choices made with limited knowledge and authority
+- [Vision](./vision/README.md) — how individual judgment, delegated authority and competing loyalties shape strategy across the campaign map
 - [Relationship Domain](./architecture/relationship-domain.md) — directional axes, native/simulated/effective states, conflict policy
 
 ## 3. Engineering Index

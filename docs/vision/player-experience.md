@@ -7,9 +7,9 @@ your oath may demand guarantees the next time you ask for help.
 
 ## A city falls
 
-Imagine playing Liu Bei. A messenger says Xiapi has fallen. He saw enemy
-banners over the gate at dusk. He left before he could learn whether
-Zhang Fei escaped. A second rider blames the garrison commander.
+Imagine playing Liu Bei. The map shows that Xiapi has fallen. A messenger
+saw enemy banners over the gate at dusk. He left before he could learn
+why the defenders withdrew. A second rider blames the garrison commander.
 
 You can dispatch scouts, question the rider, ask Guan Yu for his judgment,
 or act before the trail goes cold. Waiting might spare an innocent officer
@@ -34,11 +34,20 @@ can grant it. If someone resists, show what the hero could observe and
 leave room for a conversation. A player should be able to learn from a
 mistake without gaining access to another hero's private thoughts.
 
-## Where the game sets limits
+## Governing a growing realm
 
-The aspiration is a shared set of rules for access to information, authority,
-consent and consequences. A human may know history or see details the base
-game reveals. We cannot assume those screens can be hidden or orders intercepted.
-Start with what the mod controls, such as reports, conversations and the
-player's journal. Make the limits of any optional restrictions clear and
-preserve an accessible way to understand the choices available.
+Keep the native map, lists, notifications and manual controls available.
+Even a visible loyalty score leaves room for uncertainty about how an
+officer will respond when an order puts their family at risk. A stricter
+fog of war or an intelligence network for the player can wait.
+
+Early on, the player may know every officer personally and manage one
+city by hand. Later, sound appointments should make it possible to leave
+several districts in capable hands. Bring the ruler consequential disputes,
+requests for exceptions and credible warnings. Routine successes should
+require little attention. A player who prefers direct control can still
+use native orders within their authority.
+
+The reward for [good delegation](authority-and-delegation.md) is time to
+think about the next campaign. A pattern of favoritism, broken promises
+or contradictory orders can consume that time even in a prosperous realm.

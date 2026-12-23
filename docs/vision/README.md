@@ -13,6 +13,10 @@ experiences we want to explore. For shipped behavior, see the
 | How does an NPC choose what to do? | [Autonomous decision making](autonomous-decision-making.md) |
 | How can a conversation change a decision? | [Deliberation](deliberation.md) |
 | How can a shared experience change two people differently? | [Social simulation](social-simulation.md) |
+| What can a ruler delegate, and when might an officer refuse? | [Authority and delegation](authority-and-delegation.md) |
+| How do people, clans and offices shape a faction's strategy? | [Faction and governance](faction-and-governance.md) |
+| How should officers plan and coordinate across the campaign map? | [Strategic automation](strategic-automation.md) |
+| Which decisions should the mod take over, and what stays native? | [Native game integration](native-game-integration.md) |
 | Where could a language model add depth? | [AI-assisted simulation](ai-assisted-simulation.md) |
 
 One way to review a proposed feature is to play the same incident twice,

@@ -1,8 +1,14 @@
 # Information and beliefs
 
-Fog of war extends to other people's motives, loyalties and intentions.
-In the [product vision](product-vision.md), an event can affect a hero's
-judgment only through information that could have reached them.
+Start with broad strategic awareness for NPCs. An officer can know which
+faction holds a city and where the major fronts are. Precise enemy orders,
+secret negotiations and private motives need a plausible source. A hero
+may infer a plan from troop movements and still guess wrong.
+
+The [player](player-experience.md) keeps the game's strategic overview.
+Seeing troop numbers on the map does not automatically share them with
+every adviser. The examples below explore how more detailed intelligence
+and delays could develop over time.
 
 ## Follow one report
 
@@ -27,8 +33,8 @@ reach the commander long after the rumor reaches court.
   selectively. Kinship alone cannot reveal a private conversation.
 - **Official channels.** Reports travel through people with access and
   responsibility. A commander may delay a report or omit a costly mistake.
-- **Public news.** Distance, travel and disruption affect when news arrives.
-  A public event can remain unknown to a distant hero.
+- **Public news.** A later simulation could let distance, travel and
+  disruption affect when a distant hero learns about an event.
 
 Ask who observed a claim, who relayed it, when it was learned and why the
 recipient would trust it. A report can be credible and already out of date.
