@@ -1318,6 +1318,8 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationLevel 
 	public static final field FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field GOOD_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field GRUDGE Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field KINDRED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field LIFEBOUND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field UNACQUAINTED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getTier ()I

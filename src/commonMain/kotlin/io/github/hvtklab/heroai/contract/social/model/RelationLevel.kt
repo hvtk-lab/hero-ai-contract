@@ -13,4 +13,6 @@ enum class RelationLevel(val tier: Int) {
     GOOD_FRIEND(3),
     BEST_FRIEND(4),
     BONDED(5),
+    KINDRED(6),
+    LIFEBOUND(7),
 }
