@@ -19,9 +19,10 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 | 7 | Why was a single technical decision made? | [`engineering/adr/`](./engineering/adr/) |
 | 8 | How is a specific subsystem designed technically? | [`engineering/technical-designs/`](./engineering/technical-designs/) |
 | 9 | What are we building now / next? | GitHub Issues in `hero-ai-contract` (cross-repo) or each repo |
-| 10 | Where is the product going? | [`vision/product-vision.md`](./vision/product-vision.md) |
+| 10 | Where is the product going? | [Vision and reading guide](./vision/README.md) |
 | 11 | What is the relationship model (axes, states, conflicts)? | [`architecture/relationship-domain.md`](./architecture/relationship-domain.md) |
 | 12 | Which native relationship behaviors affect the suite? | [`research/native-social/`](./research/native-social/README.md) |
+| 13 | What can the game guide, other games and mods teach us? | [Design references](./research/references/README.md) |
 
 ## 1. Repositories in the Hero AI Suite
 
@@ -34,10 +35,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 
 ## 2. Product & Architecture
 
-- [Product Vision](./vision/product-vision.md) — how NPCs act independently and deliberate with the player or each other
-  - [Autonomous Decision Making](./vision/autonomous-decision-making.md) — what a hero knows and how they choose
-  - [Deliberation](./vision/deliberation.md) — proposals, disagreement, and consent
-  - [Social Simulation](./vision/social-simulation.md) — how relationships and decisions shape each other
+- [Vision](./vision/README.md) — how individual judgment, delegated authority and competing loyalties shape strategy across the campaign map
 - [Relationship Domain](./architecture/relationship-domain.md) — directional axes, native/simulated/effective states, conflict policy
 
 ## 3. Engineering Index
@@ -51,3 +49,4 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
   - [TD-0002: Native Social Snapshots](./engineering/technical-designs/0002-native-social-snapshots.md)
 - **Research**:
   - [Native Social Research](./research/native-social/README.md) — directionality, progression and evidence of social bonds
+  - [Design references](./research/references/README.md) — life outside office, clan politics and campaign decisions

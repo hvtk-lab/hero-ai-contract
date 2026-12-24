@@ -49,6 +49,16 @@ cautious NPC may need more points to reach BestFriend while sharing the
 same maximum Respect as anyone else. Keep the mechanisms separate when
 tracing: metric cap, gain modifier, progression threshold, eligibility.
 
+## Quarterly changes and family standing
+
+The [Family guide](../references/README.md#family-holdings-and-personal-funds)
+suggests a possible source of changes between the player and a retainer.
+To test it, compare the same pair across a quarter boundary with different
+family standings. Record both directions before and after the tick and
+after reload. Keep other interactions and mod writes out of the comparison.
+Check NPC pairs separately. Until verified, leave the cause of an observed
+change open and avoid applying a second adjustment.
+
 ## Historical initialization (player entry only)
 
 When the player enters a scenario, historical levels seed player-facing
