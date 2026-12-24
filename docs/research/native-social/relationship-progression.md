@@ -1,5 +1,21 @@
 # Native Relationship Progression
 
+## Player sworn progression
+
+The [bridge reload study](https://github.com/hvtk-lab/game-bridge/pull/71) observed one player pair across three stages. Each observation kept type `SWORN_BOND`. The pair had no corresponding directional level entries.
+
+| Stage | Displayed level | Observed total |
+|---|---|---:|
+| BROTHER | BONDED | 1440 |
+| GOOD_BROTHER | KINDRED | 1625 |
+| BEST_BROTHER | LIFEBOUND | 2531 |
+
+These totals are samples. Do not infer a transition from the score alone or apply player progression to NPC pairs.
+
+Older bridges can still send `unknownCode`. Preserve that observation as supplied. Deploy consumers that understand the new enum names before enabling writers that send them. The bridge owns translation of native codes.
+
+## Stage survey
+
 **Confirmed within the recorded survey.** The [progression study](https://github.com/hvtk-lab/hero-ai-contract/pull/28)
 describes the player-facing branches below. The [native enum survey](https://github.com/hvtk-lab/game-bridge/blob/cc7b0ee8b080d6fa9c1af02528032c2f4b203166/docs/native/investigations/native-layout.md)
 records the build-specific mapping. The arrows group related stages in order.

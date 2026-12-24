@@ -1,0 +1,66 @@
+[
+    {
+        "type": "SWORN_BOND",
+        "stage": {
+            "stage": "GOOD_BROTHER"
+        },
+        "level": {
+            "level": "KINDRED"
+        },
+        "metrics": {
+            "favor": 925,
+            "respect": 300,
+            "gratitude": 300,
+            "approval": 100
+        },
+        "total": 1625
+    },
+    {
+        "type": "SWORN_BOND",
+        "stage": {
+            "stage": "GOOD_BROTHER"
+        },
+        "level": {
+            "unknownCode": 6
+        },
+        "metrics": {
+            "favor": 925,
+            "respect": 300,
+            "gratitude": 300,
+            "approval": 100
+        },
+        "total": 1625
+    },
+    {
+        "type": "SWORN_BOND",
+        "stage": {
+            "stage": "BEST_BROTHER"
+        },
+        "level": {
+            "level": "LIFEBOUND"
+        },
+        "metrics": {
+            "favor": 1831,
+            "respect": 300,
+            "gratitude": 300,
+            "approval": 100
+        },
+        "total": 2531
+    },
+    {
+        "type": "SWORN_BOND",
+        "stage": {
+            "stage": "BEST_BROTHER"
+        },
+        "level": {
+            "unknownCode": 7
+        },
+        "metrics": {
+            "favor": 1831,
+            "respect": 300,
+            "gratitude": 300,
+            "approval": 100
+        },
+        "total": 2531
+    }
+]

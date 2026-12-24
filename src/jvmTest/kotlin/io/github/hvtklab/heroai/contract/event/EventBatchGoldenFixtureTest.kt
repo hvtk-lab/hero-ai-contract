@@ -26,6 +26,26 @@ import kotlin.test.Test
 
 class EventBatchGoldenFixtureTest {
     @Test
+    fun swornPlayerLevelsRoundTripAlongsideLegacyUnknownCodes() {
+        val samples = listOf(
+            Triple(RelationStage.GOOD_BROTHER, RelationLevel.KINDRED, 925),
+            Triple(RelationStage.BEST_BROTHER, RelationLevel.LIFEBOUND, 1831),
+        ).flatMap { (stage, level, favor) ->
+            val observation = NativePlayerRelationship(
+                RelationType.SWORN_BOND, NativeRelationStage(stage), NativeRelationLevel(level),
+                NativePlayerMetrics(favor, 300, 300, 100), favor + 700,
+            )
+            listOf(observation, observation.copy(level = NativeRelationLevel(unknownCode = level.tier)))
+        }
+        assertMatchesGoldenFixture(
+            fileName = "sworn-player-levels.json",
+            actual = samples,
+            encode = { ContractJsonPretty.encodeToString(it) },
+            decode = { ContractJsonPretty.decodeFromString<List<NativePlayerRelationship>>(it) },
+        )
+    }
+
+    @Test
     fun eventBatchRequestMatchesGoldenFixture() {
         val sample = BridgeSendEventsRequest(
             schemaVersion = 1,
