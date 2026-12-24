@@ -18,6 +18,26 @@ During a handover, account for work already in flight and check the result
 before retrying. If control cannot be isolated safely, leave that action
 under native control until the integration is understood.
 
+## When the game models only part of a hero's life
+
+Check each decision and its effects separately. For example, a family
+may own land while the finances of an individual officer remain unknown.
+Observe who makes a purchase, who pays, who holds the plot and what
+survives a reload. An unreadable balance tells us nothing about whether
+the game tracks it. See [family holdings and personal funds](../research/references/README.md#family-holdings-and-personal-funds).
+
+Let the game own the changes it already applies. The server can model
+why a hero wants an estate and compare possible purchases with observed
+choices before taking over a decision. Add a separate simulation only for
+a verified gap. Keep hypothetical savings separate from spendable game
+funds. Reconcile the outcome before crediting income or charging a cost.
+
+Recheck these boundaries when the game changes. If a new build starts
+handling a previously simulated effect, pause the overlapping behavior.
+Compare existing saves, settle pending actions and verify the native
+result after reload before retiring the duplicate logic. Preserve the
+hero's history without replaying old payments or relationship changes.
+
 ## Boundaries
 
 | Area | Direction |

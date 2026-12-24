@@ -26,6 +26,31 @@ who deserves credit for completing the same commission.
 Which changes can be observed, attributed and verified after reload?
 Keep build-specific answers with the bridge.
 
+## Family holdings and personal funds
+
+**Confirmed in the guide.** On the same build, compare the Family,
+Private Estate and Family Technology lessons. They describe several
+different interests in the same city.
+
+| Topic | What the guide describes |
+|---|---|
+| Land and defense | Families favor their faction's territory when buying plots. Losing a city can cost them their holdings. Sufficient holdings support private barracks and troops that help defend the city. |
+| Income and expertise | Private commercial buildings can pay the player personally. Family research uses family funds. Commerce Mastery benefits city tax revenue. |
+| Relations between families | Amity, personal ties to the family head and shared interests contribute to the relationship score. Competition for land can divide allies. Better relations reduce the premium on property purchases and can unlock borrowing retainers. |
+| Quarterly relationships | The player's standing with a family can improve or worsen personal relations with its retainers each quarter. |
+
+**Inferred.** A family may have a reason to defend a particular city
+even when its ruler wants troops elsewhere. A change in the player's
+relationship with a retainer at a quarter boundary could have a family
+cause. Timing alone cannot establish it.
+
+**Unknown.** Do ordinary NPCs have persistent personal balances, receive
+pay or rent, spend independently or trade between cities? The guide's
+description of family holdings and player income leaves these questions
+open. It also leaves open whether quarterly effects extend to NPC pairs.
+The [integration approach](../../vision/native-game-integration.md)
+explains how to handle partial evidence.
+
 ## Games and mods
 
 The comparison questions below are design hypotheses. The linked sources
