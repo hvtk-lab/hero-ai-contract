@@ -5,6 +5,11 @@ one person's perspective. A campaign unfolds through the choices of many
 people, including those outside the player's sight. What one person
 remembers as an act of loyalty, another may remember as a betrayal.
 
+A full campaign can follow a free traveler, an officer serving a lord or
+a ruler. A merchant who prospers through trade and keeps a promise across
+enemy lines has a story worth playing even if they never hold office.
+NPCs should be able to pursue lives of their own outside faction service.
+
 Our long-term aim is to replace automated decisions across the campaign
 map for every faction, including work the player delegates. The same
 people who remember a broken promise should decide whom to appoint,
@@ -13,7 +18,8 @@ The base game keeps control of tactics inside battles.
 
 For each action available to the player, ask what an NPC would need to
 know, why they might act and whose authority or consent they would need.
-The player keeps the native strategic overview and chooses how to govern.
+The player keeps the native strategic overview. Their position determines
+which decisions they can make for others.
 Knowing where every army stands cannot tell a ruler who will answer a
 call for help.
 
@@ -50,8 +56,8 @@ Both the flow of information and the distribution of authority matter.
 
 ## How the pieces fit
 
-- [Player experience](player-experience.md) explores the challenge of
-  governing through people with their own interests.
+- [Player experience](player-experience.md) follows choices on the road,
+  in service and in command.
 - [Hero identity](hero-identity.md) and [social context](social-context.md)
   explain why personal values, family obligations and public duties can clash.
 - [Information and beliefs](information-and-beliefs.md) follows a fact

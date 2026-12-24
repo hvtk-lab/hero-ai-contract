@@ -20,6 +20,19 @@ The same tensions apply to diplomacy. An envoy may favor peace to protect
 a trade route while a victorious commander sees a chance to seize a pass.
 An alliance depends in part on who can credibly speak for each side.
 
+## Clans as political actors
+
+A clan can build influence through trade, marriages, offices and private
+forces. Its members may form a bloc at court, ally with another house,
+contest a succession, rebel or seek to absorb a rival clan. Ask who can
+speak for the family, who commits resources and who stands to lose.
+Relatives may back opposite sides. A family feud can also end in mediation.
+
+Imagine a distant governor whose kin supply the local garrison. A broken
+road makes their support more important. An order to surrender grain now
+tests the ruler's practical reach and the governor's loyalties. Keep family
+assets distinct from public stores and respect the game's confirmed transfers.
+
 ## What survives a change of office?
 
 A new governor can inherit stores, unfinished defenses, reports and public

@@ -39,7 +39,8 @@ time or quietly undoing the event to restore a simulated plan.
 
 ## Learning from other projects
 
-Study campaign overhauls, adviser interactions and other mods for ideas.
+Study [the game guide and related projects](../research/references/README.md)
+for ideas about individual careers, adviser interactions and campaign planning.
 Credit the creators and link the work in the research that uses it. Record
 what was learned, what needs testing in this game and any permissions
 required before reusing code or assets. Keep build-specific findings near

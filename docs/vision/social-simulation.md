@@ -24,6 +24,24 @@ Keep observed relationships separate from simulated intentions. Learn
 caps, thresholds, and eligibility from native behavior. Where a rule
 remains unknown, record actual outcomes and respect native limits.
 
+## Challenges and disputes
+
+Heroes may spar to learn, defend a reputation or contest a rival's proposal.
+A clan might nominate a representative for a duel, debate or military exercise.
+Who agreed to compete, what did they stake and who witnessed the result?
+Let the game resolve playable encounters. Verify each route before assuming
+NPCs can start and finish it independently.
+
+In a romantic rivalry, victory should weigh heavily in the recipient's
+decision. They can still accept the original proposal, decline it or ask for
+time. Marking someone expresses interest. It grants no veto. Winning alone
+cannot dissolve an existing bond or establish a new one. A public challenge
+might earn admiration for skill and resentment at the intrusion.
+
+Tell the player who won, what the recipient decided and which relationship
+changes actually took effect. Apply the same distinction when the player
+receives a proposal or two NPCs compete without the player.
+
 ## How relationships influence decisions
 
 Imagine a commander receiving a request for reinforcements from a rival.

@@ -5,6 +5,28 @@ freedom to choose a course of action and lives with what others make of it.
 Playing Guan Yu, you can abandon an old allegiance. People who trusted
 your oath may demand guarantees the next time you ask for help.
 
+## One journey, three positions
+
+Start free. Buy a local specialty where it is cheap and travel to sell it
+in another city. A skilled trading companion improves the deal. The longer
+route may pay more, but your party needs rest and a friend is waiting for
+a delivery. A reliable partnership can build the family's expertise and
+give both travelers a reason to turn down a lord's invitation.
+
+Start under that lord, or accept the invitation later. Now the same journey
+competes with a quarterly assignment. Can you finish within budget, ask
+for leave or persuade your old partner to go alone? Your superior may
+remember who earned the credit. Your partner may remember who took the risk.
+
+Play the ruler and you can offer an appointment, nominate another officer
+or accept the merchant's refusal. The trader's personal wealth and contacts
+remain theirs. A post grants only the authority and funds attached to it.
+
+On joining or leaving service, revisit which agreements can operate under
+the [game's rules](../research/references/README.md). A suspended pact
+can still matter to the people who made it. Keep their shared history
+through changes of allegiance. Apply the same questions to NPCs.
+
 ## A city falls
 
 Imagine playing Liu Bei. The map shows that Xiapi has fallen. A messenger
@@ -41,8 +63,8 @@ Even a visible loyalty score leaves room for uncertainty about how an
 officer will respond when an order puts their family at risk. A stricter
 fog of war or an intelligence network for the player can wait.
 
-Early on, the player may know every officer personally and manage one
-city by hand. Later, sound appointments should make it possible to leave
+A ruler may know every officer personally and manage one city by hand.
+As the realm grows, sound appointments should make it possible to leave
 several districts in capable hands. Bring the ruler consequential disputes,
 requests for exceptions and credible warnings. Routine successes should
 require little attention. A player who prefers direct control can still

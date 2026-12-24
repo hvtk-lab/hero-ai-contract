@@ -22,6 +22,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 | 10 | Where is the product going? | [Vision and reading guide](./vision/README.md) |
 | 11 | What is the relationship model (axes, states, conflicts)? | [`architecture/relationship-domain.md`](./architecture/relationship-domain.md) |
 | 12 | Which native relationship behaviors affect the suite? | [`research/native-social/`](./research/native-social/README.md) |
+| 13 | What can the game guide, other games and mods teach us? | [Design references](./research/references/README.md) |
 
 ## 1. Repositories in the Hero AI Suite
 
@@ -48,3 +49,4 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
   - [TD-0002: Native Social Snapshots](./engineering/technical-designs/0002-native-social-snapshots.md)
 - **Research**:
   - [Native Social Research](./research/native-social/README.md) — directionality, progression and evidence of social bonds
+  - [Design references](./research/references/README.md) — life outside office, clan politics and campaign decisions
