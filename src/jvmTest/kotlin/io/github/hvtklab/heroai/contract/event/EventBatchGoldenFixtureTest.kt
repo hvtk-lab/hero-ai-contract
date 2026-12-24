@@ -26,6 +26,25 @@ import kotlin.test.Test
 
 class EventBatchGoldenFixtureTest {
     @Test
+    fun negativeLevelsPreserveDirectionAndLegacyCodes() {
+        val levels = listOf(
+            RelationLevel.BLOOD_FEUD, RelationLevel.MORTAL_ENEMIES, RelationLevel.BITTER_ENEMIES,
+            RelationLevel.ANTAGONISTIC, RelationLevel.GRUDGE, RelationLevel.AT_ODDS,
+        )
+        kotlin.test.assertEquals((-6..-1).toList(), levels.map { it.tier })
+        val observations = NativeSocialSnapshot(
+            outgoingLevels = levels.associate { HeroId("target_${-it.tier}") to NativeRelationLevel(it) } +
+                (HeroId("legacy") to NativeRelationLevel(unknownCode = -6)),
+        )
+        assertMatchesGoldenFixture(
+            fileName = "negative-outgoing-levels.json",
+            actual = observations,
+            encode = { ContractJsonPretty.encodeToString(it) },
+            decode = { ContractJsonPretty.decodeFromString<NativeSocialSnapshot>(it) },
+        )
+    }
+
+    @Test
     fun swornPlayerLevelsRoundTripAlongsideLegacyUnknownCodes() {
         val samples = listOf(
             Triple(RelationStage.GOOD_BROTHER, RelationLevel.KINDRED, 925),

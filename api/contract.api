@@ -1313,6 +1313,8 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationLevel 
 	public static final field ANTAGONISTIC Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field AT_ODDS Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field BEST_FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field BITTER_ENEMIES Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field BLOOD_FEUD Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field BONDED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/RelationLevel$Companion;
 	public static final field FRIEND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
@@ -1320,6 +1322,7 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationLevel 
 	public static final field GRUDGE Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field KINDRED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field LIFEBOUND Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public static final field MORTAL_ENEMIES Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static final field UNACQUAINTED Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getTier ()I

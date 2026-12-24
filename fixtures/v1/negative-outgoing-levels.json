@@ -1,0 +1,25 @@
+{
+    "outgoingLevels": {
+        "target_6": {
+            "level": "BLOOD_FEUD"
+        },
+        "target_5": {
+            "level": "MORTAL_ENEMIES"
+        },
+        "target_4": {
+            "level": "BITTER_ENEMIES"
+        },
+        "target_3": {
+            "level": "ANTAGONISTIC"
+        },
+        "target_2": {
+            "level": "GRUDGE"
+        },
+        "target_1": {
+            "level": "AT_ODDS"
+        },
+        "legacy": {
+            "unknownCode": -6
+        }
+    }
+}
