@@ -1,5 +1,18 @@
 # Native Relationship Progression
 
+## Directional hostility
+
+The six levels in increasing severity are `AT_ODDS`, `GRUDGE`, `ANTAGONISTIC`,
+`BITTER_ENEMIES`, `MORTAL_ENEMIES` and `BLOOD_FEUD`. The bridge owns their
+native code and localization mappings. A negative observation can have a
+positive reverse observation, an absent reverse entry or an unavailable
+reverse map. Never synthesize the reverse value.
+
+The December 25 survey found all six in NPC observations. It did not establish
+player transition thresholds, narrative causes or the effect of any command.
+Older readers need a contract upgrade before writers send the three new names.
+Retain legacy unknown codes as received.
+
 ## Player sworn progression
 
 The [bridge reload study](https://github.com/hvtk-lab/game-bridge/pull/71) observed one player pair across three stages. Each observation kept type `SWORN_BOND`. The pair had no corresponding directional level entries.

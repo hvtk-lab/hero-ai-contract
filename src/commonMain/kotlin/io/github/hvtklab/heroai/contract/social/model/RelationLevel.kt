@@ -4,6 +4,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class RelationLevel(val tier: Int) {
+    BLOOD_FEUD(-6),
+    MORTAL_ENEMIES(-5),
+    BITTER_ENEMIES(-4),
     ANTAGONISTIC(-3),
     GRUDGE(-2),
     AT_ODDS(-1),
