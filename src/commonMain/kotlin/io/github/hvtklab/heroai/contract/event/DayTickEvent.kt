@@ -13,4 +13,6 @@ data class DayTickEvent(
     val heroes: List<HeroSnapshot>,
     /** Display names for referenced partners outside the simulation roster. */
     val referencedHeroNames: Map<HeroId, String>? = null,
+    /** Hero IDs explicitly confirmed deceased in the native world roster (`Death` status). */
+    val deceasedHeroIds: Set<HeroId>? = null,
 ) : BridgeEvent
