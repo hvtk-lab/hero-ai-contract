@@ -1415,6 +1415,7 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationStage$
 
 public final class io/github/hvtklab/heroai/contract/social/model/RelationType : java/lang/Enum {
 	public static final field ACQUAINTED Lio/github/hvtklab/heroai/contract/social/model/RelationType;
+	public static final field BELOVED Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field BROTHER Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field CHILDREN Lio/github/hvtklab/heroai/contract/social/model/RelationType;
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/RelationType$Companion;
@@ -1437,6 +1438,7 @@ public final class io/github/hvtklab/heroai/contract/social/model/RelationType$C
 }
 
 public final class io/github/hvtklab/heroai/contract/social/model/SpecialRelationType : java/lang/Enum {
+	public static final field BELOVED Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
 	public static final field BROTHER Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
 	public static final field CHILD Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType$Companion;
