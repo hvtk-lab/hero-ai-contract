@@ -1,7 +1,7 @@
 package io.github.hvtklab.heroai.contract.command
 
 import io.github.hvtklab.heroai.contract.social.model.HeroPair
-import io.github.hvtklab.heroai.contract.social.model.RelationType
+import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.common.id.CommandId
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -11,5 +11,5 @@ import kotlinx.serialization.Serializable
 data class SetRelationCommand(
     override val commandId: CommandId,
     val pair: HeroPair,
-    val relationType: RelationType,
+    val relation: SpecialRelationType,
 ) : ServerCommand

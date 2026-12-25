@@ -19,7 +19,6 @@ import io.github.hvtklab.heroai.contract.social.journal.SocialEventDto
 import io.github.hvtklab.heroai.contract.social.journal.SocialReasonDto
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
-import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.overview.SocialOverviewDto
 import io.github.hvtklab.heroai.contract.social.overview.SocialRelationshipDto
 import kotlin.test.Test
@@ -44,7 +43,6 @@ class SocialOverviewAndCrushGoldenFixtureTest {
                 SocialRelationshipDto(
                     heroA = HeroRef(HeroId("hero_caocao"), "Cao Cao", FactionId("faction_wei")),
                     heroB = HeroRef(HeroId("hero_dongzhuo"), "Dong Zhuo"),
-                    relationType = RelationType.HOSTILE,
                     metrics = RelationMetrics(favor = -193),
                     relationLevel = RelationLevel.GRUDGE,
                 ),

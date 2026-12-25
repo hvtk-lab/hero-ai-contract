@@ -16,4 +16,14 @@ enum class SpecialRelationType {
     /** Extramarital romantic partner / affair (native stage `LOVER`, "Lover" / 情人), or unclassified romance dictionary entry. */
     LOVER,
     SPOUSE,
+    ;
+
+    val isBloodRelative: Boolean
+        get() = this == FATHER || this == MOTHER || this == CHILD || this == BROTHER || this == SISTER
+
+    val isRomantic: Boolean
+        get() = this == BELOVED || this == LOVER || this == SPOUSE
+
+    val isSworn: Boolean
+        get() = this == SWORN_BOND
 }

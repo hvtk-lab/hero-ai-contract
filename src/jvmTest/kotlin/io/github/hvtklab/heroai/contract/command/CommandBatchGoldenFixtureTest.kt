@@ -3,7 +3,7 @@ package io.github.hvtklab.heroai.contract.command
 import io.github.hvtklab.heroai.contract.ContractJsonPretty
 import io.github.hvtklab.heroai.contract.GoldenFixtureAssertions.assertMatchesGoldenFixture
 import io.github.hvtklab.heroai.contract.social.model.HeroPair
-import io.github.hvtklab.heroai.contract.social.model.RelationType
+import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.common.i18n.CityParam
 import io.github.hvtklab.heroai.contract.common.i18n.HeroParam
@@ -35,7 +35,7 @@ class CommandBatchGoldenFixtureTest {
                 SetRelationCommand(
                     commandId = CommandId("cmd_002"),
                     pair = HeroPair.of(HeroId("hero_liubei"), HeroId("hero_guanyu")),
-                    relationType = RelationType.SWORN_BOND,
+                    relation = SpecialRelationType.SWORN_BOND,
                 ),
                 ShowNotificationCommand(
                     commandId = CommandId("cmd_003"),
