@@ -45,6 +45,36 @@ class EventBatchGoldenFixtureTest {
     }
 
     @Test
+    fun belovedAndLoverRoundTripSeparately() {
+        val beloved = NativePlayerRelationship(
+            RelationType.BELOVED,
+            NativeRelationStage(RelationStage.GIRLFRIEND),
+            NativeRelationLevel(RelationLevel.BONDED),
+            NativePlayerMetrics(700, 200, 100, 100),
+            1100,
+        )
+        val affair = NativePlayerRelationship(
+            RelationType.LOVER,
+            NativeRelationStage(RelationStage.LOVER),
+            NativeRelationLevel(RelationLevel.BONDED),
+            NativePlayerMetrics(650, 150, 100, 100),
+            1000,
+        )
+        val snapshot = NativeSocialSnapshot(
+            playerRelationship = beloved,
+            specialRelations = mapOf(
+                HeroId("hero_beloved") to SpecialRelationType.BELOVED,
+                HeroId("hero_affair") to SpecialRelationType.LOVER,
+            ),
+        )
+        val encodedBeloved = ContractJsonPretty.encodeToString(snapshot)
+        kotlin.test.assertEquals(snapshot, ContractJsonPretty.decodeFromString<NativeSocialSnapshot>(encodedBeloved))
+
+        val encodedAffair = ContractJsonPretty.encodeToString(affair)
+        kotlin.test.assertEquals(affair, ContractJsonPretty.decodeFromString<NativePlayerRelationship>(encodedAffair))
+    }
+
+    @Test
     fun swornPlayerLevelsRoundTripAlongsideLegacyUnknownCodes() {
         val samples = listOf(
             Triple(RelationStage.GOOD_BROTHER, RelationLevel.KINDRED, 925),
