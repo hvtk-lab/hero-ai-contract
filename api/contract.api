@@ -162,16 +162,16 @@ public final class io/github/hvtklab/heroai/contract/command/ServerCommandBatchR
 
 public final class io/github/hvtklab/heroai/contract/command/SetRelationCommand : io/github/hvtklab/heroai/contract/command/ServerCommand {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/command/SetRelationCommand$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/BondType;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-JMVCCy4 ()Ljava/lang/String;
 	public final fun component2 ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
-	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
-	public final fun copy-Pde72qw (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
-	public static synthetic fun copy-Pde72qw$default (Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public final fun copy-Pde72qw (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/BondType;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
+	public static synthetic fun copy-Pde72qw$default (Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/BondType;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/SetRelationCommand;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getCommandId-JMVCCy4 ()Ljava/lang/String;
 	public final fun getPair ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
-	public final fun getRelation ()Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
+	public final fun getRelation ()Lio/github/hvtklab/heroai/contract/social/model/BondType;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -1273,6 +1273,22 @@ public final class io/github/hvtklab/heroai/contract/social/journal/SocialReason
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/social/model/BondType : java/lang/Enum {
+	public static final field BELOVED Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/BondType$Companion;
+	public static final field LOVER Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public static final field SPOUSE Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public static final field SWORN_BOND Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun toSpecialRelationType ()Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/BondType;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/model/BondType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/hvtklab/heroai/contract/social/model/HeroPair {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/HeroPair$Companion;
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -1424,6 +1440,7 @@ public final class io/github/hvtklab/heroai/contract/social/model/SpecialRelatio
 	public final fun isBloodRelative ()Z
 	public final fun isRomantic ()Z
 	public final fun isSworn ()Z
+	public final fun toBondTypeOrNull ()Lio/github/hvtklab/heroai/contract/social/model/BondType;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
 	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/SpecialRelationType;
 }

@@ -26,4 +26,12 @@ enum class SpecialRelationType {
 
     val isSworn: Boolean
         get() = this == SWORN_BOND
+
+    fun toBondTypeOrNull(): BondType? = when (this) {
+        SWORN_BOND -> BondType.SWORN_BOND
+        BELOVED -> BondType.BELOVED
+        LOVER -> BondType.LOVER
+        SPOUSE -> BondType.SPOUSE
+        FATHER, MOTHER, CHILD, BROTHER, SISTER -> null
+    }
 }
