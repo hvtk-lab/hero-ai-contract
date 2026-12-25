@@ -15,7 +15,6 @@ import io.github.hvtklab.heroai.contract.hero.HeroStats
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.social.model.RelationStage
-import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerMetrics
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerRelationship
@@ -47,14 +46,12 @@ class EventBatchGoldenFixtureTest {
     @Test
     fun belovedAndLoverRoundTripSeparately() {
         val beloved = NativePlayerRelationship(
-            RelationType.BELOVED,
             NativeRelationStage(RelationStage.GIRLFRIEND),
             NativeRelationLevel(RelationLevel.BONDED),
             NativePlayerMetrics(700, 200, 100, 100),
             1100,
         )
         val affair = NativePlayerRelationship(
-            RelationType.LOVER,
             NativeRelationStage(RelationStage.LOVER),
             NativeRelationLevel(RelationLevel.BONDED),
             NativePlayerMetrics(650, 150, 100, 100),
@@ -81,7 +78,7 @@ class EventBatchGoldenFixtureTest {
             Triple(RelationStage.BEST_BROTHER, RelationLevel.LIFEBOUND, 1831),
         ).flatMap { (stage, level, favor) ->
             val observation = NativePlayerRelationship(
-                RelationType.SWORN_BOND, NativeRelationStage(stage), NativeRelationLevel(level),
+                NativeRelationStage(stage), NativeRelationLevel(level),
                 NativePlayerMetrics(favor, 300, 300, 100), favor + 700,
             )
             listOf(observation, observation.copy(level = NativeRelationLevel(unknownCode = level.tier)))
@@ -114,7 +111,6 @@ class EventBatchGoldenFixtureTest {
                             cityId = CityId("city_xiapi"),
                             provinceId = ProvinceId("province_xu"),
                             nativePlayerMetrics = RelationMetrics(favor = 75),
-                            playerRelation = RelationType.SWORN_BOND,
                             gender = HeroGender.MALE,
                             age = 30,
                             traits = listOf("loyal", "brave"),
@@ -129,7 +125,6 @@ class EventBatchGoldenFixtureTest {
                             merit = 14500,
                             nativeSocial = NativeSocialSnapshot(
                                 playerRelationship = NativePlayerRelationship(
-                                    type = RelationType.SWORN_BOND,
                                     stage = NativeRelationStage(RelationStage.BROTHER),
                                     level = NativeRelationLevel(RelationLevel.BONDED),
                                     metrics = NativePlayerMetrics(favor = 75, respect = 0, gratitude = 0, approval = 0),
@@ -141,7 +136,6 @@ class EventBatchGoldenFixtureTest {
                                     HeroId("hero_liubei") to SpecialRelationType.SWORN_BOND,
                                 ),
                             ),
-                            nativeRelations = mapOf(HeroId("hero_liubei") to RelationType.SWORN_BOND),
                             historicalAffinity = mapOf(HeroId("hero_liubei") to 8),
                         ),
                         HeroSnapshot(

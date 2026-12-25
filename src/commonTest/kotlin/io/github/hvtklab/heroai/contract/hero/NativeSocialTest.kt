@@ -6,7 +6,6 @@ import io.github.hvtklab.heroai.contract.event.DayTickEvent
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationPath
 import io.github.hvtklab.heroai.contract.social.model.RelationStage
-import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerMetrics
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerRelationship
@@ -81,7 +80,7 @@ class NativeSocialTest {
             HeroSnapshot(b, "B", nativeSocial = NativeSocialSnapshot(
                 outgoingLevels = emptyMap(), specialRelations = emptyMap(),
                 playerRelationship = NativePlayerRelationship(
-                    RelationType.STRANGER, NativeRelationStage(RelationStage.NONE),
+                    NativeRelationStage(RelationStage.NONE),
                     NativeRelationLevel(RelationLevel.ANTAGONISTIC), NativePlayerMetrics(-350, 0, 0, 0), -340,
                 ),
             )),
@@ -95,7 +94,7 @@ class NativeSocialTest {
     @Test
     fun playerObservationRequiresAllFieldsAndPreservesUnknownNumbers() {
         val metrics = """{"favor":0,"respect":0,"gratitude":0,"approval":0}"""
-        val json = """{"type":"STRANGER","stage":{"unknownCode":99},"level":{"unknownCode":8},"metrics":$metrics,"total":123}"""
+        val json = """{"stage":{"unknownCode":99},"level":{"unknownCode":8},"metrics":$metrics,"total":123}"""
         val read = ContractJson.decodeFromString<NativePlayerRelationship>(json)
         assertNull(read.stage.stage?.path)
         assertNull(read.level.level)

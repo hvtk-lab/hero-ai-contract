@@ -26,7 +26,6 @@
                 "heroId": "hero_dongzhuo",
                 "name": "Dong Zhuo"
             },
-            "relationType": "HOSTILE",
             "metrics": {
                 "favor": -193,
                 "respect": 0,

@@ -2,9 +2,10 @@ package io.github.hvtklab.heroai.contract.command
 
 import io.github.hvtklab.heroai.contract.ContractJsonPretty
 import io.github.hvtklab.heroai.contract.GoldenFixtureAssertions.assertMatchesGoldenFixture
+import io.github.hvtklab.heroai.contract.social.model.BondType
 import io.github.hvtklab.heroai.contract.social.model.HeroPair
-import io.github.hvtklab.heroai.contract.social.model.RelationType
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
+import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.common.i18n.CityParam
 import io.github.hvtklab.heroai.contract.common.i18n.HeroParam
 import io.github.hvtklab.heroai.contract.common.i18n.LocalizedText
@@ -14,6 +15,8 @@ import io.github.hvtklab.heroai.contract.common.id.CityId
 import io.github.hvtklab.heroai.contract.common.id.CommandId
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class CommandBatchGoldenFixtureTest {
     @Test
@@ -35,7 +38,7 @@ class CommandBatchGoldenFixtureTest {
                 SetRelationCommand(
                     commandId = CommandId("cmd_002"),
                     pair = HeroPair.of(HeroId("hero_liubei"), HeroId("hero_guanyu")),
-                    relationType = RelationType.SWORN_BOND,
+                    relation = BondType.SWORN_BOND,
                 ),
                 ShowNotificationCommand(
                     commandId = CommandId("cmd_003"),
@@ -92,6 +95,20 @@ class CommandBatchGoldenFixtureTest {
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<BridgeAckCommandsRequest>(it) },
+        )
+    }
+
+    @Test
+    fun bondTypeCoversOnlyMutableBondsAndExcludesBloodRelatives() {
+        for (bond in BondType.entries) {
+            assertEquals(bond, bond.toSpecialRelationType().toBondTypeOrNull())
+        }
+        for (special in SpecialRelationType.entries.filter { it.isBloodRelative }) {
+            assertNull(special.toBondTypeOrNull())
+        }
+        assertEquals(
+            setOf(BondType.SWORN_BOND, BondType.BELOVED, BondType.LOVER, BondType.SPOUSE),
+            BondType.entries.toSet(),
         )
     }
 }
