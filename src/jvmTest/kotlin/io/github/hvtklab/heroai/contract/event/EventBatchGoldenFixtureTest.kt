@@ -202,4 +202,20 @@ class EventBatchGoldenFixtureTest {
             decode = { ContractJsonPretty.decodeFromString<ServerEventAckResponse>(it) },
         )
     }
+
+    @Test
+    fun dayTickDeceasedHeroIdsRoundTripAndDefaultToNull() {
+        val withDeceased = DayTickEvent(
+            date = GameDate(year = 195, month = 5, day = 27),
+            heroes = emptyList(),
+            deceasedHeroIds = setOf(HeroId("WJ10038"), HeroId("WJ10393")),
+        )
+        val encoded = ContractJsonPretty.encodeToString<BridgeEvent>(withDeceased)
+        val decoded = ContractJsonPretty.decodeFromString<BridgeEvent>(encoded) as DayTickEvent
+        kotlin.test.assertEquals(withDeceased, decoded)
+
+        val legacyJson = """{"type":"day_tick","date":{"year":195,"month":5,"day":27},"heroes":[]}"""
+        val decodedLegacy = ContractJsonPretty.decodeFromString<BridgeEvent>(legacyJson) as DayTickEvent
+        kotlin.test.assertEquals(null, decodedLegacy.deceasedHeroIds)
+    }
 }
