@@ -218,4 +218,39 @@ class EventBatchGoldenFixtureTest {
         val decodedLegacy = ContractJsonPretty.decodeFromString<BridgeEvent>(legacyJson) as DayTickEvent
         kotlin.test.assertEquals(null, decodedLegacy.deceasedHeroIds)
     }
+
+    @Test
+    fun battleEndedSidesRoundTripAndDefaultToLegacy() {
+        val unified = BattleEndedEvent(
+            date = GameDate(year = 201, month = 7, day = 23),
+            cityId = CityId("CS1076"),
+            cityName = "Yunzhong",
+            battleName = "The Battle of Yunzhong",
+            sides = listOf(
+                BattleSide(
+                    factionId = FactionId("WJ10377"),
+                    won = true,
+                    participantIds = listOf(HeroId("WJ10377"), HeroId("WJ10171")),
+                    initialTroops = 29104,
+                    remainingTroops = 22053,
+                ),
+                BattleSide(
+                    factionId = FactionId("WJ10060"),
+                    won = false,
+                    participantIds = listOf(HeroId("WJ10060"), HeroId("WJ10008")),
+                    initialTroops = 32312,
+                    remainingTroops = 1,
+                ),
+            ),
+        )
+        val encoded = ContractJsonPretty.encodeToString<BridgeEvent>(unified)
+        val decoded = ContractJsonPretty.decodeFromString<BridgeEvent>(encoded) as BattleEndedEvent
+        kotlin.test.assertEquals(unified, decoded)
+
+        val legacyJson = """{"type":"battle_ended","date":{"year":190,"month":3,"day":15},"cityName":"Xiapi","won":true,"participantIds":["hero_liubei","hero_guanyu"]}"""
+        val decodedLegacy = ContractJsonPretty.decodeFromString<BridgeEvent>(legacyJson) as BattleEndedEvent
+        kotlin.test.assertEquals(true, decodedLegacy.won)
+        kotlin.test.assertEquals(null, decodedLegacy.sides)
+        kotlin.test.assertEquals(null, decodedLegacy.battleName)
+    }
 }
