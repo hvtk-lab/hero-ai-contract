@@ -22,7 +22,6 @@
                         "gratitude": 0,
                         "approval": 0
                     },
-                    "playerRelation": "SWORN_BOND",
                     "gender": "MALE",
                     "age": 30,
                     "traits": [
@@ -39,16 +38,12 @@
                     },
                     "isCivil": false,
                     "merit": 14500,
-                    "nativeRelations": {
-                        "hero_liubei": "SWORN_BOND"
-                    },
                     "historicalAffinity": {
                         "hero_liubei": 8
                     },
                     "isPlayerCrush": false,
                     "nativeSocial": {
                         "playerRelationship": {
-                            "type": "SWORN_BOND",
                             "stage": {
                                 "stage": "BROTHER"
                             },
@@ -79,7 +74,6 @@
                         "gratitude": 0,
                         "approval": 0
                     },
-                    "playerRelation": "STRANGER",
                     "gender": "UNKNOWN",
                     "traits": [],
                     "stats": {
@@ -92,7 +86,6 @@
                     },
                     "isCivil": false,
                     "merit": 0,
-                    "nativeRelations": {},
                     "historicalAffinity": {},
                     "isPlayerCrush": false,
                     "nativeSocial": {
@@ -115,7 +108,6 @@
                         "gratitude": 0,
                         "approval": 0
                     },
-                    "playerRelation": "STRANGER",
                     "gender": "UNKNOWN",
                     "traits": [],
                     "stats": {
@@ -128,7 +120,6 @@
                     },
                     "isCivil": false,
                     "merit": 0,
-                    "nativeRelations": {},
                     "historicalAffinity": {},
                     "isPlayerCrush": false,
                     "nativeSocial": {

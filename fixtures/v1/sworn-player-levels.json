@@ -1,6 +1,5 @@
 [
     {
-        "type": "SWORN_BOND",
         "stage": {
             "stage": "GOOD_BROTHER"
         },
@@ -16,7 +15,6 @@
         "total": 1625
     },
     {
-        "type": "SWORN_BOND",
         "stage": {
             "stage": "GOOD_BROTHER"
         },
@@ -32,7 +30,6 @@
         "total": 1625
     },
     {
-        "type": "SWORN_BOND",
         "stage": {
             "stage": "BEST_BROTHER"
         },
@@ -48,7 +45,6 @@
         "total": 2531
     },
     {
-        "type": "SWORN_BOND",
         "stage": {
             "stage": "BEST_BROTHER"
         },
