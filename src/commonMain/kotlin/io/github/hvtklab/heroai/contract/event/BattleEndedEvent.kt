@@ -22,8 +22,6 @@ data class BattleEndedEvent(
     val date: GameDate,
     val cityId: CityId? = null,
     val cityName: String,
-    val won: Boolean = false,
-    val participantIds: List<HeroId> = emptyList(),
     val battleName: String? = null,
-    val sides: List<BattleSide>? = null,
+    val sides: List<BattleSide>,
 ) : BridgeEvent

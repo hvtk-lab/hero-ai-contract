@@ -662,25 +662,21 @@ public final class io/github/hvtklab/heroai/contract/common/id/ScenarioId$Compan
 
 public final class io/github/hvtklab/heroai/contract/event/BattleEndedEvent : io/github/hvtklab/heroai/contract/event/BridgeEvent {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/event/BattleEndedEvent$Companion;
-	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/hvtklab/heroai/contract/common/GameDate;
 	public final fun component2-uQltG-o ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun component4 ()Z
+	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Ljava/util/List;
-	public final fun component6 ()Ljava/lang/String;
-	public final fun component7 ()Ljava/util/List;
-	public final fun copy-3gf4CoE (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;Ljava/util/List;)Lio/github/hvtklab/heroai/contract/event/BattleEndedEvent;
-	public static synthetic fun copy-3gf4CoE$default (Lio/github/hvtklab/heroai/contract/event/BattleEndedEvent;Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/event/BattleEndedEvent;
+	public final fun copy-MUmDRDk (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lio/github/hvtklab/heroai/contract/event/BattleEndedEvent;
+	public static synthetic fun copy-MUmDRDk$default (Lio/github/hvtklab/heroai/contract/event/BattleEndedEvent;Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/event/BattleEndedEvent;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBattleName ()Ljava/lang/String;
 	public final fun getCityId-uQltG-o ()Ljava/lang/String;
 	public final fun getCityName ()Ljava/lang/String;
 	public final fun getDate ()Lio/github/hvtklab/heroai/contract/common/GameDate;
-	public final fun getParticipantIds ()Ljava/util/List;
 	public final fun getSides ()Ljava/util/List;
-	public final fun getWon ()Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
