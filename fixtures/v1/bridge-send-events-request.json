@@ -146,10 +146,27 @@
             },
             "cityId": "city_xiapi",
             "cityName": "Xiapi",
-            "won": true,
-            "participantIds": [
-                "hero_liubei",
-                "hero_guanyu"
+            "battleName": "The Battle of Xiapi",
+            "sides": [
+                {
+                    "factionId": "faction_shu",
+                    "won": true,
+                    "participantIds": [
+                        "hero_liubei",
+                        "hero_guanyu"
+                    ],
+                    "initialTroops": 25000,
+                    "remainingTroops": 19800
+                },
+                {
+                    "factionId": "faction_wei",
+                    "won": false,
+                    "participantIds": [
+                        "hero_caocao"
+                    ],
+                    "initialTroops": 20000,
+                    "remainingTroops": 1200
+                }
             ]
         },
         {
