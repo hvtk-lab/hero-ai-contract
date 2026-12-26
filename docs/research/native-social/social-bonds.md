@@ -38,10 +38,22 @@ confirmed that deceased historical spouses (e.g. Sun Jian `WJ10038`, died 192)
 remain inside runtime spouse storage for living widows (`WJ10039`, `WJ11001`);
 the game UI hides deceased partners rather than removing dictionary entries.
 
+**Confirmed in live UI tooltips (2026-12-26, Steam build 27142855, Wu Guotai `WJ10039`):**
+
+| Native action | Minimum gate | Effects & scaling | Re-bond restriction |
+|---|---|---|---|
+| **Love Confession** | Level 2 + adult | Promotes to `Beloved`; +50% interaction bonus; Score cap rises to `1200`; unlocks Romantic interactions. Success scales with Total Score, player-to-target CHA ratio, and target `Romantic` stacks. | Blocked if previously divorced or broke an oath with the target. |
+| **Propose** | Level 4 + adult + unmarried | Promotes to `Spouse`; removes Score cap; shares wealth; unlocks Romantic interactions & Three Battles Spouse Skill. **Does not require `Beloved`/`Lover` first** (tooltip notes raising Score as `Beloved`/`Lover` first improves odds). Success scales with Total Score and CHA ratio. | Blocked if previously divorced or severed ties with the target. |
+| **Swear Brotherhood** | Level 4 | Promotes to sworn sibling; removes Score cap; shares wealth; grants Three Battles Oath Skill. Success scales with Total Score. | Blocked if previously divorced or severed ties with the target. |
+
+**Confirmed in live NPC-NPC check (2026-12-26, `Zhang He WJ10008 ↔ Yuan Sique WJ10981`):**
+- Because NPC-NPC entries in `MMLDBKMOPMP` (without `DNHEHPOACFA`) carry no native `stage` field, the native Officer Profile always labels them `Lover` even when both heroes are unmarried. Only player pairs carry `NICEEFBKNMH` (`GirlFriend=10` vs `Lover=14`), enabling the native UI and bridge to distinguish `Beloved` from `Lover`.
+- Stale friendship-tier rows in `CDGIJNJECOF` (`RelationLevels`) beside an NPC-NPC `MMLDBKMOPMP` bond produce duplicate cards in Profile → Connections (e.g., both `Yuan Sique — Lover` and `Yuan Sique — Good Friend`), matching the [sworn duplicate pattern](https://github.com/hvtk-lab/game-bridge/blob/main/docs/native/investigations/sworn-bond-duplicates.md). Removing `CDGIJNJECOF` on apply and during load sweep (`game-bridge#91`) removes the duplicate card.
+
 **Inferred.** Acceptance, execution on the intended partner and persistence
 are separate observations. A ceremony playing to completion cannot by itself
 confirm a relationship change.
 
 **Unknown.** The player probe did not establish how NPC-only romance or
-bond removal works. See the [domain model](../../architecture/relationship-domain.md)
+bond removal works natively. See the [domain model](../../architecture/relationship-domain.md)
 for the distinction between proposed and effective relationships.
