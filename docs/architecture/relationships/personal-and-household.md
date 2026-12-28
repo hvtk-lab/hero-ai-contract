@@ -1,6 +1,6 @@
 # Personal bonds and household service
 
-[Relationship map](README.md) · [Authority, diplomacy and recruitment](faction-and-service.md)
+[Relationship map](README.md) · [Faction service and authority](faction-and-service.md)
 
 **Discussion for Phase 0A.1.** Consider Cao Cao as the player. He and Xun Yu swear brotherhood. Later, Cao Cao asks Xun Yu to join his family. What should each hero see in the other's profile?
 
@@ -31,6 +31,17 @@ flowchart TB
 | Household service ends | Recheck bond separately | Former retainer | Reobserve metrics, faction service and office |
 
 From **Cao Cao's view**, Xun Yu is a sworn brother and retainer. From **Xun Yu's view**, Cao Cao is a sworn brother and household head. The household head and the political ruler happen to be the same person here. Those offices can be evaluated separately.
+
+### If Xun Yu also serves as Viceroy
+
+Suppose Cao Cao grants Xun Yu a title and appoints him Viceroy. Later Xun Yu loses the district and receives a research assignment. His former authority over the district's governors, his current work, his title and his standing in Cao Cao's household now answer four different questions. Verify each change separately. This example assumes a combination of roles whose native compatibility remains open.
+
+| Event | Evidence to refresh | Avoid inferring |
+|---|---|---|
+| Household salary goes unpaid | Retainer status and personal metrics | A drop in political loyalty from the household event alone |
+| City officers go unpaid | Officer loyalty and the affected city | A change in the ruler's personal favor toward every officer |
+| Xun Yu is sent away on a mission | Station, current location and availability | Dismissal from the household or loss of title |
+| A household head dies | Succession, service and historical kinship | Automatic transfer of personal commitments to the successor |
 
 ## What the viewer's labels mean
 
@@ -73,4 +84,4 @@ The hostile branch can take precedence. The table does not describe NPC-only out
 - **Repair** should preserve existing marriages. Conflicting roles, a stale stage or a high tier alone cannot justify creating or revoking a bond. Effective metrics can change when native storage changes.
 - **Simulation** should account for salary, housing and family standing only after checking which effects the game already applies.
 
-Open questions include the inverse sequence of retainer then oath, whether a retainer can remain in a different faction, and which facts survive dismissal, death, succession and reload. These questions define the discussion before writing the investigation plan.
+Phase 0A.1 also needs to distinguish generated and custom heroes from scenario records, test what native Family labels actually identify, and compare reload with an earlier-save restore. Open questions include the inverse sequence of retainer then oath, whether a retainer can remain in a different faction, and which facts survive dismissal, death, succession and reload. These questions define the discussion before writing the investigation plan.
