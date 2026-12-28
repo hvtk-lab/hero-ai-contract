@@ -250,4 +250,20 @@ class EventBatchGoldenFixtureTest {
         val decoded = ContractJsonPretty.decodeFromString<BridgeEvent>(encoded) as BattleEndedEvent
         kotlin.test.assertEquals(minimal, decoded)
     }
+
+    @Test
+    fun heroSnapshotClanIdsRoundTripAndDefaultToNull() {
+        val hero = HeroSnapshot(
+            heroId = HeroId("WJ10001"),
+            name = "Cao Cao",
+            clanIds = listOf("GI100715:曹"),
+        )
+        val encoded = ContractJsonPretty.encodeToString(hero)
+        val decoded = ContractJsonPretty.decodeFromString<HeroSnapshot>(encoded)
+        kotlin.test.assertEquals(hero, decoded)
+
+        val legacyJson = """{"heroId":"WJ10001","name":"Cao Cao"}"""
+        val decodedLegacy = ContractJsonPretty.decodeFromString<HeroSnapshot>(legacyJson)
+        kotlin.test.assertEquals(null, decodedLegacy.clanIds)
+    }
 }

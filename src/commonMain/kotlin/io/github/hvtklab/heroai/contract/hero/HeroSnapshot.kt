@@ -25,6 +25,7 @@ data class HeroSnapshot(
     val historicalAffinity: Map<HeroId, Int> = emptyMap(),
     val isPlayerCrush: Boolean = false,
     val nativeSocial: NativeSocialSnapshot? = null,
+    val clanIds: List<String>? = null,
 ) {
     init {
         nativeSocial?.validateOwner(heroId)

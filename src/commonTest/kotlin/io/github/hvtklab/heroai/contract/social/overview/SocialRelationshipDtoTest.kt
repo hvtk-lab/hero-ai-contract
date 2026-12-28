@@ -3,6 +3,7 @@ package io.github.hvtklab.heroai.contract.social.overview
 import io.github.hvtklab.heroai.contract.ContractJson
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroRef
+import io.github.hvtklab.heroai.contract.social.model.KinshipKind
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.social.model.RelationStage
@@ -46,5 +47,22 @@ class SocialRelationshipDtoTest {
         assertEquals(SpecialRelationType.SWORN_BOND, decoded.specialRole)
         assertEquals(RelationStage.GOOD_BROTHER, decoded.relationStage)
         assertEquals(RelationLevel.KINDRED, decoded.relationLevel)
+        assertNull(decoded.kinshipKind)
+    }
+
+    @Test
+    fun roundTripsOptionalKinshipKindSeparatelyFromSpecialRole() {
+        val dto = SocialRelationshipDto(
+            heroA = HeroRef(HeroId("WJ10001"), "Cao Cao"),
+            heroB = HeroRef(HeroId("WJ10031"), "Cao Ren"),
+            metrics = RelationMetrics(favor = 500),
+            kinshipKind = KinshipKind.CLANMATE,
+        )
+
+        val encoded = ContractJson.encodeToString(dto)
+        val decoded = ContractJson.decodeFromString<SocialRelationshipDto>(encoded)
+        assertEquals(dto, decoded)
+        assertNull(decoded.specialRole)
+        assertEquals(KinshipKind.CLANMATE, decoded.kinshipKind)
     }
 }

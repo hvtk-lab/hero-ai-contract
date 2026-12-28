@@ -111,4 +111,16 @@ class CommandBatchGoldenFixtureTest {
             BondType.entries.toSet(),
         )
     }
+
+    @Test
+    fun revokeRelationCommandRoundTripsPolymorphically() {
+        val cmd: ServerCommand = RevokeRelationCommand(
+            commandId = CommandId("cmd_revoke_1"),
+            pair = HeroPair.of(HeroId("WJ10001"), HeroId("WJ10031")),
+            relation = BondType.SWORN_BOND,
+        )
+        val encoded = ContractJsonPretty.encodeToString<ServerCommand>(cmd)
+        val decoded = ContractJsonPretty.decodeFromString<ServerCommand>(encoded)
+        assertEquals(cmd, decoded)
+    }
 }

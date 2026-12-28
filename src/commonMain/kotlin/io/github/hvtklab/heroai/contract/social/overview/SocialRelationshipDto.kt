@@ -1,6 +1,7 @@
 package io.github.hvtklab.heroai.contract.social.overview
 
 import io.github.hvtklab.heroai.contract.hero.HeroRef
+import io.github.hvtklab.heroai.contract.social.model.KinshipKind
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.social.model.RelationStage
@@ -15,4 +16,5 @@ data class SocialRelationshipDto(
     val specialRole: SpecialRelationType? = null,
     val relationStage: RelationStage? = null,
     val relationLevel: RelationLevel? = null,
+    val kinshipKind: KinshipKind? = null,
 )
