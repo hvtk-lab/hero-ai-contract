@@ -37,6 +37,7 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 
 - [Vision](./vision/README.md) — how individual judgment, delegated authority and competing loyalties shape strategy across the campaign map
 - [Relationship Domain](./architecture/relationship-domain.md) — directional axes, native/simulated/effective states, conflict policy
+- [Relationship design discussion](./architecture/relationships/README.md) — personal bonds, household service, governance, internal and external affairs, and military command
 
 ## 3. Engineering Index
 
