@@ -32,9 +32,7 @@ Start with the [research index](../docs/research/native-social/README.md). A mea
 
 This note is a project convention. The standard schema does not require it or validate its contents. Check it manually with the other change files. Archiving moves it with the change. Use a stable source citation from permanent pages so they survive that move.
 
-## Before creating a permanent page
-
-Reuse an existing section by default. Add a page only if you can name a recurring reader question, explain why no existing page fits, identify who maintains it and when, and link it from the relevant index. Put this justification in the proposal. A new phase alone does not require a page. When merging pages, preserve distinct evidence and check incoming links before retiring old paths.
+See the [organization page criteria and checks](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md#before-creating-a-permanent-page) when promoting a finding to a maintained report.
 
 ## Fresh chat
 

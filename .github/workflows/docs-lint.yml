@@ -1,0 +1,25 @@
+name: Documentation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    uses: hvtk-lab/.github/.github/workflows/docs-lint.yml@21f4f6ed456a5385c896371fd356ae6ee747334c
+    with:
+      policy_revision: 21f4f6ed456a5385c896371fd356ae6ee747334c
+  specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npx --yes @fission-ai/openspec@2.5.0 validate --all --strict
+        env:
+          OPENSPEC_TELEMETRY: '0'

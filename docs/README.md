@@ -13,8 +13,8 @@ Read the affected repository's `AGENTS.md` first. For shared work, check [OpenSp
 | Explore a player experience | [Vision questions](vision/README.md) | [Design references](research/references/README.md) → relevant domain concept |
 | Change the model | [Domain map](architecture/domain-overview.md) | [Existing relationship states](architecture/relationship-domain.md), [proposed roles](architecture/relationships/README.md), [agency](architecture/hero-agency/README.md) or [development](architecture/hero-development/README.md) |
 | Change a guarantee or wire payload | Applicable spec below → [change workflow](../openspec/README.md#one-change-one-scope-list) | [Contract checks](../AGENTS.md) and [fixtures](../fixtures/v1/) |
-| Debug or review a release | [Tagged feature map](architecture/feature-map.md) → affected tests | [Runtime boundaries](architecture/system-overview.md) and relevant implementation note |
-| Maintain documentation | [Page criteria](../openspec/README.md#before-creating-a-permanent-page) | Update the existing owner and verify inbound links |
+| Debug or review a release | [Tagged feature map](../openspec/feature-map.md) → affected tests | [Runtime boundaries](architecture/system-overview.md) and relevant implementation note |
+| Maintain documentation | [Page criteria](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md#before-creating-a-permanent-page) | Update the existing owner and verify inbound links |
 
 ## Requirements and implementation
 

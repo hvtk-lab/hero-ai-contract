@@ -60,7 +60,7 @@ flowchart LR
 | Effective relationship | The reconciled result both sides act on |
 | Pending transition | A simulated change not yet confirmed by native execution |
 
-This diagram describes the full design. The [release map](feature-map.md) identifies implemented paths for special roles, directed levels and pending commands. Coverage varies by operation. A simulated bond, an acknowledged request and a verified native outcome can disagree. See [TD-0002](../engineering/technical-designs/0002-native-social-snapshots.md) for the current limits and [#27](https://github.com/hvtk-lab/hero-ai-contract/issues/27) for design context.
+This diagram describes the full design. The [release map](../../openspec/feature-map.md) identifies implemented paths for special roles, directed levels and pending commands. Coverage varies by operation. A simulated bond, an acknowledged request and a verified native outcome can disagree. See [TD-0002](../engineering/technical-designs/0002-native-social-snapshots.md) for the current limits and [#27](https://github.com/hvtk-lab/hero-ai-contract/issues/27) for design context.
 
 ## Observation Completeness
 

@@ -1,6 +1,6 @@
 # Campaign persistence and rewind implementation
 
-[Campaign continuity requirements](../../../openspec/specs/campaign-continuity/spec.md) · [Sidecar decision](../adr/0001-local-kotlin-sidecar.md) · [Release scope](../../architecture/feature-map.md)
+[Campaign continuity requirements](../../../openspec/specs/campaign-continuity/spec.md) · [Sidecar decision](../adr/0001-local-kotlin-sidecar.md) · [Release scope](../../../openspec/feature-map.md)
 
 ## Identity and storage
 

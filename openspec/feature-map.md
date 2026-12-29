@@ -2,6 +2,17 @@
 
 Use the tag that matches the player's package. This page covers selected releases. For any other build, read its `release/inputs.json` before following source links.
 
+## Capability coverage
+
+Each row marks either a design guarantee or a code path in Workshop 1.4.1 with corresponding server tests. Tagged evidence supports the named behavior only. It cannot certify every scenario in the linked spec or the outcome of a live game command.
+
+| Feature | Specification | Status | Evidence |
+|---|---|---|---|
+| Autonomous decisions | [hero-agency](specs/hero-agency/spec.md) | Design | No delivery claim |
+| Session restore and rewind | [campaign-continuity](specs/campaign-continuity/spec.md) | Tagged | [Source](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) · [Tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt) |
+| Directed observations | [native-social-observations](specs/native-social-observations/spec.md) | Tagged | [Source](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconciler.kt) · [Tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconcilerTest.kt) |
+| Special roles | [native-social-observations](specs/native-social-observations/spec.md) | Tagged | [Source](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SpecialRelationReconciler.kt) · [Tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/SpecialRelationReconcilerTest.kt) |
+
 ## Workshop 1.4.1
 
 The [package lock](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/release/inputs.json) pairs [bridge 1.4.1](https://github.com/hvtk-lab/game-bridge/tree/v1.4.1) with [server 1.3.0](https://github.com/hvtk-lab/hero-ai-server/tree/v1.3.0) and [contract 2.2.0](https://github.com/hvtk-lab/hero-ai-contract/tree/v2.2.0). These are tagged code paths. Native outcomes still require observation.
@@ -9,9 +20,9 @@ The [package lock](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/release/i
 | Question | Evidence at this baseline |
 |---|---|
 | Why might F10 show the mod while the panel stays closed? | [Hook registration](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/World/GameVersionInterop.cs) depends on [verified game inputs](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/Runtime/GameVersionCheck.cs). Check the warning before attributing a cause. |
-| Where do directed observations go? | [Capture](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/World/HeroInterop.cs) → [role history](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SpecialRelationReconciler.kt) and [outgoing baselines](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconciler.kt). See [snapshot mapping](../engineering/technical-designs/0002-native-social-snapshots.md). |
-| What survives an earlier save? | [Session transaction](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) and [timeline tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt). See [campaign continuity](../../openspec/specs/campaign-continuity/spec.md). |
-| Is the proposed challenge playable? | The [rival decision handler](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/rivalry/LoveRivalDecisionHandler.kt) includes a rejection option. The [timed challenge](../vision/social-simulation.md#challenges-and-disputes) is an idea for later. |
+| Where do directed observations go? | [Capture](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/World/HeroInterop.cs) → [role history](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SpecialRelationReconciler.kt) and [outgoing baselines](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconciler.kt). See [snapshot mapping](../docs/engineering/technical-designs/0002-native-social-snapshots.md). |
+| What survives an earlier save? | [Session transaction](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) and [timeline tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt). See [campaign continuity](specs/campaign-continuity/spec.md). |
+| Is the proposed challenge playable? | The [rival decision handler](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/rivalry/LoveRivalDecisionHandler.kt) includes a rejection option. The [timed challenge](../docs/vision/social-simulation.md#challenges-and-disputes) is an idea for later. |
 | How do battles affect memories? | [Battle processing](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/battle/BattleBondProcessor.kt) produces one memory across participating sides and calculates bond changes among comrades on the same side. |
 
 ## Historical walkthrough · Workshop 1.1.0
@@ -22,7 +33,7 @@ All sections below concern [1.1.0 inputs](https://github.com/hvtk-lab/game-bridg
 | --- | --- |
 | [Game Bridge a36d955](https://github.com/hvtk-lab/game-bridge/tree/v1.1.0) | Capture on the game thread, send events in the background, apply supported changes in game, display choices and manage the local process |
 | [Server 0a7fbb2](https://github.com/hvtk-lab/hero-ai-server/tree/v1.1.0) | Decide outcomes, store the timeline in Room and queue commands |
-| [Contract 92b52e3](https://github.com/hvtk-lab/hero-ai-contract/tree/v1.0.0) | Shared Kotlin types and [wire examples](../../fixtures/v1). Readiness and simulation settings also require comparing the two implementations directly. |
+| [Contract 92b52e3](https://github.com/hvtk-lab/hero-ai-contract/tree/v1.0.0) | Shared Kotlin types and [wire examples](../fixtures/v1). Readiness and simulation settings also require comparing the two implementations directly. |
 
 ### Find a feature
 

@@ -10,7 +10,7 @@ context: |
 rules:
   proposal:
     - List every affected repository and exact relative path with add, edit or retire and why. Separate non-goals.
-    - Prefer updating existing documents. For a new permanent page state the recurring question, why an existing section cannot answer it, its owner, update trigger and index link.
+    - Follow the organization DOCUMENTATION.md page criteria and templates. Include the required justification for new permanent pages.
     - For substantial investigation list and link an optional research.md beside this proposal. Follow the research guidance in openspec/README.md.
   specs:
     - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario.

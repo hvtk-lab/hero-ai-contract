@@ -1,6 +1,6 @@
 # Technical Design: Native Social Snapshots
 
-[ADR-0003](../adr/0003-native-relationships.md) · [Observation requirements](../../../openspec/specs/native-social-observations/spec.md) · [Release evidence](../../architecture/feature-map.md)
+[ADR-0003](../adr/0003-native-relationships.md) · [Observation requirements](../../../openspec/specs/native-social-observations/spec.md) · [Release evidence](../../../openspec/feature-map.md)
 
 Bridge 1.4.1 captures these sources for contract 2.2.0. Server 1.3.0 consumes them through several paths. Capture alone does not verify a native write.
 
