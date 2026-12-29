@@ -1,10 +1,25 @@
 # Start or resume a Hero AI change
 
-Run OpenSpec from `hero-ai-contract` for the whole suite. The [organization guide](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md) decides when to use it. The [suite index](../docs/README.md) routes questions to the relevant spec, design, evidence or release.
+The `hero-ai` store lives in `hero-ai-contract`. Run planning commands from the contract, bridge, server or companion checkout. The [organization guide](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md) decides when to use it. The [suite index](../docs/README.md) routes questions to the relevant spec, design, evidence or release.
+
+## Connect the shared store
+
+Use OpenSpec 2.5.0 or a compatible version. Once per machine, run the following from the workspace containing the repositories. Registration reads [the store identity](../.openspec-store/store.yaml) and records the checkout path locally.
+
+```powershell
+openspec store register ./hero-ai-contract
+openspec store doctor hero-ai
+```
+
+From `game-bridge`, `hero-ai-server` or `game-companion`, run `openspec context` and confirm the root is your `hero-ai-contract` checkout. Run `openspec list --specs` to see the shared baseline. Each consumer has just `store: hero-ai` in `openspec/config.yaml`. Keep specs, changes, the feature map and project rules in the contract.
+
+Before creating, applying or archiving a change, check the branch and working tree in the registered contract checkout. All three consumers write to the same checkout. The store does not switch branches or synchronize Git. Commit planning artifacts there and implementation in the affected repositories. For explicit routing outside the four checkouts, use `openspec list --store hero-ai`.
+
+If a command resolves elsewhere, check `openspec context`, `openspec store list` and the consumer config. Local `specs/` or `changes/` under `openspec/` take precedence. Preserve any unexpected work before resolving conflicts. To move the registration, run `openspec store unregister hero-ai` and register the new checkout. Avoid `store remove` because it deletes the checkout. See [OpenSpec Stores](https://openspec.dev/docs/stores).
 
 ## Resume first
 
-1. Read `AGENTS.md` here and in each affected checkout. Run `openspec list` for active work and `openspec list --specs` for the baseline.
+1. Read `AGENTS.md` in the contract and in each affected checkout. Confirm the root with `openspec context`. Run `openspec list` for active work and `openspec list --specs` for the baseline.
 2. **Active change** — read `openspec/changes/<name>/tasks.md`, starting with Handoff. Check the proposal's file list, linked research if present and relevant deltas. Run `openspec status --change <name>`. Resume the first unfinished task within the request.
 3. **Nothing active** — read the relevant accepted spec and latest related archived handoff. Confirm present branches, commits and the owning roadmap. Archived status describes that moment. For a new measurement within an existing plan, work directly in the owner's report.
 4. Before editing, check `git status --short -uall` in each checkout. Preserve unrelated work. Use the existing checkouts, installation and player profile.
@@ -36,6 +51,6 @@ See the [organization page criteria and checks](https://github.com/hvtk-lab/.git
 
 ## Fresh chat
 
-> Start in hero-ai-contract. Read AGENTS.md and openspec/README.md. Run openspec list. Resume `<change or topic>` from its latest handoff and check the affected working trees. Follow the declared scope and update the handoff.
+> Run `openspec context` and confirm the hero-ai-contract checkout. Read its AGENTS.md and openspec/README.md plus AGENTS.md in each affected checkout. Run openspec list. Resume `<change or topic>` from its latest handoff and check the affected working trees. Follow the declared scope and update the handoff.
 
 For an example, compare the [Hero Agency handoff](changes/archive/2026-12-29-introduce-hero-agency/tasks.md) with its [design requirements](specs/hero-agency/spec.md).
