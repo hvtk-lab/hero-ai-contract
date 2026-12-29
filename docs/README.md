@@ -35,6 +35,8 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 
 ## 2. Product & Architecture
 
+**Start with the [domain map](architecture/domain-overview.md)** for the proposed design. Follow [capabilities](architecture/capabilities/README.md), [activities](architecture/activities/README.md) and [hero development](architecture/hero-development/README.md) from native observations to individual decisions.
+
 - [Vision](./vision/README.md) — how individual judgment, delegated authority and competing loyalties shape strategy across the campaign map
 - [Relationship Domain](./architecture/relationship-domain.md) — directional axes, native/simulated/effective states, conflict policy
 - [Relationship design discussion](./architecture/relationships/README.md) — personal bonds, household service, governance, internal and external affairs, and military command

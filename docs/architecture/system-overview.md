@@ -2,6 +2,8 @@
 
 [Explore shipped gameplay and HTTP flows in the Feature Map](feature-map.md).
 
+See the [domain map](domain-overview.md) for proposed ownership of campaign facts, hero knowledge and decisions.
+
 ## 1. High-Level Topology
 
 The Hero AI Suite separates in-game Unity IL2CPP hooks from business logic, persistence, and UI:

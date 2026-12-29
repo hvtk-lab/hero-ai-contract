@@ -1,0 +1,85 @@
+# How a campaign shapes a hero
+
+**Conceptual design for Phase 0B.** Cao Cao needs a Governor. Xun Yu has a strong record, a personal bond with Cao Cao and a skill the court may need for recruitment. Who may appoint him? What would his departure cost? Who would learn of his promotion, and how might it change their next decision?
+
+This map describes proposed responsibilities. See [system overview](system-overview.md) for the running components and [feature map](feature-map.md) for shipped behavior. Wire types, persistence, balancing and automation policy remain separate decisions.
+
+**Evidence guide.** Recorded Guandu examples come from the `game-bridge` reports under `docs/native/investigations/phase-0a-relationship-and-kinship/` on build 27142855. See 0A.1 K16–K18 for household changes, 0A.2 section 11 for Agriculture and 0A.3 section 5 for credit. Future career paths and psychological responses are illustrative.
+
+## Start with the question
+
+| Question | Read |
+|---|---|
+| What connects the people and organizations? | [Relationships](relationships/README.md) |
+| What can each person do or learn? | [Capabilities](capabilities/README.md) |
+| Who can act, on whose behalf, and what happened? | [Activities](activities/README.md) |
+| How does a person change through experience? | [Hero development](hero-development/README.md) |
+
+## Who owns each decision?
+
+```mermaid
+flowchart LR
+    N["Native game"] -->|State, available actions, results| B["Game Bridge"]
+    B -->|Dated observations| S["Hero AI Server"]
+    S -->|Supported request| B
+    B -->|Recheck and execute| N
+    S -->|Viewer-specific account| U["Game UI and dashboard"]
+    C["Hero AI Contract"] -.->|Shared meanings| B
+    C -.->|Shared meanings| S
+    C -.->|Shared meanings| U
+```
+
+- **Native game** owns its rules, eligibility, progression, resources, calculations and actual outcomes. It can reject an action that looked available a moment ago.
+- **Game Bridge** translates native identities and values, reports available evidence and changes, and executes supported commands. An observed office change may lack an appointing actor.
+- **Contract** supplies shared vocabulary and compatibility rules. Native offsets, translated menu strings and build-specific indices stay at the integration boundary.
+- **Server** reconciles observations, assembles events, maintains each hero's perspective and evaluates possible decisions. It can propose an action within an established mandate. A proposal or successful dispatch does not establish execution.
+- **UI** presents a selected perspective and explains decisions using information available to that viewer. Player access to the map does not confer the same knowledge on every officer.
+
+## What belongs together?
+
+```mermaid
+flowchart TB
+    H["Hero"] --> I["Identity and personality"]
+    H --> K["Capabilities and potential"]
+    H --> R["Personal bonds and directed attitudes"]
+    H --> L["Lineage and household service"]
+    H --> F["Faction service and career"]
+    F --> J["Office, jurisdiction and command"]
+    J -->|May authorize| A["Activity"]
+    K -->|May affect performance| A
+    W["Resources and availability"] -->|Constrain| A
+    A --> E["Observed events and outcomes"]
+    E -->|Native changes| F
+    E -->|Native learning| K
+    E -->|If learned| M["Beliefs and memories"]
+    M --> D["Motivation and intentions"]
+    I --> D
+    R --> D
+    D -->|May lead to| A
+```
+
+Use stable identities and time bounds for people, households, lineages, factions, territories and units. Distinguish who owns a resource, who can spend it and who receives it. An officer can use faction supplies, hold personal equipment and receive household support simultaneously. Record costs and rewards only when observed.
+
+A shared structural fact can yield inverse descriptions such as father and child. Feelings remain directional. A displayed level cannot recover a relationship path or stage. Personal trust, political loyalty, title, rank, appointment and temporary command may all change independently. Preserve [native and simulated relationship evidence](relationship-domain.md) through conflicts.
+
+## From a changed office to a new intention
+
+The following sequence is illustrative. Each step needs its own evidence or explicit interpretation.
+
+| Layer | Example | Limit |
+|---|---|---|
+| Native state | Xun Yu holds Luoyang's governorship | The office alone says nothing about the previous holder. |
+| Observation | Two dated reads show a change of incumbent | The change occurred within an interval. |
+| Event | A witnessed order identifies Cao Cao as the appointing ruler | Without that order, keep the actor unknown. |
+| Knowledge | Guo Jia hears the announcement at council | Other officers might hear later or never. |
+| Interpretation | Guo Jia suspects favoritism | His suspicion remains his own. |
+| Memory | He remembers hoping for the same office | Require an earlier aspiration or candidacy to support that account. |
+| Development | Recognition becomes more important to him | One disappointment need not change his personality. |
+| Intention | He seeks a difficult assignment | He may reconsider competing obligations. |
+| Action | He proposes a duty if authorized and available | Wait for the native response before recording service. |
+
+## When is native investigation sufficient?
+
+Investigate a distinction when it changes identity, direction, authority, visibility, available choices, attribution or learning. Prefer an observed native effectiveness value when the game provides one. Defer exact coefficients and rounding unless a decision depends on them. Keep missing evidence open rather than filling it with a plausible story.
+
+The [activity questions](activities/README.md#questions-for-any-activity) guide future work across internal affairs, external affairs and military service. Keep model boundaries consistent even when only some domains have observations today.

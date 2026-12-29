@@ -2,13 +2,15 @@
 
 [Relationship map](README.md) · [Faction service and authority](faction-and-service.md)
 
-**Discussion for Phase 0A.1.** Consider Cao Cao as the player. He and Xun Yu swear brotherhood. Later, Cao Cao asks Xun Yu to join his family. What should each hero see in the other's profile?
+**Phase 0A.1.** Cao Cao and Xun Yu swear brotherhood. Is a later household invitation necessary? What should each hero see in the other's profile?
 
-## The invitation changes one affiliation
+## Check household service when the oath is made
 
-**Game text.** The installed interaction catalogue identifies *Invite to Family* as option `1000504`. Its description refers to becoming a household retainer (家将). The conversation catalogue includes separate acceptance branches for a sworn sibling (`10006005`), spouse (`10015305`) and relative (`10015805`). These are evidence that the invitation can address people with existing bonds. The exact changes after acceptance still need a runtime observation.
+**Game text.** The installed interaction catalogue identifies *Invite to Family* as option `1000504`. Its description refers to becoming a household retainer (家将). The conversation catalogue includes separate acceptance branches for a sworn sibling (`10006005`), spouse (`10015305`) and relative (`10015805`). These are evidence that the invitation can address people with existing bonds. The outcome depends on the route and participants.
 
-**Proposed interpretation.** Assume household service is confirmed and no other change is observed.
+**Recorded Guandu case.** In 0A.1 K17, Xun Yu appeared on Cao Cao's roster immediately after the oath. K18 later showed him absent while the oath and faction service remained. K16 showed a different path for Xu Shu, who appeared in both household and faction after accepting an invitation. Check each affiliation independently.
+
+The diagram illustrates coexistence. The optional invitation applies when service has not already begun.
 
 ```mermaid
 flowchart TB
@@ -24,8 +26,8 @@ flowchart TB
 | Moment | Shared personal bond | Household evidence | What to show or check |
 |---|---|---|---|
 | Before the oath | No sworn bond confirmed | No service confirmed | Show the available attitudes separately |
-| Oath confirmed | Sworn siblings | Unchanged | Keep each direction's observed stage and level |
-| Invitation sent | Sworn siblings | Pending | Record who invited whom |
+| Oath confirmed | Sworn siblings | Recheck roster immediately | Keep each direction's observed stage and level |
+| If separately invited | Sworn siblings | Pending | Record who invited whom |
 | Service confirmed | Sworn siblings unless independently ended | Xun Yu serves Cao Cao's household | Show both personal and household labels |
 | Xun Yu gains an office | Same evidence | Same evidence | Add office and jurisdiction |
 | Household service ends | Recheck bond separately | Former retainer | Reobserve metrics, faction service and office |
@@ -84,4 +86,4 @@ The hostile branch can take precedence. The table does not describe NPC-only out
 - **Repair** should preserve existing marriages. Conflicting roles, a stale stage or a high tier alone cannot justify creating or revoking a bond. Effective metrics can change when native storage changes.
 - **Simulation** should account for salary, housing and family standing only after checking which effects the game already applies.
 
-Phase 0A.1 also needs to distinguish generated and custom heroes from scenario records, test what native Family labels actually identify, and compare reload with an earlier-save restore. Open questions include the inverse sequence of retainer then oath, whether a retainer can remain in a different faction, and which facts survive dismissal, death, succession and reload. These questions define the discussion before writing the investigation plan.
+Family labels alone cannot identify typed kinship. Generated and custom heroes may lack scenario records. Open questions include the inverse sequence of retainer then oath, whether a retainer can remain in a different faction, and which facts survive dismissal, death, succession and reload. See [career and social development](../hero-development/career-and-social-development.md) for possible consequences.
