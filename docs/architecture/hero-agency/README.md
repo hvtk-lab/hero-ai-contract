@@ -1,0 +1,42 @@
+# Hero agency
+
+[Domain map](../domain-overview.md) · [Pressures and judgment](pressures-and-judgment.md) · [Recognition and time](recognition-and-time.md) · [Decisions and consequences](decisions-and-consequences.md)
+
+**Design direction.** A hero's turn is a chance to reconsider something that matters. It can end in private reflection, an attempt to influence another person, a group decision or no visible action. The [design requirements](../../../openspec/specs/hero-agency/spec.md) describe the intended guarantees. See the [feature map](../feature-map.md) for shipped behavior.
+
+## When to reconsider
+
+```mermaid
+flowchart TB
+    P["Internal pressure"] --> H["Hero reconsiders"]
+    Q["Request or warning"] --> H
+    C["Recognized opportunity or crisis"] --> H
+    D["Promise or deadline"] --> H
+    R["Routine responsibility"] --> H
+    H --> K["Review known facts and active plans"]
+    K --> W["Weigh motives, people and constraints"]
+    W --> A["Act, speak or propose"]
+    W --> B["Wait, adapt or decline"]
+    A --> F["Observe responses and confirmed effects"]
+    B --> M["Remember relevant choices"]
+    F --> M
+    M -.->|Later and only if relevant| H
+```
+
+Consider three perspectives together. They are questions about one choice, not three independent scores.
+
+| Perspective | Ask | Example |
+|---|---|---|
+| Vertical · individual | What do I want, believe, fear or remember? | Xun Yu remembers a failed harvest and wants to avoid another. |
+| Horizontal · interpersonal | Whose trust, requests or safety matter? Who might know more? | He owes a recruit an answer and trusts a local steward. |
+| Social depth · institutions | What does my position allow? Which resources, facilities and consequences matter? | He may inspect a storehouse but need the Governor to release grain. |
+
+[Relationships](../relationships/README.md) identify whose interests matter. [Capabilities](../capabilities/README.md) inform what the hero recognizes and can attempt. [Activities](../activities/README.md) carry a decision through time. [Development](../hero-development/README.md) explains how that experience changes a later choice.
+
+## Keep the campaign responsive
+
+Stagger routine reviews and make room for urgent reports and expiring opportunities. Revisit the relevant people, commitments and beliefs. Avoid rescanning every pair or triggering a chain of immediate reactions to the same news. Equivalent contenders deserve a fair chance regardless of iteration order. A quiet officer still gets routine opportunities to act.
+
+During a gradual transition from weekly interactions, give one mechanism responsibility for resolving each encounter. Repeated observations can update a decision without creating duplicate encounters. Cadence, processing budgets, tie-breaking algorithms and migration order remain open.
+
+**Review a proposed decision** by asking why this hero considered it now, which alternatives were available, what they relied on, what changed and who could learn of it. Keep developer explanations separate from information the player can discover.

@@ -2,18 +2,20 @@
 
 [Relationship map](README.md) · [Personal bonds and households](personal-and-household.md)
 
-**Phase 0A.2 scope for discussion.** A ruler can authorize a mission, an officer can carry it out, and a faction can receive the benefit. Keep all three identities even when the same hero fills several roles.
+**Phases 0A.3–0A.6.** A ruler can authorize a mission, an officer can carry it out, and a faction can receive the benefit. Keep all three identities even when the same hero fills several roles.
+
+See [activity participation](../activities/participation-and-lifecycle.md) for authority at each step and [effectiveness](../capabilities/effectiveness-and-modifiers.md) for the scope of a strategy.
 
 **Evidence boundary.** The installed game files under `ThreeKingdom_Data/StreamingAssets` provide the vocabulary. `Language/English.json` describes interactions. The catalogues under `Json` identify titles and technologies. These sources leave authority checks, storage, side effects and timing open. The diagrams describe questions for the investigation.
 
 | Section | Main distinction |
 |---|---|
-| [0A.2a](#0a2a-governance-and-authority) | An officer's title, rank and actual authority |
-| [0A.2b](#0a2b-internal-affairs) | Work requested, who performs it and who benefits |
-| [0A.2c](#0a2c-external-affairs) | Who authorized an action, who carried it out and who knows |
-| [0A.2d](#0a2d-military-service-and-transitions) | Temporary command, availability and lasting changes of service |
+| [0A.3](#0a3-governance-and-authority) | An officer's title, rank and actual authority |
+| [0A.4](#0a4-internal-affairs) | Work requested, who performs it and who benefits |
+| [0A.5](#0a5-external-affairs) | Who authorized an action, who carried it out and who knows |
+| [0A.6](#0a6-military-service-and-transitions) | Temporary command, availability and lasting changes of service |
 
-## 0A.2a Governance and authority
+## 0A.3 Governance and authority
 
 ```mermaid
 flowchart LR
@@ -61,7 +63,7 @@ Trace who granted or revoked the title, who held it before and after, and which 
 
 Separate faction membership, political loyalty, household service and personal approval. Identify whether the loyalty value belongs to the officer's relationship with a ruler, faction or office. Record the issuer, recipient, equipment or merit changes, and any measured effect of rewards, sanctions or unpaid salaries. Gratitude, resentment, patronage and rivalry remain hypotheses for later simulation.
 
-## 0A.2b Internal affairs
+## 0A.4 Internal affairs
 
 ### Domestic duties and technology research
 
@@ -105,9 +107,9 @@ flowchart TB
 | Returning officer | Keep earlier service dates and departure history distinct from the new appointment |
 | Household invitation | Record the receiving household. Confirm any faction change independently. |
 
-Questions for 0A.2 include who can initiate recruitment, how willingness differs from loyalty, whether a recommendation has a distinct sponsor, and whether success changes gratitude toward the recruiter, ruler or neither. Check which of these are observable before proposing any scoring formula.
+Questions for 0A.4 include who can initiate recruitment, how willingness differs from loyalty, whether a recommendation has a distinct sponsor, and whether success changes gratitude toward the recruiter, ruler or neither. Check which of these are observable before proposing any scoring formula.
 
-## 0A.2c External affairs
+## 0A.5 External affairs
 
 ### Diplomacy involves organizations and people
 
@@ -125,7 +127,7 @@ flowchart TB
 
 **Example.** Cao Cao sends Xun Yu to negotiate a ceasefire. Xun Yu may have a close personal relationship with the receiving official. The ceasefire binds the factions. Its expiration does not establish personal hostility between the two negotiators.
 
-| Scope | Keep distinct | Questions for 0A.2 |
+| Scope | Keep distinct | Questions for 0A.5 |
 |---|---|---|
 | Faction standing | Diplomatic favor, support, conflict and other observed standings | Who owns each value? Does the reverse exist independently? Does no agreement imply anything about hostility? |
 | Mission | Sponsor, authorizing official, envoy, counterpart, request and response | Can a delegate commit a faction? What happens on recall or a change of ruler? |
@@ -155,7 +157,7 @@ flowchart TB
 
 If Cao Cao orders Xiahou Dun to rescue Xun Yu, who receives credit? If a Governor is wounded, does the Governor know the attacker or the sponsor? Keep the actual event, the player's information and each hero's beliefs separate. An unknown sponsor must remain unknown in that viewer's account. See [information and beliefs](../../vision/information-and-beliefs.md).
 
-## 0A.2d Military service and transitions
+## 0A.6 Military service and transitions
 
 Compare faction armies, household troops, deputies and hired forces. Identify the unit, commander, mandate and deployment period. A governor might serve under someone else's command in battle. Verify both roles before deriving who can issue a particular order.
 

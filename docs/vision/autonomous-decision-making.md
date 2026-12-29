@@ -4,6 +4,14 @@ Part of the [product vision](product-vision.md). A hero decides from
 their own perspective. Two officers in the same faction can reasonably
 reach different conclusions about the same situation.
 
+## When the hero takes initiative
+
+A farmer's warning reaches Xun Yu before the council meets. His duty to the district, a recruitment promise and concern about alarming the ruler all pull at him. His first action might be a private question to a storekeeper. He can change the course of events without a player prompt.
+
+**Overflow → Weigh → Act** describes one way a decision begins. A concern grows until it deserves attention. The hero considers conflicting motives and available choices. Speaking, acting, revising a plan and deliberate restraint can all be reasonable. Requests, opportunities, deadlines and routine responsibilities can prompt a decision independently.
+
+The long-term aim is to give each hero a chance to reconsider when something matters to them. Weekly social processing can remain useful during that transition. Timing should reflect how soon the hero could recognize the situation and how long their options remain open. See [hero agency](../architecture/hero-agency/README.md) for the decision cycle.
+
 ## What the hero knows
 
 Begin with the hero's [information and beliefs](information-and-beliefs.md).

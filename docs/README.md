@@ -6,6 +6,8 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 
 *Organization-wide Constitution, Workflow, and PR template live in [`hvtk-lab/.github`](https://github.com/hvtk-lab/.github).*
 
+[Resume a change or start a new one](../openspec/README.md) · [Accepted design requirements](../openspec/specs/hero-agency/spec.md)
+
 ## 0. Doc Map
 
 | # | Question | Lives in |
@@ -34,6 +36,8 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 | [`game-bridge`](https://github.com/hvtk-lab/game-bridge) | C# (`.NET` / BepInEx 6 IL2CPP / Harmony) | Thin in-game forwarder & command executor |
 
 ## 2. Product & Architecture
+
+**Start with the [domain map](architecture/domain-overview.md)** for the proposed design. Follow [capabilities](architecture/capabilities/README.md), [activities](architecture/activities/README.md) and [hero development](architecture/hero-development/README.md) from native observations to individual decisions.
 
 - [Vision](./vision/README.md) — how individual judgment, delegated authority and competing loyalties shape strategy across the campaign map
 - [Relationship Domain](./architecture/relationship-domain.md) — directional axes, native/simulated/effective states, conflict policy

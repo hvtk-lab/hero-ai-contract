@@ -1,5 +1,7 @@
 # How relationships coexist in a campaign
 
+[Domain map](../domain-overview.md) · [Activities](../activities/README.md) · [Career and relationships](../hero-development/career-and-social-development.md)
+
 **Design discussion before Phase 0B.** A hero can be someone's sworn brother, household retainer and regional superior on the same day. If he loses his office, which of those descriptions should disappear?
 
 Use this map with the [current relationship domain](../relationship-domain.md). It outlines proposed boundaries across the suite. It does not change the wire contract, prescribe tables or authorize save repair.
@@ -90,11 +92,12 @@ flowchart LR
 | Phase | Decision it should support | Deferred work |
 |---|---|---|
 | 0A · recorded | Separate reciprocal descriptions, directional observations and unresolved progression | Automatic repair from partial evidence |
-| 0A.1 · discussion | Distinguish genealogy, historical gentry, household service and concurrent personal bonds | Detailed investigation plan follows architecture review |
-| 0A.2a · governance | Separate rank, title, jurisdiction, appointment, rewards and loyalty | Political influence and title rivalry |
-| 0A.2b · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
-| 0A.2c · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
-| 0A.2d · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
+| 0A.1 · household | Distinguish genealogy, historical gentry, household service and concurrent personal bonds | NPC household succession |
+| [0A.2 · capabilities](../capabilities/README.md) | Distinguish potential, effective skill, strategy ownership and activation | Detailed growth formulas |
+| 0A.3 · governance | Separate rank, title, jurisdiction, appointment, rewards and loyalty | Political influence and title rivalry |
+| 0A.4 · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
+| 0A.5 · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
+| 0A.6 · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
 | 0B · proposed | Decide how to represent identity, time, ownership and contradictions across these cases | Database and wire migration decisions |
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |

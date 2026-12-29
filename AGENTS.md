@@ -6,6 +6,10 @@
 1. **Org Constitution & Workflow**: `hvtk-lab/.github` ([`CONSTITUTION.md`](../.github/CONSTITUTION.md), [`WORKFLOW.md`](../.github/WORKFLOW.md))
 2. **Hero AI Suite Doc Map**: [`docs/README.md`](docs/README.md)
 
+### Spec-driven changes
+
+For shared behavior or design work start with the [OpenSpec guide](openspec/README.md) and `openspec list` in this repo. Follow the change's file list and Handoff across affected repositories. Preserve existing work. Use the current checkouts and player profile.
+
 ## 2. Boundary Invariants (`hero-ai-contract`)
 - **Pure Kotlin Multiplatform + `kotlinx.serialization` only**: zero framework leakage (no Ktor, Room, Compose, Android, Unity, or `java.*` calls in common code).
 - **Single Source of Truth for Hero AI wire payloads**: `hero-ai-server` and `hero-ai-dashboard` consume these Kotlin modules directly.

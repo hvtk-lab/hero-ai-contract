@@ -1,0 +1,27 @@
+schema: spec-driven
+skillsScope: project
+context: |
+  Write in English. This is hero-ai-contract, the shared OpenSpec root for HVTK Lab.
+  Read openspec/README.md and affected repositories' AGENTS.md before editing.
+  Vision sets intent. Architecture explains concepts. Specs state accepted requirements.
+  Shipped behavior belongs to the feature map. Native evidence belongs in game-bridge.
+  Use existing checkouts, Steam installation and player profile. Preserve mods and saves.
+rules:
+  proposal:
+    - List every affected repository and exact relative path with add, edit or retire and why. Separate non-goals.
+    - Prefer updating existing documents. Justify any new permanent page and link it from its owner.
+  specs:
+    - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario.
+    - Separate native facts, viewer knowledge and AI interpretations. Preserve unknowns.
+  design:
+    - Explain decisions, alternatives, evidence limits and any cross-repository order. Link existing explanations.
+  tasks:
+    - Group small checkboxes by repository and deliverable. Include validation of scope and relative links.
+    - End with Handoff covering completed work, remaining work, decisions, blockers and next action.
+operations:
+  apply:
+    guidance:
+      - Compare working trees with the proposal and preserve unrelated edits. Update tasks and handoff when pausing.
+  archive:
+    guidance:
+      - Verify each repository, strict validation and the handoff. Keep design guarantees distinct from runtime delivery.
