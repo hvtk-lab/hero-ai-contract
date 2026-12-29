@@ -1,8 +1,18 @@
 # Social bonds and evidence of success
 
+## Research question
+
+When does a visible bond provide evidence of a successful change?
+
+## Scope and provenance
+
+The December 2026 checks below compare profile displays and individual pair outcomes. The cited reports describe their controls.
+
+## Observations
+
 The [observation requirements](../../../openspec/specs/native-social-observations/spec.md) describe the wire guarantees. The cases below record what individual checks established.
 
-## Sworn brotherhood
+### Sworn brotherhood
 
 **Confirmed in the 2026-12-21 Profile check.** Liu Bei, Guan Yu and Zhang Fei
 showed one sworn relationship per pair without a separate friendship level.
@@ -16,7 +26,7 @@ Adding one to complete the pair can change what the player sees.
 **Unknown.** The test did not isolate whether the accompanying tier adjustment
 was necessary or verify persistence across reload.
 
-## Romance and marriage
+### Romance and marriage
 
 **Confirmed in the 2026-12-22 Yuan Shao probe.** An existing spouse appeared
 in both romance and marriage records. The pair had different stages in opposite
@@ -59,3 +69,21 @@ confirm a relationship change.
 **Unknown.** The player probe did not establish how NPC-only romance or
 bond removal works natively. See the [domain model](../../architecture/relationship-domain.md)
 for the distinction between proposed and effective relationships.
+
+## Interpretation
+
+A duplicate row may reflect an additional friendship entry. The selected partner matters when interpreting a label.
+
+## Limitations and unknowns
+
+A single panel check cannot establish persistence after reload or identify every possible partner.
+
+## Related architecture and specifications
+
+[Relationship domain](../../architecture/relationship-domain.md) · [Observation guarantees](../../../openspec/specs/native-social-observations/spec.md)
+
+## Sources
+
+- [reproduction and controls](https://github.com/hvtk-lab/game-bridge/blob/cc7b0ee8b080d6fa9c1af02528032c2f4b203166/docs/native/investigations/sworn-bond-duplicates.md)
+- [target-resolution evidence](https://github.com/hvtk-lab/game-bridge/blob/cc7b0ee8b080d6fa9c1af02528032c2f4b203166/docs/native/investigations/romance-target-resolution.md)
+- [sworn duplicate pattern](https://github.com/hvtk-lab/game-bridge/blob/main/docs/native/investigations/sworn-bond-duplicates.md)

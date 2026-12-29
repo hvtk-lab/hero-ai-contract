@@ -2,7 +2,7 @@
 
 [Domain map](../domain-overview.md) · [Pressures and judgment](pressures-and-judgment.md) · [Recognition and time](recognition-and-time.md) · [Decisions and consequences](decisions-and-consequences.md)
 
-**Design direction.** A hero's turn is a chance to reconsider something that matters. It can end in private reflection, an attempt to influence another person, a group decision or no visible action. The [design requirements](../../../openspec/specs/hero-agency/spec.md) describe the intended guarantees. See the [feature map](../feature-map.md) for shipped behavior.
+**Design direction.** A hero's turn is a chance to reconsider something that matters. It can end in private reflection, an attempt to influence another person, a group decision or no visible action. The [design requirements](../../../openspec/specs/hero-agency/spec.md) describe the intended guarantees. See the [feature map](../../../openspec/feature-map.md) for shipped behavior.
 
 ## When to reconsider
 

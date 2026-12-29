@@ -1,12 +1,22 @@
 # Native Relationship Progression
 
-## Directional hostility
+## Research question
+
+Can the displayed score establish a transition or a universal cap?
+
+## Scope and provenance
+
+Player reloads, NPC samples and traced branches have different scopes. The December 25 survey measured hostility levels. The original build is unidentified.
+
+## Observations
+
+### Directional hostility
 
 **Observed.** The December 25 survey found six hostile levels in NPC observations. In increasing severity they were `AT_ODDS`, `GRUDGE`, `ANTAGONISTIC`, `BITTER_ENEMIES`, `MORTAL_ENEMIES` and `BLOOD_FEUD`. The reverse observation could be positive, absent or unavailable.
 
 **Unknown.** The survey left player transition thresholds, narrative causes and the effects of commands unresolved. See [directional evidence](relationship-model.md) and the [observation requirements](../../../openspec/specs/native-social-observations/spec.md).
 
-## Player sworn progression
+### Player sworn progression
 
 The [bridge reload study](https://github.com/hvtk-lab/game-bridge/pull/71) observed one player pair across three stages. Each observation kept type `SWORN_BOND`. The pair had no corresponding directional level entries.
 
@@ -18,7 +28,7 @@ The [bridge reload study](https://github.com/hvtk-lab/game-bridge/pull/71) obser
 
 These totals describe a single player pair. They establish neither transition thresholds nor the progression of NPC pairs.
 
-## Stage survey
+### Stage survey
 
 **Confirmed within the recorded survey.** The [progression study](https://github.com/hvtk-lab/hero-ai-contract/pull/28)
 describes the player-facing branches below. The [native enum survey](https://github.com/hvtk-lab/game-bridge/blob/cc7b0ee8b080d6fa9c1af02528032c2f4b203166/docs/native/investigations/native-layout.md)
@@ -30,7 +40,7 @@ compare otherwise identical player
 pairs immediately below, at and above it. Record the starting stage, traits,
 counters and resulting stage.
 
-## Recorded stages (18)
+### Recorded stages (18)
 
 - `None`
 - `Friend → GoodFriend → BestFriend`
@@ -44,7 +54,7 @@ counters and resulting stage.
 alone cannot establish an [NPC sworn relationship](social-bonds.md).
 Stage None can accompany a negative level. Several stages can share level 5.
 
-## Traced thresholds
+### Traced thresholds
 
 | Transition | Basic condition before personality adjustments |
 |---|---|
@@ -60,7 +70,7 @@ Rise and fall thresholds differ (hysteresis): two pairs at the same 650
 points can legitimately sit at Friend vs GoodFriend depending on history.
 **Inferred.** A total alone cannot reconstruct the current stage.
 
-## Personality effects (traced branches only)
+### Personality effects (traced branches only)
 
 | Personality | Traced effect |
 |---|---|
@@ -72,7 +82,7 @@ The entry check tries LikeFriends before CautiousFriends. Sincere applies
 independently. The comparison is strict, so the UI marker alone does not
 prove that reaching exactly that value causes promotion.
 
-## Player profile limits and applied changes
+### Player profile limits and applied changes
 
 **Static trace.** The three getters below return 200 by default. The 300
 check takes precedence over the 100 check. These are positive ceilings.
@@ -103,13 +113,13 @@ counter and the observed stage independently.
 
 **Unknown.** The initial +124 from zero remains unexplained. Bonus flags and individual event effects could contribute. This pair does not establish a general formula or NPC-only behavior.
 
-## Quarterly changes and family standing
+### Quarterly changes and family standing
 
 The [Family guide](../references/README.md#family-holdings-and-personal-funds)
 suggests a possible source of changes between the player and a retainer.
 **Unknown.** A comparison across a quarter boundary could isolate family standing by holding the pair and other interactions constant, excluding mod writes, and measuring both directions before and after the tick and after reload. NPC-only applicability remains open.
 
-## Historical initialization (player entry only)
+### Historical initialization (player entry only)
 
 When the player enters a scenario, historical levels seed player-facing
 metrics directionally:
@@ -124,3 +134,21 @@ metrics directionally:
 | −6 | −950 | −950 |
 
 **Unknown.** No equivalent conversion was established for ordinary NPC pairs.
+
+## Interpretation
+
+A score can accompany several effects. Stage and individual counters provide independent evidence.
+
+## Limitations and unknowns
+
+The Lu Meng and Lu Su sample cannot isolate every bonus or establish NPC-only transition rules.
+
+## Related architecture and specifications
+
+[Relationship domain](../../architecture/relationship-domain.md) · [Observation guarantees](../../../openspec/specs/native-social-observations/spec.md)
+
+## Sources
+
+- [bridge reload study](https://github.com/hvtk-lab/game-bridge/pull/71)
+- [progression study](https://github.com/hvtk-lab/hero-ai-contract/pull/28)
+- [native enum survey](https://github.com/hvtk-lab/game-bridge/blob/cc7b0ee8b080d6fa9c1af02528032c2f4b203166/docs/native/investigations/native-layout.md)

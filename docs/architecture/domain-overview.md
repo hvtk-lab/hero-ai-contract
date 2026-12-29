@@ -2,7 +2,7 @@
 
 **Conceptual design for Phase 0B.** Cao Cao needs a Governor. Xun Yu has a strong record, a personal bond with Cao Cao and a skill the court may need for recruitment. Who may appoint him? What would his departure cost? Who would learn of his promotion, and how might it change their next decision?
 
-This map describes proposed responsibilities. See [system overview](system-overview.md) for the running components and [feature map](feature-map.md) for shipped behavior. Wire types, persistence, balancing and automation policy remain separate decisions.
+This map describes proposed responsibilities. See [system overview](system-overview.md) for the running components and [feature map](../../openspec/feature-map.md) for shipped behavior. Wire types, persistence, balancing and automation policy remain separate decisions.
 
 **Evidence guide.** Recorded Guandu examples come from the `game-bridge` reports under `docs/native/investigations/phase-0a-relationship-and-kinship/` on build 27142855. See 0A.1 K16–K18 for household changes, 0A.2 section 11 for Agriculture and 0A.3 section 5 for credit. Future career paths and psychological responses are illustrative.
 

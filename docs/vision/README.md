@@ -2,7 +2,7 @@
 
 Start with the [product vision](product-vision.md). These pages describe
 experiences we want to explore. For shipped behavior, see the
-[Feature Map](../architecture/feature-map.md).
+[Feature Map](../../openspec/feature-map.md).
 
 | Question | Read |
 |---|---|

@@ -1,6 +1,6 @@
 # Hero AI system overview
 
-[Release evidence](feature-map.md) · [Proposed domain model](domain-overview.md) · [Requirements and implementation](../README.md#requirements-and-implementation)
+[Release evidence](../../openspec/feature-map.md) · [Proposed domain model](domain-overview.md) · [Requirements and implementation](../README.md#requirements-and-implementation)
 
 ## Runtime boundaries
 
