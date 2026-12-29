@@ -14,6 +14,7 @@ This map describes proposed responsibilities. See [system overview](system-overv
 | What can each person do or learn? | [Capabilities](capabilities/README.md) |
 | Who can act, on whose behalf, and what happened? | [Activities](activities/README.md) |
 | How does a person change through experience? | [Hero development](hero-development/README.md) |
+| Why reconsider now, and what could the hero choose? | [Hero agency](hero-agency/README.md) |
 
 ## Who owns each decision?
 
@@ -55,12 +56,18 @@ flowchart TB
     M --> D["Motivation and intentions"]
     I --> D
     R --> D
-    D -->|May lead to| A
+    D --> Y["Hero weighs options now"]
+    M -->|Recognized situation| Y
+    J -->|Current mandate| Y
+    Y -->|Propose or attempt| A
+    Y -->|Defer or reconsider| D
 ```
 
 Use stable identities and time bounds for people, households, lineages, factions, territories and units. Distinguish who owns a resource, who can spend it and who receives it. An officer can use faction supplies, hold personal equipment and receive household support simultaneously. Record costs and rewards only when observed.
 
 A shared structural fact can yield inverse descriptions such as father and child. Feelings remain directional. A displayed level cannot recover a relationship path or stage. Personal trust, political loyalty, title, rank, appointment and temporary command may all change independently. Preserve [native and simulated relationship evidence](relationship-domain.md) through conflicts.
+
+[Agency](hero-agency/README.md) connects the other four subjects. An outcome can change the world before a hero hears of it. A later warning can change their intentions without changing the original event. Separate what the hero could notice, what they understood and what they could still do.
 
 ## From a changed office to a new intention
 

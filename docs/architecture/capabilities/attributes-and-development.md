@@ -27,4 +27,8 @@ flowchart TD
 
 Preserve the observation date and evidence source. A scenario baseline can become stale after training. A generated officer may lack a catalogue entry entirely. Leave unavailable attributes unknown and allow later observations to improve the record. Compare a temporary injury and recovery before inferring loss or growth.
 
+## Recognizing a problem
+
+An experienced administrator might connect shrinking reserves with a late harvest. A well-connected novice might hear the warning sooner. Leadership may draw attention to the consequences for an army while Politics may help interpret a contested budget. Treat these as hypotheses for [recognition and time](../hero-agency/recognition-and-time.md). Ability cannot supply a missing report or guarantee the right conclusion.
+
 A native skill increase belongs to the hero. A superior's belief that the hero has improved depends on what the superior saw or learned. A rival may still judge the same officer by an earlier failure.

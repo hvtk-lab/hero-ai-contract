@@ -6,6 +6,8 @@ Documentation index for the **Hero AI Suite** (`hero-ai-contract`, `hero-ai-serv
 
 *Organization-wide Constitution, Workflow, and PR template live in [`hvtk-lab/.github`](https://github.com/hvtk-lab/.github).*
 
+[Resume a change or start a new one](../openspec/README.md) · [Accepted design requirements](../openspec/specs/hero-agency/spec.md)
+
 ## 0. Doc Map
 
 | # | Question | Lives in |

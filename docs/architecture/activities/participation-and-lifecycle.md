@@ -22,6 +22,21 @@ flowchart LR
 
 These are possible observations. A direct order may skip proposal. A report can first arrive after completion. Leave unobserved steps unknown. A countdown reaching zero or a menu closing does not establish success.
 
+## Before there is an assignment
+
+```mermaid
+flowchart LR
+    I["Private intention"] --> P["Plan"]
+    P --> C["Promise or commitment"]
+    P --> Q["Proposal"]
+    C --> Q
+    Q -->|Counteroffer| P
+    Q -->|Accepted terms| G["Agreement"]
+    G -->|If authorized and confirmed| A["Activity"]
+```
+
+These paths are optional. A promise can outlive a failed proposal. Keep the initiator, recipient, terms, deadline and revision history when known. Track each person's reply independently. If a recruit accepts a competing offer while an envoy travels, reconsider the plan before treating the return journey as a successful hire. See [decisions and consequences](../hero-agency/decisions-and-consequences.md).
+
 ## Check authority at the time of the decision
 
 | Moment | Question |

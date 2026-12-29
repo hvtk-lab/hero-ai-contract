@@ -17,6 +17,10 @@ flowchart TD
     R -->|When learned| M
 ```
 
+### Why now?
+
+A desire can last for years. An [internal pressure](../hero-agency/pressures-and-judgment.md) makes it worth reconsidering now. A promise coming due can do the same even when the hero feels calm. Before forming a new intention, ask whether to continue, adapt or abandon the earlier one. Keep relief from a passing feeling separate from the judgment a hero carries forward.
+
 ### Cao Cao's choice
 
 Consider an urgent harvest, a younger officer with stronger growth potential, and Xun Yu's access to recruitment strategies. Ask these questions from Cao Cao's perspective.
