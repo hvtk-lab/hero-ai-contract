@@ -8,7 +8,7 @@
 
 ## Decision
 
-Move social simulation and persistence out of the Unity process into a local `127.0.0.1` HTTP sidecar (`hero-ai-server`) built with **Kotlin + Ktor + Room 3 (`androidx.room3`, `@Fts5`, `BundledSQLiteDriver` WAL)**, tuned with `-Xmx128m`. `game-bridge` remains a thin non-blocking C# forwarder and command executor.
+Move social simulation and persistence out of the Unity process into a local `127.0.0.1` HTTP sidecar (`hero-ai-server`) built with **Kotlin + Ktor + Room 3 (`androidx.room3`, `@Fts5`, `BundledSQLiteDriver` WAL)**. See the [server guide](https://github.com/hvtk-lab/hero-ai-server/blob/main/README.md) for heap settings. `game-bridge` remains a thin non-blocking C# forwarder and command executor.
 
 ## Outcomes
 

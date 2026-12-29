@@ -14,6 +14,7 @@ Keep `hero-ai-contract` as the single source of truth and export **golden JSON f
 
 ### Positive Outcomes
 - Zero extra codegen tooling in the build pipeline.
-- Tests detect incompatible payloads covered by the selected fixtures. Bridge CI checks the pinned release. Verify new fixtures locally before updating the pin.
+- Tests detect incompatible payloads covered by the selected fixtures. See [contract checks](../../../AGENTS.md#4-build-and-verification) and [bridge verification](https://github.com/hvtk-lab/game-bridge/blob/main/AGENTS.md#3-build-and-verification).
+
 ### Negative Outcomes
 - C# mirror DTO edits still require manual updates when `hero-ai-contract` adds new fields.

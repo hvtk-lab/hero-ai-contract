@@ -1,4 +1,4 @@
-# Campaign storage and rewind
+# Campaign persistence and rewind implementation
 
 [Campaign continuity requirements](../../../openspec/specs/campaign-continuity/spec.md) · [Sidecar decision](../adr/0001-local-kotlin-sidecar.md) · [Release scope](../../architecture/feature-map.md)
 
@@ -10,10 +10,10 @@ Server 1.3.0 keeps its Room database outside the game save directory. See the [s
 
 ## Session transaction
 
-1. [Session sync](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) checks the session generation. A replay of the current epoch and campaign returns the previous result. An older epoch or the same epoch for another campaign conflicts.
+1. [Session sync](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) checks the session generation. The replay and conflict checks run before the campaign cursor comparison. A stale epoch cannot trigger a rewind.
 2. Compare the incoming `GameDate.gameDay` with the campaign cursor. A strictly earlier day triggers rewind. A same-day reload alone cannot distinguish two different moments that day.
 3. Revert future memories, pair snapshots, outgoing baselines, commands, choices and special relations in the campaign. Reopen earlier commands applied later, choices resolved later and applicable relations ended later. Clamp the social and decay cursors and persist the campaign update in the same transaction.
-4. [Active history](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/dao/MemoryDao.kt) filters by campaign and excludes reverted rows, including full-text searches. The memory cutoff uses `COALESCE(recorded_game_day, game_day)`. A simulated event backdated to day 105 but first recorded on 117 disappears on restore to day 110.
+4. [Active history](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/dao/MemoryDao.kt) filters by campaign and excludes reverted rows, including full-text searches. The memory cutoff uses `COALESCE(recorded_game_day, game_day)`. See the [delayed observation scenario](../../../openspec/specs/campaign-continuity/spec.md#scenario-delayed-observation).
 
 ## Verification
 

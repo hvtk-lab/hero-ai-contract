@@ -15,7 +15,8 @@ rules:
     - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario.
     - Separate native facts, viewer knowledge and AI interpretations. Preserve unknowns.
   design:
-    - Explain decisions, alternatives, evidence limits and any cross-repository order. Link existing explanations. Keep durable decisions in ADRs and avoid duplicate technical guides.
+    - Explain decisions, alternatives, evidence limits and any cross-repository order. Link existing explanations. Keep change-specific tradeoffs here.
+    - Link shared requirements and scenarios from engineering references. Update existing references first. Reserve ADRs for lasting choices and technical designs for complex implemented mechanisms.
   tasks:
     - Group small checkboxes by repository and deliverable. Include validation of scope and relative links.
     - End with Handoff covering completed work, remaining work, decisions, blockers and next action.
@@ -25,4 +26,4 @@ operations:
       - Compare working trees with the proposal and preserve unrelated edits. Update tasks and handoff when pausing.
   archive:
     guidance:
-      - Verify each repository, strict validation and the handoff. Keep design guarantees distinct from runtime delivery.
+      - Verify each repository, strict validation and the handoff. Keep design guarantees distinct from runtime delivery. Never generate ADRs or technical designs automatically at archive time.

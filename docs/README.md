@@ -25,4 +25,4 @@ Read only the row relevant to your change. Design requirements can precede imple
 | Knowledge of native relationships | [Native social observations](../openspec/specs/native-social-observations/spec.md) | [Observation decision](engineering/adr/0003-native-relationships.md) · [Snapshot mapping](engineering/technical-designs/0002-native-social-snapshots.md) |
 | Kotlin and C# compatibility | [Golden fixture decision](engineering/adr/0002-golden-json-fixtures.md) | [Contract verification](../scripts/verify.sh) and [bridge tests](https://github.com/hvtk-lab/game-bridge/tree/main/tests/Hvtk.Bridge.Tests) |
 
-For a lasting decision use the [ADR template](engineering/adr/0000-adr-template.md). Use the [technical design template](engineering/technical-designs/0000-technical-design-template.md) when maintainers need a persistent implementation reference.
+For a lasting decision use the [ADR template](engineering/adr/0000-adr-template.md). For a complex implementation, update the relevant reference above. Follow [documentation ownership](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md) before adding another page.
