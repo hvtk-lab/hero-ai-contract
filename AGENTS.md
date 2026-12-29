@@ -6,7 +6,7 @@
 
 [Local overview](README.md) · [Constitution](https://github.com/hvtk-lab/.github/blob/main/CONSTITUTION.md) · [Workflow](https://github.com/hvtk-lab/.github/blob/main/WORKFLOW.md) · [Documentation ownership](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md)
 
-For shared Hero AI work, read the [OpenSpec guide](openspec/README.md) and run `openspec list` here. See the [suite index](docs/README.md) for architecture and requirements. Follow the relevant Handoff and declared paths. Check the current checkout for unrelated work. Use the existing installation and player profile.
+For shared Hero AI work, read the [OpenSpec guide](openspec/README.md) and run `openspec context` and `openspec list` here. This checkout hosts the `hero-ai` store. Confirm its branch before writing changes from a consumer. See the [suite index](docs/README.md) for architecture and requirements. Follow the relevant Handoff and declared paths. Check the current checkout for unrelated work. Use the existing installation and player profile.
 
 ## 2. Boundary Invariants (`hero-ai-contract`)
 - **Pure Kotlin Multiplatform + `kotlinx.serialization` only**: zero framework leakage (no Ktor, Room, Compose, Android, Unity, or `java.*` calls in common code).
