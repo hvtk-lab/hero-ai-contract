@@ -7,7 +7,7 @@ The order of participants changes the result. Select each hero in turn
 and compare both the displayed relationship and the presence of an outgoing
 entry for the partner.
 
-| Case | Expected |
+| Case | Observed in the surveyed saves |
 |---|---|
 | Guo Tu → Zhang He | Antagonistic (−3) |
 | Zhang He → Guo Tu | Absent (no entry) |
@@ -38,4 +38,4 @@ heroes found no partner repeated across sibling, parent, child, sworn and
 spouse categories for a given owner. To repeat, group nonempty partner IDs
 by owner and compare membership across those categories before normalization.
 Save changes and custom scenarios were outside this check. See the
-[special relation policy](../../engineering/technical-designs/0002-native-social-snapshots.md#special-relations).
+[implementation notes on special relations](../../engineering/technical-designs/0002-native-social-snapshots.md#special-relations).

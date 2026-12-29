@@ -39,10 +39,14 @@ Consider three perspectives together. They are questions about one choice, not t
 
 [Relationships](../relationships/README.md) identify whose interests matter. [Capabilities](../capabilities/README.md) inform what the hero recognizes and can attempt. [Activities](../activities/README.md) carry a decision through time. [Development](../hero-development/README.md) explains how that experience changes a later choice.
 
+## Explaining a choice
+
+[Hero development](../hero-development/README.md#aspirations-and-choices) explains how a longer history shapes priorities. At the decision point, a useful trace identifies the trigger, the evidence available then, competing commitments, feasible alternatives and the outcome. Utility scoring is one possible way to compare options. The scoring method remains open.
+
 ## Keep the campaign responsive
 
 Stagger routine reviews and make room for urgent reports and expiring opportunities. Revisit the relevant people, commitments and beliefs. Avoid rescanning every pair or triggering a chain of immediate reactions to the same news. Equivalent contenders deserve a fair chance regardless of iteration order. A quiet officer still gets routine opportunities to act.
 
 During a gradual transition from weekly interactions, give one mechanism responsibility for resolving each encounter. Repeated observations can update a decision without creating duplicate encounters. Cadence, processing budgets, tie-breaking algorithms and migration order remain open.
 
-**Review a proposed decision** by asking why this hero considered it now, which alternatives were available, what they relied on, what changed and who could learn of it. Keep developer explanations separate from information the player can discover.
+A developer may inspect that trace. The player can discover only what reaches their character through play.

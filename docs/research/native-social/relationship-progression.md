@@ -2,16 +2,9 @@
 
 ## Directional hostility
 
-The six levels in increasing severity are `AT_ODDS`, `GRUDGE`, `ANTAGONISTIC`,
-`BITTER_ENEMIES`, `MORTAL_ENEMIES` and `BLOOD_FEUD`. The bridge owns their
-native code and localization mappings. A negative observation can have a
-positive reverse observation, an absent reverse entry or an unavailable
-reverse map. Never synthesize the reverse value.
+**Observed.** The December 25 survey found six hostile levels in NPC observations. In increasing severity they were `AT_ODDS`, `GRUDGE`, `ANTAGONISTIC`, `BITTER_ENEMIES`, `MORTAL_ENEMIES` and `BLOOD_FEUD`. The reverse observation could be positive, absent or unavailable.
 
-The December 25 survey found all six in NPC observations. It did not establish
-player transition thresholds, narrative causes or the effect of any command.
-Older readers need a contract upgrade before writers send the three new names.
-Retain legacy unknown codes as received.
+**Unknown.** The survey left player transition thresholds, narrative causes and the effects of commands unresolved. See [directional evidence](relationship-model.md) and the [observation requirements](../../../openspec/specs/native-social-observations/spec.md).
 
 ## Player sworn progression
 
@@ -23,9 +16,7 @@ The [bridge reload study](https://github.com/hvtk-lab/game-bridge/pull/71) obser
 | GOOD_BROTHER | KINDRED | 1625 |
 | BEST_BROTHER | LIFEBOUND | 2531 |
 
-These totals are samples. Do not infer a transition from the score alone or apply player progression to NPC pairs.
-
-Older bridges can still send `unknownCode`. Preserve that observation as supplied. Deploy consumers that understand the new enum names before enabling writers that send them. The bridge owns translation of native codes.
+These totals describe a single player pair. They establish neither transition thresholds nor the progression of NPC pairs.
 
 ## Stage survey
 
@@ -95,8 +86,7 @@ check takes precedence over the 100 check. These are positive ceilings.
 The surveyed profile displays a Friendship ceiling of 700 at level 3,
 800 at level 4 and 600 otherwise, plus 100 when a separate flag is set.
 The flag's gameplay meaning remains open. Special relationship branches
-can use different storage. Do not apply this profile display rule as a
-universal write limit.
+can use different storage. The survey did not establish a universal write limit.
 
 **Observed.** In a Lu Meng–Lu Su save, Friendship rose from 242 to 380
 after a +100 event. The game showed a Friend banner, dialogue and a
@@ -109,26 +99,15 @@ rules for all 557 NPCs in that roster. At 600 Friendship with the other
 counters still zero, Lu Su remained Friend. This supports tracking each
 counter and the observed stage independently.
 
-**Implication.** Distinguish the displayed Social Effects percentage,
-requested change, observed change, cap and transition reward. Negative
-changes have a separate native path. Read back the resulting metrics and
-stage before deciding whether a command succeeded. A missing banner or a
-smaller change alone cannot establish failure.
+**Inferred.** The displayed percentage, requested change, observed change, cap and transition reward can differ. Negative changes have a separate native path. A missing banner or a smaller change alone cannot establish failure.
 
-**Open.** The initial +124 from zero remains unexplained. Check other
-bonus flags and individual event effects before attributing all
-changes to a single multiplier. No general formula or NPC-only behavior
-is established by this pair.
+**Unknown.** The initial +124 from zero remains unexplained. Bonus flags and individual event effects could contribute. This pair does not establish a general formula or NPC-only behavior.
 
 ## Quarterly changes and family standing
 
 The [Family guide](../references/README.md#family-holdings-and-personal-funds)
 suggests a possible source of changes between the player and a retainer.
-To test it, compare the same pair across a quarter boundary with different
-family standings. Record both directions before and after the tick and
-after reload. Keep other interactions and mod writes out of the comparison.
-Check NPC pairs separately. Until verified, leave the cause of an observed
-change open and avoid applying a second adjustment.
+**Unknown.** A comparison across a quarter boundary could isolate family standing by holding the pair and other interactions constant, excluding mod writes, and measuring both directions before and after the tick and after reload. NPC-only applicability remains open.
 
 ## Historical initialization (player entry only)
 

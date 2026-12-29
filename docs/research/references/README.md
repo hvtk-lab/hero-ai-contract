@@ -24,7 +24,7 @@ who deserves credit for completing the same commission.
 
 **Unknown.** Which of these decisions can an NPC initiate independently?
 Which changes can be observed, attributed and verified after reload?
-Keep build-specific answers with the bridge.
+The guide alone leaves native execution and persistence unverified.
 
 ## Family holdings and personal funds
 
