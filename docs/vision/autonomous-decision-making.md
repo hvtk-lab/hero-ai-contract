@@ -10,7 +10,9 @@ A farmer's warning reaches Xun Yu before the council meets. His duty to the dist
 
 **Overflow → Weigh → Act** describes one way a decision begins. A concern grows until it deserves attention. The hero considers conflicting motives and available choices. Speaking, acting, revising a plan and deliberate restraint can all be reasonable. Requests, opportunities, deadlines and routine responsibilities can prompt a decision independently.
 
-The long-term aim is to give each hero a chance to reconsider when something matters to them. Weekly social processing can remain useful during that transition. Timing should reflect how soon the hero could recognize the situation and how long their options remain open. See [hero agency](../architecture/hero-agency/README.md) for the decision cycle.
+Over time, move from scheduled social pairings toward opportunities for each hero to reconsider. An inner pressure can grow, a messenger can arrive, or a routine review can reveal an expiring promise. A trusted contact may get word to Xun Yu early. His experience may help him recognize the shortage while relief is still possible. Another officer may receive the same figures and see no emergency.
+
+Weigh three questions together. What matters to me? Whose trust or safety is at stake? What will my office, reputation, resources and duties allow? See [hero agency](../architecture/hero-agency/README.md) for how these choices can coexist with weekly processing during the transition.
 
 ## What the hero knows
 

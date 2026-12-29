@@ -5,7 +5,7 @@ A hero might independently repay a debt, ask the player whether an ally
 can be trusted, or approach that ally directly. What happens next gives
 each participant a different experience to remember.
 
-## First prototype — NPC sworn brotherhood
+## An oath between two officers
 
 One hero may want to swear an oath while the other still distrusts them.
 Use each hero's memories and attitudes to explain their choices. Let each
@@ -41,6 +41,12 @@ might earn admiration for skill and resentment at the intrusion.
 Tell the player who won, what the recipient decided and which relationship
 changes actually took effect. Apply the same distinction when the player
 receives a proposal or two NPCs compete without the player.
+
+### Deferred example for [#32](https://github.com/hvtk-lab/hero-ai-contract/issues/32)
+
+Imagine hearing that a proposal has already been accepted. Show who proposed to whom, even when the person the player marked took the initiative. Stepping aside leaves that answer intact. No second roll or player veto. A mark records interest. Any future close-friend alert should consider the relationship path and stage. A high level alone could describe kinship or an oath.
+
+Choosing a challenge could open a 60-day journey while the world keeps moving. An explicit quick simulation offers a separate route. Never silently substitute it for a playable contest. The person being courted might prefer debate to a duel. The journal could distinguish attendance, who won, each person's reply and what the game confirmed. Timing, alert settings, formats, rewards and native support remain open. See the [agency stress test](../architecture/hero-agency/decisions-and-consequences.md#stress-test--a-rival-challenge).
 
 ## How relationships influence decisions
 

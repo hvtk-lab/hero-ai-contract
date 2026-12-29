@@ -37,7 +37,11 @@ A later rumor is a separate claim. Attribute it to its source and preserve delay
 
 ## Stress test · a rival challenge
 
-Suppose a player marks a romantic interest, learns of a rival proposal and chooses a challenge with a possible 60-day window. The mark expresses the player's preference. The rival can decline, counter or participate. The person being courted can decide independently, including declining both. Travel, injury and prior obligations may consume the opportunity. Contest victory proves only a contest result. Keep proposals, responses, attendance, victory and confirmed bonds separate. This illustrates agency without specifying issue #32 rules.
+In the [deferred rivalry example](../../vision/social-simulation.md#challenges-and-disputes), the player wins a public debate on day 38. Xiao Qiao respects the argument and still prefers Zhou Yu. A family alliance gives her a third consideration. She may ask for time or refuse either suitor. A contest result alone establishes no bond.
+
+Zhou Yu feels humiliated but has a campaign to command. He postpones a confrontation. Months later he may ask for guarantees before sending relief. The feeling can fade while the reason for caution persists. A distant officer who hears only the contest result cannot know the private reply.
+
+If travel or injury consumes the window, recheck whether the original union is still possible. Distinguish a missed opportunity, a refused contest and a defeat. Report only what was observed. These are design cases, with no claim of a shipped mission.
 
 ## Restore the right history
 

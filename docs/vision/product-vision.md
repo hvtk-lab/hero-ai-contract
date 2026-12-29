@@ -23,18 +23,11 @@ which decisions they can make for others.
 Knowing where every army stands cannot tell a ruler who will answer a
 call for help.
 
-## Six principles for a living campaign
+## What our values mean in a campaign
 
-When two designs compete, ask which one better serves these principles.
+Apply the [five shared values](https://github.com/hvtk-lab/.github/blob/main/CONSTITUTION.md#2-core-values) to one incident. A player asks why a trusted officer never came to their aid. Could the officer refuse? Was the order delivered? Did anyone actually leave? Who would know? A private explanation discovered later may tell the player more than an immediate popup. Check which facts the game supplies and which motives the simulation adds.
 
-1. **Every hero has agency.** Give the person receiving an offer as much room for judgment as the person making it.
-2. **Respect the truth of the world.** A hero can believe a convincing lie. Keep the lie, their belief and what happened distinguishable.
-3. **Living depth over interruption.** Let most life unfold quietly. Surface a decision when the player can meaningfully respond, and let them discover the rest through play.
-4. **Build with players.** Turn feedback into a situation players care about. Try it from each participant's perspective before choosing a mechanic.
-5. **Verify, then invent deliberately.** Use the game's actual opportunities, limits and outcomes. Identify which reactions and motives Hero AI adds.
-6. **Let experience shape the hero.** Two officers with similar abilities may grow into different leaders because one received trust in a crisis and the other remembers an unanswered plea.
-
-A good test is to leave the player out of a situation. Can the people involved still notice a problem, disagree about it and choose a response they will remember? See [autonomous decisions](autonomous-decision-making.md).
+**Let experience shape the hero.** Two officers with similar abilities may grow into different leaders because one received trust in a crisis and the other remembers an unanswered plea. Remove the player from the incident. Can the people involved still notice the problem, disagree and choose a response they will remember? Follow [autonomous decisions](autonomous-decision-making.md) into [hero development](../architecture/hero-development/README.md).
 
 ## History sets the opening conditions
 

@@ -1,6 +1,22 @@
-# Heroes Have Souls · Feature Map · v1.1.0
+# Heroes Have Souls · Feature map
 
-Start with the player action below. Follow the linked source to see which side owns the rule, what crosses HTTP and what survives a reload. Scoped to the [Workshop inputs](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/release/inputs.json). The [system overview](system-overview.md) also describes future components.
+Use the tag that matches the player's package. This page covers selected releases. For any other build, read its `release/inputs.json` before following source links.
+
+## Workshop 1.4.1
+
+The [package lock](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/release/inputs.json) pairs [bridge 1.4.1](https://github.com/hvtk-lab/game-bridge/tree/v1.4.1) with [server 1.3.0](https://github.com/hvtk-lab/hero-ai-server/tree/v1.3.0) and [contract 2.2.0](https://github.com/hvtk-lab/hero-ai-contract/tree/v2.2.0). These are tagged code paths. Native outcomes still require observation.
+
+| Question | Evidence at this baseline |
+|---|---|
+| Why might F10 show the mod while the panel stays closed? | [Hook registration](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/World/GameVersionInterop.cs) depends on [verified game inputs](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/Runtime/GameVersionCheck.cs). Check the warning before attributing a cause. |
+| Where do directed observations go? | [Capture](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/World/HeroInterop.cs) → [role history](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SpecialRelationReconciler.kt) and [outgoing baselines](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconciler.kt). See [snapshot mapping](../engineering/technical-designs/0002-native-social-snapshots.md). |
+| What survives an earlier save? | [Session transaction](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) and [timeline tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt). See [campaign continuity](../../openspec/specs/campaign-continuity/spec.md). |
+| Is the proposed challenge playable? | The [rival decision handler](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/rivalry/LoveRivalDecisionHandler.kt) includes a rejection option. The [timed challenge](../vision/social-simulation.md#challenges-and-disputes) is an idea for later. |
+| How do battles affect memories? | [Battle processing](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/battle/BattleBondProcessor.kt) produces one memory across participating sides and calculates bond changes among comrades on the same side. |
+
+## Historical walkthrough · Workshop 1.1.0
+
+All sections below concern [1.1.0 inputs](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/release/inputs.json). Formulas, source paths and defaults may differ in later packages.
 
 | Release | Responsibility |
 | --- | --- |
@@ -8,7 +24,7 @@ Start with the player action below. Follow the linked source to see which side o
 | [Server 0a7fbb2](https://github.com/hvtk-lab/hero-ai-server/tree/v1.1.0) | Decide outcomes, store the timeline in Room and queue commands |
 | [Contract 92b52e3](https://github.com/hvtk-lab/hero-ai-contract/tree/v1.0.0) | Shared Kotlin types and [wire examples](../../fixtures/v1). Readiness and simulation settings also require comparing the two implementations directly. |
 
-## Find a feature
+### Find a feature
 
 | Player action or question | Start here | Follow through |
 | --- | --- | --- |
@@ -23,7 +39,7 @@ Start with the player action below. Follow the linked source to see which side o
 | Look up an officer or filter the Journal | [Social UI](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/src/Hvtk.Social.UI/Plugin.cs) | [Native scores](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/src/Hvtk.Bridge.Plugin/Interop/BondInterop.cs) and [Server history](https://github.com/hvtk-lab/hero-ai-server/blob/v1.1.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SocialOverviewService.kt) |
 | Adjust simulation in F10 | [SimulationSettingsBinder](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/src/Hvtk.Bridge.Plugin/Lifecycle/SimulationSettingsBinder.cs) | [BridgeConnection.SyncSettings](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/src/Hvtk.Bridge.Core/Sync/BridgeConnection.cs) → [SocialSettingsStore](https://github.com/hvtk-lab/hero-ai-server/blob/v1.1.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/settings/SocialSettings.kt) |
 
-## One trip through the system
+### One trip through the system
 
 1. Host starts the bundled Server or reuses a compatible process. It manages only its own child, with up to three crash retries after 2, 5 and 15 seconds. Room opens before HTTP listens on loopback. Bridge checks application, ready status and protocol 1 independently of release version.
 2. Session sync selects a [campaign key](https://github.com/hvtk-lab/hero-ai-server/blob/v1.1.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/campaign/CampaignKeyHasher.kt) from player ID, scenario ID, player name, birth year and optional branch. The session epoch identifies a connection generation. Batch sequence protects against retrying an accepted event batch.
@@ -32,7 +48,7 @@ Start with the player action below. Follow the linked source to see which side o
 5. Server saves the final pair state and queues commands at day 117. [Journal rows](https://github.com/hvtk-lab/hero-ai-server/blob/v1.1.0/src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/entity/MemoryEntity.kt) retain the simulated day and, for backdated entries, the observation day. [Rewinding](https://github.com/hvtk-lab/hero-ai-server/blob/v1.1.0/src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/dao/MemoryDao.kt) to 110 removes both entries from the active timeline. Commands created after the cutoff are reverted. Earlier commands applied after the cutoff can reopen.
 6. When the month advances, decay and major events run once after catch-up. Bridge polls commands, applies supported effects and acknowledges them. A pending choice waits for the optional UI and returns as a player decision.
 
-## Rules that affect what the player sees
+### Rules that affect what the player sees
 
 **Meetings.** A province needs at least two officers with province IDs. Same city and faction increase selection weight. Each officer participates at most once per round. The pair quota rounds eligible count × yearly target × interval / 720 and clamps it between one and half the eligible count. At defaults, 300 eligible officers yield 44 target pairs per round. The yearly target is an average. Marching or busy officers can still appear ([HVTK-35](https://linear.app/neronguyen/issue/HVTK-35)).
 
@@ -40,7 +56,7 @@ Start with the player action below. Follow the linked source to see which side o
 
 **Friendship and decay.** Ordinary stages start at 100 for acquaintance, 300 for friend and 600 for close friend. A higher score alone cannot create an oath. Monthly decay requires a positive last interaction day and more than 372 days of inactivity. Each positive metric loses at least one point when decay applies. Spouses, sworn siblings, parents, children and siblings are exempt. Lovers and rivals are outside ordinary friendship reclassification.
 
-### Monthly eligibility
+#### Monthly eligibility
 
 The initial pool requires at least 600 total points, an eligible stage and an expired cooldown. Both officers must be present. Blood relatives and existing native sworn or spouse pairs are excluded. Romance is evaluated before an oath. These gates are necessary, not promises of an event.
 
@@ -52,7 +68,7 @@ The initial pool requires at least 600 total points, an eligible stage and an ex
 
 The existing rival prompt uses simulation state. Manual crush marking and three-round rival duels are outside v1.0.0.
 
-## HTTP and game boundaries
+### HTTP and game boundaries
 
 Paths below are relative to `http://127.0.0.1:18420` by default. Compare [Ktor registration](https://github.com/hvtk-lab/hero-ai-server/blob/v1.1.0/src/main/kotlin/io/github/hvtklab/heroai/server/api/config/ServerModule.kt), [C# HTTP calls](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/src/Hvtk.Bridge.Core/Sync/BridgeHttpClient.cs) and [wire discriminators](https://github.com/hvtk-lab/game-bridge/blob/v1.1.0/src/Hvtk.Bridge.Core/Wire/Wire.cs).
 
@@ -74,7 +90,7 @@ Paths below are relative to `http://127.0.0.1:18420` by default. Compare [Ktor r
 
 **Settings.** Bridge persists preferences in BepInEx configuration across campaigns. Defaults are 15 interactions/year, 7 days/round, 3 sworn siblings per NPC, a 15-year romance gap, 5% annual decay and normal conflicts. Zero disables decay. F10 levels 1/2/3 map to LOW/NORMAL/HIGH. Bridge sends updates before simulation batches and on reconnect. A settings 404 leaves the older server on its defaults.
 
-## Verification paths
+### Verification paths
 
 | Risk | Existing automated coverage |
 | --- | --- |

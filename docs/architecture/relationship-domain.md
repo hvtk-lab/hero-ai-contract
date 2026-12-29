@@ -16,6 +16,8 @@ and reserve the pair alone for shared data such as compatibility. Never
 infer a reverse entry, a mutual bond, or exact scores from one
 direction.
 
+A reciprocal relationship can have different roles at each end. A father's entry can identify a child while the child's entry identifies the father. Keep those observed directions separate even when the domain links them. An oath and [household service](relationships/personal-and-household.md) can also coexist. Withdrawing from service alone says nothing about the oath.
+
 ## Five Axes, Kept Separate
 
 | Axis | Meaning | Example |
@@ -58,19 +60,14 @@ flowchart LR
 | Effective relationship | The reconciled result both sides act on |
 | Pending transition | A simulated change not yet confirmed by native execution |
 
-Only the first two exist as captured/simulated data today; the
-reconciliation engine that derives the last two is planned in
-[issue #27](https://github.com/hvtk-lab/hero-ai-contract/issues/27).
-Until it lands, simulated and native states must stay separately
-labelled, and success must not be reported from simulation alone.
+This diagram describes the full design. The [release map](feature-map.md) identifies implemented paths for special roles, directed levels and pending commands. Coverage varies by operation. A simulated bond, an acknowledged request and a verified native outcome can disagree. See [TD-0002](../engineering/technical-designs/0002-native-social-snapshots.md) for the current limits and [#27](https://github.com/hvtk-lab/hero-ai-contract/issues/27) for design context.
 
 ## Observation Completeness
 
 Any captured map distinguishes: **Unavailable** (source unreadable),
 **Empty** (read, zero entries), **Absent** (no key for this partner in
 a complete read), and **Explicit zero** (key present, value 0).
-Collapsing these states is what loses directionality; the wire rules
-for preserving them are in TD-0002.
+Collapsing these states is what loses directionality; see the [observation requirements](../../openspec/specs/native-social-observations/spec.md) for examples.
 
 ## Existing Conflict Rules and Their Scope
 

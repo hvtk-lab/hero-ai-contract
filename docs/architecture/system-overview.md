@@ -1,36 +1,33 @@
-# Hero AI — System Overview
+# Hero AI system overview
 
-[Explore shipped gameplay and HTTP flows in the Feature Map](feature-map.md).
+[Release evidence](feature-map.md) · [Proposed domain model](domain-overview.md) · [Requirements and implementation](../README.md#requirements-and-implementation)
 
-See the [domain map](domain-overview.md) for proposed ownership of campaign facts, hero knowledge and decisions.
+## Runtime boundaries
 
-## 1. High-Level Topology
-
-The Hero AI Suite separates in-game Unity IL2CPP hooks from business logic, persistence, and UI:
+The Windows package runs the game bridge and a local server. The companion dashboard is a separate client. Dotted connections show build dependencies and the optional developer route.
 
 ```mermaid
 flowchart LR
-    Game["game-bridge (C# BepInEx)\nRead state, forward events, apply commands"]
-    Server["hero-ai-server (Kotlin Ktor + Room 3)\nSocialEngine, MindEngine, memory.db"]
-    UI["hero-ai-dashboard (Compose Multiplatform)\nOn-demand desktop / web UI"]
-    LLM["Optional Local/Remote LLM\nOllama / DeepSeek / Qwen"]
-
-    Game -- "Async HTTP (non-blocking)\nSession sync & event batches" --> Server
-    Game <-- "HTTP polling\nQueued in-game commands" --> Server
-    UI <-- "REST + WebSocket\nLive state & config" --> Server
-    Server -. "Optional async completion\n(Offline fallback)" .-> LLM
+    N["Native game"] <--> B["game-bridge · Social UI, interop and host"]
+    B -->|Session, events, polling and replies| S["hero-ai-server · loopback HTTP"]
+    S -->|Responses and queued commands| B
+    S <--> M["Campaign database"]
+    D["game-companion · dashboard"] -->|Social overview| S
+    T["Desktop Command Playground"] -.->|Dev builds only| B
+    C["hero-ai-contract"] -.->|Fixtures| B
+    C -.->|Kotlin models| S
+    C -.->|Kotlin models| D
 ```
 
-## 2. Responsibilities & Boundaries
-
-| Component | Owns | Does NOT Own |
+| Component | Responsibility | Check first |
 |---|---|---|
-| `game-bridge` | IL2CPP/Harmony hooks, non-blocking HTTP client, applying in-game state & UI commands, sync-critical local hooks | Social formulas, AI memory DB, suggestion logic, rich UI |
-| `hero-ai-contract` | Wire DTOs (`@Serializable`), exported golden JSON fixtures, cross-repo engineering docs | Runtime HTTP/DB/UI dependencies |
-| `hero-ai-server` | `SocialEngine`, `MindEngine`, Room 3 (`memory.db`), campaign/rewind isolation, optional Rust `UniFFI` compute & LLM calls | Unity/IL2CPP proxies or game assets |
-| `hero-ai-dashboard` | On-demand visual inspection of hero memories, hierarchy chain, and server config | Direct access to `Save*.dat` or game memory |
+| [game-bridge](https://github.com/hvtk-lab/game-bridge) | The Social UI entry point starts the host and bridge. The bridge translates game data, performs native operations on the game thread and sends HTTP work to the background. | Capture, compatibility warning, pending command or in-game rendering |
+| [hero-ai-server](https://github.com/hvtk-lab/hero-ai-server) | Runs the social simulation, persists campaign history in Room and queues supported actions. | Session, decision, history or retry |
+| [hero-ai-contract](../../README.md) | Defines shared vocabulary, serializable models and fixture examples. | Wire change or compatibility question |
+| [game-companion](https://github.com/hvtk-lab/game-companion) | Hosts the static player guide and separate Compose clients. The desktop developer tool can contact a development bridge directly. | Player material, overview or developer probe |
 
-## 3. Planned Evolution
-- **Phase 1**: Contract + `hero-ai-server` MVP + thin `game-bridge` with baseline `SocialEngine` parity.
-- **Phase 2**: `MindEngine` (3-axis capability/official suggestion model) + `hero-ai-dashboard`.
-- **Phase 3**: Optional Rust compute library via Mozilla `UniFFI` inside `hero-ai-server` (e.g. hybrid memory ranking / supply graph).
+The dashboard polls `GET /api/v1/social/overview`. The game can run without the dashboard. A successful HTTP exchange alone cannot establish that a relationship changed in game.
+
+## Design horizon
+
+Hero-centered decisions, strategic suggestions and richer planning belong to the [vision](../vision/README.md). A separate mind engine, live WebSocket updates, optional Rust computation and language assistance are possibilities. The runtime diagram makes no dependency on them.

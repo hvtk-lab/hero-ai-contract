@@ -1,8 +1,6 @@
 # ADR-0003 — Preserve native relationship observations
 
-- Status: **Accepted** (bridge capture and
-  server reconciliation pending; see
-  [TD-0002](../technical-designs/0002-native-social-snapshots.md))
+**Accepted.** See [TD-0002](../technical-designs/0002-native-social-snapshots.md) for implementation coverage.
 
 ## Context
 
@@ -13,23 +11,12 @@ Player metrics can reflect historical data from either direction.
 
 ## Decision
 
-The contract defines the domain vocabulary. Bridge Interop validates and
-normalizes native storage before sending a snapshot. Each owner reports
-one special role per partner, directional levels and an atomic player
-relationship. A spouse can appear in two native collections but has one
-wire role. Keep raw conflicts in bridge diagnostics. Omit any incomplete
-map without suppressing the other observations.
+Keep each owner's native observations separate from shared pair state and from simulation history. Translate game storage at the bridge boundary so a new build can change its bindings without spreading native identifiers through the system.
 
-Wrap a known level or stage and its unmapped alternative in one value.
-Exactly one of the enum and the raw code must be present. Derive the path
-only for known stages. The session supplies player identity. Key referenced
-names by hero ID outside the simulation roster.
+## Alternatives considered
+
+A single unordered pair is convenient for compatibility, but it loses the direction of an attitude. Replacing simulated history with each snapshot also erases the distinction between what a hero experienced and what the game currently reports.
 
 ## Outcomes
 
-Use HeroPair for shared state such as compatibility. Never infer a reverse
-entry, player stage, exact metrics or a mutual bond from a dictionary level.
-Preserve simulation history when a new snapshot replaces native observations.
-Named levels increase payload size relative to integers. Measure representative
-ticks before optimizing. No consumer should need native enum ordinals.
-See [TD-0002](../technical-designs/0002-native-social-snapshots.md).
+Reconciliation must compare sources explicitly. This adds payload and bookkeeping costs while preserving the evidence needed to explain a disagreement. See the [observation requirements](../../../openspec/specs/native-social-observations/spec.md) for the guarantees.

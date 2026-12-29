@@ -1,30 +1,29 @@
-# How to resume HVTK Lab work
+# Start or resume a Hero AI change
 
-Run OpenSpec from `hero-ai-contract`. This is the shared planning location for the suite. Other checkouts keep their own code, evidence and Git history. Start with `openspec list`. For an active change, open `openspec/changes/<name>/tasks.md` and its Handoff first. Read the proposal's file list before editing. If nothing is active, inspect the latest relevant archived handoff and the owning project's roadmap. Do not resurrect completed work.
+Run OpenSpec from `hero-ai-contract` for the whole suite. The [organization guide](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md) decides when to use it. The [suite index](../docs/README.md) routes questions to the relevant spec, design, evidence or release.
 
-**First example.** [Hero Agency design requirements](specs/hero-agency/spec.md) · [Pilot handoff](changes/archive/2026-12-29-introduce-hero-agency/tasks.md). The handoff records the next step at the time of archive. Check `game-bridge/docs/native/investigations/phase-0a-relationship-and-kinship/README.md` for current progress.
+## Resume first
 
-## Who owns what?
-
-| Question | Authoritative location | Update when |
-|---|---|---|
-| Why should players care? | [Vision](../docs/vision/README.md) | Product intent or principles change |
-| How do concepts relate? | [Architecture](../docs/architecture/domain-overview.md) | A responsibility, boundary or relationship changes |
-| What must hold? | `openspec/specs/<capability>/spec.md` | A reviewed change is synchronized. A design requirement alone does not claim runtime delivery. |
-| What works today? | [Feature map](../docs/architecture/feature-map.md), code and tests | Behavior ships or a documented claim is corrected |
-| What did we observe? | `game-bridge/docs/native/investigations/` | A native question, result or limitation changes |
-| What will change next? | One named change under `openspec/changes/` | Scope, progress or a decision changes |
+1. Read `AGENTS.md` here and in each affected checkout. Run `openspec list` for active work and `openspec list --specs` for the baseline.
+2. **Active change** — read `openspec/changes/<name>/tasks.md`, starting with Handoff. Check the proposal's file list and relevant deltas. Run `openspec status --change <name>`. Resume the first unfinished task within the request.
+3. **Nothing active** — read the relevant accepted spec and latest related archived handoff. Confirm present branches, commits and the owning roadmap. Archived status describes that moment. For a new measurement within an existing plan, work directly in the owner's report.
+4. Before editing, check `git status --short -uall` in each checkout. Preserve unrelated work. Use the existing checkouts, installation and player profile.
 
 ## One change, one scope list
 
-1. **Explain.** For a new shared capability, behavior or design decision, run `openspec new change <name>`. Use `openspec status --change <name>` and `openspec instructions <artifact> --change <name>`. In `proposal.md` list the outcome, exclusions and each destination as repository, path, operation and reason. Standard change artifacts and their archive move are implicit. Name the resulting main specs. A typo or new measurement within an existing plan can stay in its owning document.
-2. **Specify.** Write the smallest testable delta under `specs/` within the change. Include scenarios for meaningful exceptions. Put tradeoffs and sequencing in `design.md` when needed. Link evidence instead of copying it into requirements. Avoid parallel shadow roadmaps.
-3. **Apply.** Read `tasks.md` and check both Git status and existing untracked files in each affected checkout. Record starting work. Update the scope list before extending it. Respect the user's authorized scope. Mark only verified tasks complete.
-4. **Resume.** End each session with a short Handoff in the same task file. Give branches or commits, completed and remaining work, decisions, blockers, checks and one concrete next action. Distinguish uncommitted edits from completed commits. Keep unrelated work intact.
-5. **Verify and archive.** Compare `git status --short -uall` and diffs in each repo with the scope list. Check links, diagrams and relevant tests. Run `openspec validate <name> --strict`. After completion, sync and archive once, check `openspec validate --all --strict`, and confirm the resulting main spec. Archiving is local bookkeeping. Commits, pushes and merges follow the [organization workflow](https://github.com/hvtk-lab/.github/blob/main/WORKFLOW.md).
+| Step | Artifact and decision |
+|---|---|
+| Propose | Run `openspec new change <name>`. In `proposal.md` state outcome, exclusions and exact repository, path, operation and reason for every destination, including resulting main specs. Standard change artifacts and the archive move are implicit. Update scope before extending it. |
+| Specify | Write deltas under `specs/<capability>/spec.md` inside the change. Identify design or runtime scope, observable scenarios and exceptions. For a coordinated change with no requirements, set `skip_specs: true` in the change's `.openspec.yaml`. |
+| Design | In `design.md` record tradeoffs, dependencies and application order. Link durable explanations. |
+| Apply | Run `openspec instructions apply --change <name>`. Group checks by repo in `tasks.md`. Mark only verified work complete. Keep execution here and link the issue and PRs. |
+| Pause | End `tasks.md` with a short **Handoff** giving branches or commits, uncommitted work, decisions, checks, blockers and one next action. |
+| Close | Compare all working trees against the proposal. Check relative links, diagrams and relevant tests. Run `openspec validate <name> --strict`. Use `openspec archive <name>` to sync and archive once, then run `openspec validate --all --strict` and inspect the resulting main specs. |
 
-These checks are a project convention. OpenSpec validation checks artifact structure. It cannot enforce sibling-repo file boundaries or prove implementation. Keep tool-generated `.agents/skills/openspec*` separate from authored guidance. Use `openspec update` for deliberate integration upgrades.
+Use `openspec instructions <artifact> --change <name>` for the schema at each step. Validation checks structure. Review sibling paths, evidence and implementation separately. Git publication follows the [organization workflow](https://github.com/hvtk-lab/.github/blob/main/WORKFLOW.md). Leave generated `.agents/skills/openspec*` to deliberate `openspec update` runs.
 
-## New chat prompt
+## Fresh chat
 
-> Start in hero-ai-contract. Read AGENTS.md and openspec/README.md. Run openspec list. Resume the named change from its Handoff, or report the latest relevant handoff if archived. Check the affected working trees before changing anything.
+> Start in hero-ai-contract. Read AGENTS.md and openspec/README.md. Run openspec list. Resume `<change or topic>` from its latest handoff and check the affected working trees. Follow the declared scope and update the handoff.
+
+For an example, compare the [Hero Agency handoff](changes/archive/2026-12-29-introduce-hero-agency/tasks.md) with its [design requirements](specs/hero-agency/spec.md).
