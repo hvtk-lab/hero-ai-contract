@@ -1,8 +1,6 @@
 # ADR-0003 — Preserve native relationship observations
 
-- Status: **Accepted** (bridge capture and
-  server reconciliation pending; see
-  [TD-0002](../technical-designs/0002-native-social-snapshots.md))
+**Accepted.** See [TD-0002](../technical-designs/0002-native-social-snapshots.md) for implementation coverage.
 
 ## Context
 

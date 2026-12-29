@@ -4,7 +4,8 @@ context: |
   Write in English. This is hero-ai-contract, the shared OpenSpec root for HVTK Lab.
   Read openspec/README.md and affected repositories' AGENTS.md before editing.
   Vision sets intent. Architecture explains concepts. Specs state accepted requirements.
-  Shipped behavior belongs to the feature map. Native evidence belongs in game-bridge.
+  Verify shipped behavior against tags and tests. Keep feature map claims versioned.
+  Native evidence belongs in game-bridge. Use the organization documentation ownership guide.
   Use existing checkouts, Steam installation and player profile. Preserve mods and saves.
 rules:
   proposal:
@@ -14,7 +15,7 @@ rules:
     - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario.
     - Separate native facts, viewer knowledge and AI interpretations. Preserve unknowns.
   design:
-    - Explain decisions, alternatives, evidence limits and any cross-repository order. Link existing explanations.
+    - Explain decisions, alternatives, evidence limits and any cross-repository order. Link existing explanations. Keep durable decisions in ADRs and avoid duplicate technical guides.
   tasks:
     - Group small checkboxes by repository and deliverable. Include validation of scope and relative links.
     - End with Handoff covering completed work, remaining work, decisions, blockers and next action.

@@ -4,7 +4,7 @@
 
 ## Context
 
-`hero-ai-server` and `hero-ai-dashboard` consume `hero-ai-contract` (Kotlin Multiplatform) directly, while `game-bridge` runs inside BepInEx 6 on `.NET` (C#). We need to prevent wire schema drift between Kotlin and C# without pulling in a heavy multi-language codegen toolchain for a small set of bridge messages.
+`hero-ai-server` and the dashboard in `game-companion` consume `hero-ai-contract` (Kotlin Multiplatform) directly, while `game-bridge` runs inside BepInEx 6 on `.NET` (C#). We need to prevent wire schema drift between Kotlin and C# without pulling in a heavy multi-language codegen toolchain for a small set of bridge messages.
 
 ## Decision
 
@@ -14,6 +14,6 @@ Keep `hero-ai-contract` as the single source of truth and export **golden JSON f
 
 ### Positive Outcomes
 - Zero extra codegen tooling in the build pipeline.
-- Any field rename or enum/discriminator change in `hero-ai-contract` breaks `game-bridge` CI tests immediately.
+- Tests detect incompatible payloads covered by the selected fixtures. Bridge CI checks the pinned release. Verify new fixtures locally before updating the pin.
 ### Negative Outcomes
 - C# mirror DTO edits still require manual updates when `hero-ai-contract` adds new fields.

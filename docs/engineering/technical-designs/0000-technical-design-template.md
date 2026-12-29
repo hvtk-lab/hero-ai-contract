@@ -1,29 +1,15 @@
-# Technical Design: Title
+# Technical design · <subsystem>
 
-- Issue: `#NNNN`
-- ADR: [ADR-NNNN](../adr/0000-adr-template.md)
-- Status: **Proposed**
+Link the relevant specification, ADR and verified release or commit. Label proposed sections separately.
 
-## Summary
+## Implementation
 
-Briefly describe what this technical design implements.
+Explain ownership, mappings, state transitions and failure paths that maintainers need after the change closes. Link source. Keep one-time choices and rollout checklists in the OpenSpec change.
 
-## Current State
+## Compatibility
 
-Describe how the relevant subsystem currently works (only details needed for this design).
+Describe supported inputs, migrations, restore behavior and limits. Omit this section when irrelevant.
 
-## Proposed Design
+## Verification
 
-Describe schemas, contracts, APIs, state transitions, and constraints.
-
-## Migration and Rollout
-
-Describe compatibility concerns and rollout steps, if applicable.
-
-## Testing and Verification
-
-Describe automated tests that verify every invariant.
-
-## Open Technical Questions
-
-List unresolved implementation-level questions (do not repeat product scope questions).
+Point to tests and any manual procedure. Identify which guarantees remain unverified and what evidence would settle them.

@@ -9,13 +9,19 @@
 ```mermaid
 flowchart TB
     P["Internal pressure"] --> H["Hero reconsiders"]
-    Q["Request or warning"] --> H
-    C["Recognized opportunity or crisis"] --> H
+    Q["Request or warning"] --> E["Available evidence"]
+    C["Contacts, access and delay"] --> E
+    X["Observed change in the world"] --> E
+    E --> T{"Recognized in time?"}
+    S["Skills and prior knowledge"] --> T
+    T -->|Yes| H
+    T -->|Late| L["Reassess remaining options"] --> H
+    T -->|Unnoticed| U["No response to this clue yet"]
     D["Promise or deadline"] --> H
     R["Routine responsibility"] --> H
-    H --> K["Review known facts and active plans"]
+    H --> K["Review beliefs, commitments and open options"]
     K --> W["Weigh motives, people and constraints"]
-    W --> A["Act, speak or propose"]
+    W --> A["Express intent or propose"]
     W --> B["Wait, adapt or decline"]
     A --> F["Observe responses and confirmed effects"]
     B --> M["Remember relevant choices"]

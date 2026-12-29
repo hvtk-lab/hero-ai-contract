@@ -1,45 +1,24 @@
-# Technical Design: Campaign Isolation and Save/Load Rewind
+# Campaign storage and rewind
 
-- ADR: [ADR-0001](../adr/0001-local-kotlin-sidecar.md)
-- Status: **Proposed**
+[Campaign continuity requirements](../../../openspec/specs/campaign-continuity/spec.md) · [Sidecar decision](../adr/0001-local-kotlin-sidecar.md) · [Release scope](../../architecture/feature-map.md)
 
-## Summary
+## Identity and storage
 
-Defines how `hero-ai-server` stores hero memories and social state in an independent SQLite database (`memory.db`), isolates separate player campaigns (e.g., Liu Bei vs. Cao Cao), and rewinds future records when the player loads an older save.
+Server 1.3.0 keeps its Room database outside the game save directory. See the [server guide](https://github.com/hvtk-lab/hero-ai-server/blob/main/README.md) for the default and overrides. A player ID alone collided across runs in earlier prototypes.
 
-## Current State
+[World capture](https://github.com/hvtk-lab/game-bridge/blob/v1.4.1/src/Hvtk.Bridge.Plugin/Interop/World/WorldInterop.cs) builds a campaign reference from the player and scenario. Missing player ID, scenario ID or birth year blocks this capture. [The server](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/campaign/CampaignKeyHasher.kt) derives a deterministic SHA-256 key from player ID, scenario ID, player name, birth year and optional branch. Save slots with identical inputs share a partition. The optional wire field alone does not imply a player-facing branch selector.
 
-Earlier in-process mod prototypes stored per-character JSON snapshots directly under the BepInEx config directory. Switching characters separated files by `PlayerId`, but two campaigns using the same hero ID collided, and loading an older save left future timestamps in memory until overwritten.
+## Session transaction
 
-## Proposed Design
+1. [Session sync](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) checks the session generation. A replay of the current epoch and campaign returns the previous result. An older epoch or the same epoch for another campaign conflicts.
+2. Compare the incoming `GameDate.gameDay` with the campaign cursor. A strictly earlier day triggers rewind. A same-day reload alone cannot distinguish two different moments that day.
+3. Revert future memories, pair snapshots, outgoing baselines, commands, choices and special relations in the campaign. Reopen earlier commands applied later, choices resolved later and applicable relations ended later. Clamp the social and decay cursors and persist the campaign update in the same transaction.
+4. [Active history](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/dao/MemoryDao.kt) filters by campaign and excludes reverted rows, including full-text searches. The memory cutoff uses `COALESCE(recorded_game_day, game_day)`. A simulated event backdated to day 105 but first recorded on 117 disappears on restore to day 110.
 
-### 1. Storage Location
-- Independent SQLite file (Room 3 + `BundledSQLiteDriver`, WAL mode):
-  `%LOCALAPPDATA%\HVTKLab\hero-ai-server\data\memory.db`
-- Kept completely outside `SaveData` and Steam game folders.
+## Verification
 
-### 2. Two-Level Campaign Identity
-- **Level 1 (`player_id`)**: In-game character identifier (unique per historical hero; shared/reused across custom-created heroes).
-- **Level 2 (`campaign_key`)**: Deterministic SHA-256 partition key derived from `sha256(player_id | scenario_id | player_name | birth_year)` (with optional manual `branch_id` in Dashboard if two saves still share all four):
-  - `player_id`: Separates different historical characters.
-  - `scenario_id`: Scenario/start-year identifier (to be verified in `game-bridge` runtime state); separates campaigns playing the same historical hero in different scenarios (e.g., Cao Cao in two different start years).
-  - `player_name`: Hero's display name; separates custom heroes created in the same scenario.
-  - `birth_year`: Hero's birth year; further distinguishes custom heroes sharing both a scenario and a name.
-- All memory, pair, and suggestion rows carry `campaign_key` as part of their partition scope.
+- [Identity tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/domain/campaign/CampaignKeyHasherTest.kt) cover repeatability, scenarios and custom heroes.
+- [Database tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/CampaignIsolationAndRewindTest.kt) cover participants, campaign isolation and full-text search.
+- [Bridge timeline tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt) cover replay, command reopening and migrations. Also run `RelationshipRewindTest` and `SpecialRelationReconcilerTest`.
 
-### 3. Timeline Rewind (`Soft-Revert`)
-- Every time-bound record stores a monotonic `game_day` (`year * 372 + (month - 1) * 31 + day`) and a boolean `is_reverted` flag (default `false`).
-- On receiving a session sync payload where `payload.game_day < campaign.last_seen_day`:
-  - Inside a single atomic transaction: mark `is_reverted = true` for all rows in that `campaign_key` with `game_day > payload.game_day`, then update `campaign.last_seen_day = payload.game_day`.
-- All active AI queries, `@Fts5` searches, and Dashboard feeds exclude reverted rows.
-
-## Migration and Rollout
-- Phase 1 starts with a clean `memory.db` schema; any pre-existing JSON snapshots from earlier in-process prototypes remain untouched.
-
-## Testing and Verification
-- **Campaign Isolation**: Ingest events for two distinct historical heroes; assert queries for one campaign never leak rows from the other.
-- **Same-Hero Collision**: Ingest events for (a) two custom heroes sharing a `player_id` and `scenario_id` with different names/birth years, and (b) one historical hero across two different scenarios; assert distinct `campaign_key` partitions.
-- **Timeline Rewind**: Ingest records across an advancing timeline, then sync an earlier in-game date; assert all records after the rewound date are marked reverted and excluded from active queries and `@Fts5` search.
-
-## Open Technical Questions
-- Should `hero-ai-server` prune `is_reverted = 1` rows older than N days to bound DB size, or retain all until manually cleared in Dashboard?
+Retention of reverted rows is a separate storage decision. The proposed [agency model](../../architecture/hero-agency/decisions-and-consequences.md#restore-the-right-history) extends this reasoning to future beliefs and plans.
