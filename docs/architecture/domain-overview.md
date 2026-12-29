@@ -30,11 +30,13 @@ flowchart LR
     C -.->|Shared meanings| U
 ```
 
-- **Native game** owns its rules, eligibility, progression, resources, calculations and actual outcomes. It can reject an action that looked available a moment ago.
+- **Native game** determines eligibility, applies its rules and records native outcomes, including changes to resources and relationships. It can reject an action that looked available a moment ago.
 - **Game Bridge** translates native identities and values, reports available evidence and changes, and executes supported commands. An observed office change may lack an appointing actor.
 - **Contract** supplies shared vocabulary and compatibility rules. Native offsets, translated menu strings and build-specific indices stay at the integration boundary.
 - **Server** reconciles observations, assembles events, maintains each hero's perspective and evaluates possible decisions. It can propose an action within an established mandate. A proposal or successful dispatch does not establish execution.
 - **UI** presents a selected perspective and explains decisions using information available to that viewer. Player access to the map does not confer the same knowledge on every officer.
+
+The server models [how relationships between NPCs develop](../vision/social-simulation.md) from each hero's experiences. If the game already awarded gratitude for a rescue, preserve that change and avoid awarding it twice. An unreadable score leaves the native effect unknown. See [native game integration](../vision/native-game-integration.md) for when to take over a decision.
 
 ## What belongs together?
 
