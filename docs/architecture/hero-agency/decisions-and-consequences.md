@@ -1,6 +1,6 @@
 # Decisions and consequences
 
-[Hero agency](README.md) · [Activity lifecycle](../activities/participation-and-lifecycle.md) · [Experience and learning](../hero-development/experience-and-learning.md)
+[Hero agency](README.md) · [Activity lifecycle](../activities/participation-and-lifecycle.md) · [Experience and learning](../hero-development/README.md#learning-from-experience)
 
 An officer may privately decide to help a friend. A promise adds an obligation. A proposal gives another person a choice. An accepted plan may still fail before the game records its outcome.
 

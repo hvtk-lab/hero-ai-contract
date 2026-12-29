@@ -42,6 +42,8 @@ An empty `specialRelations` map reports no roles from that source for this owner
 | [NPC levels](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconciler.kt) | Tracks changes against a native baseline. Handles increases and drops separately from unchanged simulated progress. |
 | [Shadow comparison](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeSocialShadowReconciler.kt) | Reports discrepancies for diagnosis. A report by itself cannot confirm a mutation. |
 
+When adding enum names, upgrade readers before enabling writers that emit them. Older bridges may still send `unknownCode`. See [stage and level identity](../../../openspec/specs/native-social-observations/spec.md#requirement-stage-and-level-identity).
+
 See [legacy decoding](../../../openspec/specs/native-social-observations/spec.md#scenario-legacy-payload). The unreleased flat #29 draft is outside the compatibility baseline. Kotlin constructor changes still require rebuilding consumers. Verify fixture and package pins together. See [campaign storage](0001-campaign-isolation-and-rewind.md) for rewind.
 
 ## Verification and limits

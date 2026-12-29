@@ -1,6 +1,6 @@
 # Outcomes, credit and knowledge
 
-[Activities](README.md) · [Experience and learning](../hero-development/experience-and-learning.md)
+[Activities](README.md) · [Experience and learning](../hero-development/README.md#learning-from-experience)
 
 Suppose Xun Yu completes agricultural work. The city gains production, he gains Merit and Cao Cao's Merit rises in the same period. Which changes can the game actually connect to that duty?
 

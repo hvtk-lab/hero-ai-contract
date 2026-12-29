@@ -1,6 +1,6 @@
 # Pressures and judgment
 
-[Hero agency](README.md) · [Motivations and aspirations](../hero-development/motivations-and-aspirations.md)
+[Hero agency](README.md) · [Motivations and aspirations](../hero-development/README.md#aspirations-and-choices)
 
 **Overflow → Weigh → Act.** Imagine a proud officer repeatedly passed over for promotion. Each disappointment may make recognition more important. When the officer finally wants to speak up, a siege begins. They can postpone the confrontation and still remember why it mattered.
 

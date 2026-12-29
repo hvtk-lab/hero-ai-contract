@@ -1,6 +1,6 @@
 # Current ability and development potential
 
-[Capabilities](README.md) · [Experience and learning](../hero-development/experience-and-learning.md)
+[Capabilities](README.md) · [Experience and learning](../hero-development/README.md#learning-from-experience)
 
 An experienced administrator may deliver a stronger harvest today. A younger officer with high talent may benefit from a supervised assignment. These decisions require different evidence.
 

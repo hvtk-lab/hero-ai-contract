@@ -10,7 +10,8 @@ context: |
 rules:
   proposal:
     - List every affected repository and exact relative path with add, edit or retire and why. Separate non-goals.
-    - Prefer updating existing documents. Justify any new permanent page and link it from its owner.
+    - Prefer updating existing documents. For a new permanent page state the recurring question, why an existing section cannot answer it, its owner, update trigger and index link.
+    - For substantial investigation list and link an optional research.md beside this proposal. Follow the research guidance in openspec/README.md.
   specs:
     - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario.
     - Separate native facts, viewer knowledge and AI interpretations. Preserve unknowns.
@@ -19,6 +20,7 @@ rules:
     - Link shared requirements and scenarios from engineering references. Update existing references first. Reserve ADRs for lasting choices and technical designs for complex implemented mechanisms.
   tasks:
     - Group small checkboxes by repository and deliverable. Include validation of scope and relative links.
+    - If research.md exists, check its sources, limits and links. Route reusable evidence to its owner and keep one-time exploration in the change.
     - End with Handoff covering completed work, remaining work, decisions, blockers and next action.
 operations:
   apply:

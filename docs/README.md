@@ -2,17 +2,19 @@
 
 [Play Heroes Have Souls](https://hvtk-lab.github.io/game-companion/) · [Resume or propose work](../openspec/README.md) · [Organization documentation rules](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md)
 
-## Start with your question
+## Short reading paths
 
-| Question | Start here |
-|---|---|
-| What ships in a particular build? | [Feature map and release evidence](architecture/feature-map.md) |
-| What runs where? | [System overview](architecture/system-overview.md) |
-| What experience do we want? | [Vision reading guide](vision/README.md) |
-| How do people, offices, activities and learning fit together? | [Domain map](architecture/domain-overview.md) → [Hero agency](architecture/hero-agency/README.md) |
-| How do we represent a relationship? | [Observed and simulated states](architecture/relationship-domain.md) → [Overlapping roles](architecture/relationships/README.md) |
-| What did we learn? | [Native observations](research/native-social/README.md) and [design references](research/references/README.md) |
-| How do I change or verify the wire? | [Contract developer instructions](../AGENTS.md) and [fixtures](../fixtures/v1/) |
+Read the affected repository's `AGENTS.md` first. For shared work, check [OpenSpec status and handoff](../openspec/README.md#resume-first). Then pick the row for your task. Stop once you have the relevant question, evidence and checks.
+
+| Task | First stop | Follow only as needed |
+|---|---|---|
+| Resume work | Active change's `tasks.md` → Handoff | Proposal scope, relevant delta and linked research |
+| Investigate native behavior | [Research index](research/native-social/README.md) | Owning bridge report → [research handling](../openspec/README.md#research-in-a-change) |
+| Explore a player experience | [Vision questions](vision/README.md) | [Design references](research/references/README.md) → relevant domain concept |
+| Change the model | [Domain map](architecture/domain-overview.md) | [Existing relationship states](architecture/relationship-domain.md), [proposed roles](architecture/relationships/README.md), [agency](architecture/hero-agency/README.md) or [development](architecture/hero-development/README.md) |
+| Change a guarantee or wire payload | Applicable spec below → [change workflow](../openspec/README.md#one-change-one-scope-list) | [Contract checks](../AGENTS.md) and [fixtures](../fixtures/v1/) |
+| Debug or review a release | [Tagged feature map](architecture/feature-map.md) → affected tests | [Runtime boundaries](architecture/system-overview.md) and relevant implementation note |
+| Maintain documentation | [Page criteria](../openspec/README.md#before-creating-a-permanent-page) | Update the existing owner and verify inbound links |
 
 ## Requirements and implementation
 

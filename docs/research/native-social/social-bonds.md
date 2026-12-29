@@ -1,5 +1,7 @@
 # Social bonds and evidence of success
 
+The [observation requirements](../../../openspec/specs/native-social-observations/spec.md) describe the wire guarantees. The cases below record what individual checks established.
+
 ## Sworn brotherhood
 
 **Confirmed in the 2026-12-21 Profile check.** Liu Bei, Guan Yu and Zhang Fei
@@ -47,7 +49,7 @@ the game UI hides deceased partners rather than removing dictionary entries.
 | **Swear Brotherhood** | Level 4 | Promotes to sworn sibling; removes Score cap; shares wealth; grants Three Battles Oath Skill. Success scales with Total Score. | Blocked if previously divorced or severed ties with the target. |
 
 **Confirmed in live NPC-NPC check (2026-12-26, `Zhang He WJ10008 ↔ Yuan Sique WJ10981`):**
-- Because NPC-NPC entries in `MMLDBKMOPMP` (without `DNHEHPOACFA`) carry no native `stage` field, the native Officer Profile always labels them `Lover` even when both heroes are unmarried. Only player pairs carry `NICEEFBKNMH` (`GirlFriend=10` vs `Lover=14`), enabling the native UI and bridge to distinguish `Beloved` from `Lover`.
+- Because NPC-NPC entries in `MMLDBKMOPMP` (without `DNHEHPOACFA`) carry no native `stage` field, the Officer Profile showed `Lover` for this pair even though both heroes were unmarried. Only player pairs carry `NICEEFBKNMH` (`GirlFriend=10` vs `Lover=14`), enabling the native UI and bridge to distinguish `Beloved` from `Lover`.
 - Stale friendship-tier rows in `CDGIJNJECOF` (`RelationLevels`) beside an NPC-NPC `MMLDBKMOPMP` bond produce duplicate cards in Profile → Connections (e.g., both `Yuan Sique — Lover` and `Yuan Sique — Good Friend`), matching the [sworn duplicate pattern](https://github.com/hvtk-lab/game-bridge/blob/main/docs/native/investigations/sworn-bond-duplicates.md). Removing `CDGIJNJECOF` on apply and during load sweep (`game-bridge#91`) removes the duplicate card.
 
 **Inferred.** Acceptance, execution on the intended partner and persistence

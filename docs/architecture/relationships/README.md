@@ -1,10 +1,10 @@
 # How relationships coexist in a campaign
 
-[Domain map](../domain-overview.md) · [Activities](../activities/README.md) · [Career and relationships](../hero-development/career-and-social-development.md)
+[Domain map](../domain-overview.md) · [Activities](../activities/README.md) · [Career and relationships](../hero-development/README.md#career-and-relationships)
 
 **Design discussion before Phase 0B.** A hero can be someone's sworn brother, household retainer and regional superior on the same day. If he loses his office, which of those descriptions should disappear?
 
-Use this map with the [current relationship domain](../relationship-domain.md). It outlines proposed boundaries across the suite. It does not change the wire contract, prescribe tables or authorize save repair.
+The [relationship domain](../relationship-domain.md) explains the difference between a native observation and a simulated relationship. This map explores how several roles could coexist. An office can survive the end of a particular assignment. Use [activities](../activities/README.md) to identify who ordered, performed and received credit for the work. The proposed model leaves wire changes and save repair outside its scope.
 
 | Read next | Question |
 |---|---|
