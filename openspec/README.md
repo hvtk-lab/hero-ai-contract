@@ -43,7 +43,7 @@ After approval, give each decision one definition in the form `**D60 · Title.**
 
 | Step | Artifact and decision |
 |---|---|
-| Propose | Run `openspec new change <name>`. In `proposal.md` state outcome, exclusions and exact repository, path, operation and reason for every destination, including resulting main specs. Standard change artifacts and the archive move are implicit. Update scope before extending it. |
+| Propose | Run `openspec new change <name>`. In `proposal.md` state outcome, exclusions and exact repository, path, operation and reason for every destination, including resulting main specs. For changes touching code, wire, fixtures or schemas, link the milestone's 0C Technical Seam (`docs/engineering/seams/milestone-*.md`) in `proposal.md` or `design.md` (verified by `node scripts/check-seams.mjs`). Standard change artifacts and the archive move are implicit. Update scope before extending it. |
 | Specify | Write deltas under `specs/<capability>/spec.md` inside the change. Identify design or runtime scope, observable scenarios and exceptions. For a coordinated change with no requirements, set `skip_specs: true` in the change's `.openspec.yaml`. |
 | Design | In `design.md` record tradeoffs, dependencies and application order. Link durable explanations. |
 | Apply | Run `openspec instructions apply --change <name>`. Group checks by repo in `tasks.md`. Mark only verified work complete. Keep execution here and link the issue and PRs. |
