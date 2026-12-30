@@ -24,6 +24,21 @@ If a command resolves elsewhere, check `openspec context`, `openspec store list`
 3. **Nothing active** — read the relevant accepted spec and latest related archived handoff. Confirm present branches, commits and the owning roadmap. Archived status describes that moment. For a new measurement within an existing plan, work directly in the owner's report.
 4. Before editing, check `git status --short -uall` in each checkout. Preserve unrelated work. Use the existing checkouts, installation and player profile.
 
+## Review a design change
+
+Use the [organization review](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md#review-the-difference). Keep the evidence in the existing change and PR.
+
+1. **Map the impact.** Read the relevant domain pages, accepted specs and latest handoff. Search for earlier names, examples, diagrams and incoming links. In the proposal, identify each question's owner and the pages to update, consolidate or retire. Note important sources that should stay unchanged and why.
+2. **Separate decisions from questions.** Bring unresolved trade-offs to the human with options and consequences. Keep proposals open until decided. When a decision changes, preserve its history and link its replacement. Keep observed evidence, design guarantees and release behavior distinguishable.
+3. **Reconcile before archive.** Update the owner first and link from other audiences. Trace one boundary case across the affected vision, architecture, diagrams and scenarios. For example, a private promise can guide the speaker while the native bond remains unconfirmed. Check [the decision](../docs/architecture/relationships/personal-bonds.md#what-did-they-agree-to), [resolution diagram](../docs/architecture/relationship-domain.md#three-states-and-one-transition) and [scenario](specs/personal-relationships/spec.md#scenario-a-private-promise-without-a-native-role). Record the answer and any remaining conflict. Keep affected tasks open until their conflicts are resolved.
+4. **Leave a usable handoff.** Report the case and outcome separately from link, diagram, spec and implementation checks. Identify what changed, what was consolidated or retired, any gaps, and the next open question. Include the relevant branch, commit or PR so another session can verify the baseline.
+
+### Maintain Phase 0B decisions
+
+Start at the [decision index](../docs/architecture/domain-overview.md#phase-0b-decision-index). Follow its topic tables to the decision text. Check active work for reserved numbers before proposing the next ID. Preserve existing IDs, including superseded decisions. Keep tentative choices outside the accepted ranges.
+
+After approval, give each decision one definition in the form `**D60 · Title.**` using the next free number. Use plain IDs for references. Update the topic table and the domain index together and advance the next question. Each index row starts with a relative link to the topic README or decision page, then an ID or comma-separated ranges such as `D1–D10, D15, D35`. Run `node scripts/check-decisions.mjs` from the contract root. It checks numbering and ownership. A reviewer still needs to compare the meaning with the decision the human approved.
+
 ## One change, one scope list
 
 | Step | Artifact and decision |
@@ -51,6 +66,6 @@ See the [organization page criteria and checks](https://github.com/hvtk-lab/.git
 
 ## Fresh chat
 
-> Run `openspec context` and confirm the hero-ai-contract checkout. Read its AGENTS.md and openspec/README.md plus AGENTS.md in each affected checkout. Run openspec list. Resume `<change or topic>` from its latest handoff and check the affected working trees. Follow the declared scope and update the handoff.
+> Read the contract and affected repositories' AGENTS.md files. Follow “Resume first” in the contract's openspec/README.md for `<change or topic>`. For Phase 0B, use the decision index in docs/architecture/domain-overview.md. Summarize the accepted constraints, open questions and first decision to discuss before editing.
 
 For an example, compare the [Hero Agency handoff](changes/archive/2026-12-29-introduce-hero-agency/tasks.md) with its [design requirements](specs/hero-agency/spec.md).

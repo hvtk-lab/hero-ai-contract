@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Check Phase 0B decision coverage
+        run: node scripts/check-decisions.mjs
       - run: npx --yes @fission-ai/openspec@2.5.0 validate --all --strict
         env:
           OPENSPEC_TELEMETRY: '0'
