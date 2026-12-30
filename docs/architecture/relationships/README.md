@@ -2,9 +2,23 @@
 
 [Domain map](../domain-overview.md) · [Activities](../activities/README.md) · [Career and relationships](../hero-development/README.md#career-and-relationships)
 
-**Design discussion before Phase 0B.** A hero can be someone's sworn brother, household retainer and regional superior on the same day. If he loses his office, which of those descriptions should disappear?
+**Phase 0B.2 · Relationships and institutions.** A hero can be someone's sworn brother, household retainer and regional superior on the same day. If he loses his office, which of those descriptions should disappear?
 
 The [relationship domain](../relationship-domain.md) explains the difference between a native observation and a simulated relationship. This map explores how several roles could coexist. An office can survive the end of a particular assignment. Use [activities](../activities/README.md) to identify who ordered, performed and received credit for the work. The proposed model leaves wire changes and save repair outside its scope.
+
+## Personal relationships
+
+The [design requirements](../../../openspec/specs/personal-relationships/spec.md) cover the first three topics. See [ADR-0005](../../engineering/adr/0005-personal-relationships.md) for the rationale and the [feature map](../../../openspec/feature-map.md) for runtime coverage.
+
+| Phase | Decisions | Question |
+|---|---|---|
+| [0B.2.1 · Personal attitudes](personal-attitudes.md) | D36–D40 | Why seek someone's advice while withholding a secret? |
+| [0B.2.2 · Commitments and obligations](commitments-and-obligations.md) | D41–D48 | Did the promised help fail, or was the promise broken? |
+| [0B.2.3 · Personal bonds](personal-bonds.md) | D49–D59 | Can close friends be rivals, and what survives a rupture? |
+
+## Evidence and open questions
+
+Kinship, household and institutional policy remain open. These pages distinguish recorded cases from design questions.
 
 | Read next | Question |
 |---|---|
@@ -98,7 +112,7 @@ flowchart LR
 | 0A.4 · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
 | 0A.5 · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
 | 0A.6 · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
-| 0B · proposed | Decide how to represent identity, time, ownership and contradictions across these cases | Database and wire migration decisions |
+| 0B · design | Apply the [foundations](../foundations/README.md) to attitudes, commitments and bonds | Kinship and institutional policy, database and wire migration decisions |
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |
 
