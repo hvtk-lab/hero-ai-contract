@@ -12,7 +12,7 @@
 
 **D43 · Different accounts.** Distinguish the terms the parties agreed to, formal requirements, the hero's understanding, the beneficiary's expectations and other people's judgments. A mistaken belief can motivate repayment. A beneficiary might never have heard of the supposed debt.
 
-**Observed** in [M5, Guandu, build 27142855](https://github.com/hvtk-lab/game-bridge/blob/1e8b5e7ca24ba006631493b6eec420ed2ed30441/docs/native/investigations/phase-0a-relationship-and-kinship/phase-0a-6-military-service-and-transitions-findings.md#L79), Xu Ju's Gratitude toward Yuan Shao rose by 38 across his release. He retained his allegiance to Cao Cao. Those readings leave any promise, debt and intention to repay unknown.
+**Observed** in [M5, Guandu, build 27142855](https://github.com/hvtk-lab/game-bridge/blob/1e8b5e7ca24ba006631493b6eec420ed2ed30441/docs/native/investigations/phase-0a-relationship-and-kinship/phase-0a-6-military-service-and-transitions-findings.md#L79), Xu Ju's Gratitude toward Yuan Shao rose by 38 across his release. His faction remained Cao Cao and native Loyalty stayed at 85. Those readings leave his [private allegiance](political-allegiance.md), any debt and any intention to repay unknown.
 
 ## Did Xun Yu break his promise?
 

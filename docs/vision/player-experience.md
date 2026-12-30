@@ -25,7 +25,8 @@ remain theirs. A post grants only the authority and funds attached to it.
 On joining or leaving service, revisit which agreements can operate under
 the [game's rules](../research/references/README.md). A suspended pact
 can still matter to the people who made it. Keep their shared history
-through changes of allegiance. Apply the same questions to NPCs.
+through changes of employer. An officer can still feel loyal to a former
+ruler. Apply the same questions to NPCs.
 
 ## A city falls
 

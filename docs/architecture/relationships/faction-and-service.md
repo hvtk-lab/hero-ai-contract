@@ -37,7 +37,8 @@ The diagram connects officials to jurisdictions. A county within a city does not
 
 | Fact | Example | Question it answers |
 |---|---|---|
-| Allegiance | Officer belongs to a faction | Whom does the hero serve? |
+| Formal membership | Officer belongs to a faction | Whom does the hero officially serve? |
+| [Political allegiance](political-allegiance.md) | Officer remains committed to the Han | Whom or what does the hero support? |
 | Rank | Second rank | Which posts or titles can this officer qualify for? |
 | Title | Marshal or Chancellor | What distinction, income or benefits were granted? |
 | Appointment | Viceroy of a district, Governor of a city, Magistrate of a county | Where and when does the office apply? |
@@ -61,7 +62,7 @@ Trace who granted or revoked the title, who held it before and after, and which 
 
 ### Loyalty, rewards and punishment
 
-Separate faction membership, political loyalty, household service and personal approval. Identify whether the loyalty value belongs to the officer's relationship with a ruler, faction or office. Record the issuer, recipient, equipment or merit changes, and any measured effect of rewards, sanctions or unpaid salaries. A score change alone cannot establish gratitude, resentment, [patronage](clans.md#how-influence-reaches-another-generation) or rivalry.
+Separate faction membership, native Loyalty, household service and personal approval. Identify whether the loyalty value belongs to the officer's relationship with a ruler, faction or office. Record the issuer, recipient, equipment or merit changes, and any measured effect of rewards, sanctions or unpaid salaries. A score change alone cannot establish gratitude, resentment, [patronage](clans.md#how-influence-reaches-another-generation) or rivalry.
 
 ## 0A.4 Internal affairs
 
@@ -82,6 +83,8 @@ The game text describes faction research in a city, a restriction on Viceroy res
 
 ### Recruitment links a sponsor, an agent and a candidate
 
+See [political transitions](political-transitions.md) for negotiation, coercion and disputed departures.
+
 ```mermaid
 flowchart TB
     F["Hiring faction"] -->|"Sponsors"| A["Recruitment attempt"]
@@ -93,6 +96,7 @@ flowchart TB
     P -->|"Membership confirmed"| J["Faction service begins"]
     C -->|"Joins elsewhere"| X["Competing outcome"]
     J -.->|"Separate decision"| O["Office or duty"]
+    C -.->|"Assess independently"| Y["Private commitments"]
 ```
 
 **Example.** Cao Cao sends Xun Yu to recruit a free officer. If the officer joins Cao Cao's faction, Xun Yu remains the recruiter in that event. The recruit does not automatically become Xun Yu's personal retainer, direct subordinate, friend or debtor. A second faction can secure the candidate before Xun Yu returns.
@@ -101,7 +105,7 @@ flowchart TB
 |---|---|
 | Free officer | Candidate availability, approach, result and actual start of service |
 | Captive | Captor, custody, release and service are separate observations |
-| Serving officer | Existing allegiance and any actual departure or defection. Verify whether an approach is possible in this context. |
+| Serving officer | Existing membership and any actual departure or defection. Verify whether an approach is possible in this context. |
 | Repeat attempt | One mission can contain several attempts. Preserve the result of each without duplicating a hire. |
 | Competing offers | Record the sponsor of each offer and the actual destination. A failed attempt need not be a personal rejection. |
 | Returning officer | Keep earlier service dates and departure history distinct from the new appointment |
@@ -149,10 +153,10 @@ The game describes three schemes. Record the ordering authority, acting officer,
 flowchart TB
     S["Sponsor"] -->|"Orders"| A["Agent"]
     A -->|"Conducts secret talk"| T["Target officer"]
-    T -->|"Measure separately"| L["Loyalty toward current authority"]
+    T -->|"Measure separately"| L["Native Loyalty reading"]
     L -.->|"Possible later event"| W["Withdrawal"]
     W -.->|"Separate decision"| R["Recruitment attempt"]
-    R -.->|"Verify independently"| F["New allegiance"]
+    R -.->|"Verify independently"| F["New faction membership"]
 ```
 
 If Cao Cao orders Xiahou Dun to rescue Xun Yu, who receives credit? If a Governor is wounded, does the Governor know the attacker or the sponsor? Keep the actual event, the player's information and each hero's beliefs separate. An unknown sponsor must remain unknown in that viewer's account. See [information and beliefs](../../vision/information-and-beliefs.md).
@@ -184,7 +188,7 @@ This example allows local work to skip travel. Check actual phases for each duty
 | An envoy leaves office during negotiations | Mandate, replacement and pending response | Existing treaty termination |
 | A truce expires during a recruitment mission | Travel rights, target availability and mission status | Personal hatred or automatic refusal |
 | A captive accepts service | Custody and confirmed destination | Household admission, military command or gratitude |
-| A city changes faction | Jurisdiction, station, incumbents and current duties | Every officer's allegiance or defection |
+| A city changes faction | Jurisdiction, station, incumbents and current duties | Each officer's service, allegiance or reason for leaving |
 | A recruiter becomes the recruit's Governor | Appointment date and geographic scope | A permanent patronage or reporting relationship |
 | A commander is captured, rescued or released | Custody, deployment, task availability and return | Defection or a permanent change of command |
 | An officer withdraws, defects or rebels | Service dates, mandate, titles and pending missions | Automatic loss of family or personal ties |
