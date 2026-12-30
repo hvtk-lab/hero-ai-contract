@@ -10,11 +10,11 @@ Carry read-only observations through ingestion. Keep pair state, mutable bond ha
 
 - A–B. Send optional scenarioFamily and liveFamily alongside the scalar compatibility map. One merged role would lose disagreements. Read direct fields, never infer a parent from a broad label.
 - C–D. Each slot is nullable. Sets retain distinct IDs, including competing parents. Sibling roles describe the target, with SIBLING for unknown specificity. Keep any unmapped numeric role codes separately. Dictionary scores are not role codes.
-- E–F. Append changed owner snapshots to an independent Room table. Keep the two sources in separate columns, normalize collection order and compare within the campaign. Capture day comes from the tick. A missing owner makes no report. A present owner with lost coverage leaves earlier observations accessible. Repeated identical reads cost no additional rows. Reuse the batch transaction and day cutoff. Save same-day changes in receipt order without claiming native chronology.
+- E–F. Store strictly directional observations in two normalized Room tables (`family_evidence_edges` indexed on both `owner_id` and `target_id`, plus `family_evidence_coverage` tracking `PRESENT`/`EMPTY`/`UNAVAILABLE` per owner, source and slot), following [Milestone 2 · 0C Technical Seam](../../../docs/engineering/seams/milestone-2-relationship-graph.md). Capture day comes from the tick. A missing owner makes no report. An `UNAVAILABLE` read records a coverage transition without ending prior edges; only a subsequent complete read ends an omitted edge (`ended_day`). Repeated identical reads cost no additional rows. Reuse the batch transaction and day cutoff (`markRevertedAfter` reverts rows after the cutoff and reopens edges ended after the cutoff).
 
 ## Risks / Trade-offs
 
-Owner snapshots require decoding for later graph work but avoid a row per slot per tick. Check roster cost. Existing same-day restore limits apply. A complete empty read can establish only absence from its source. Recover the earlier report from history without projecting it as a fresh read.
+Two normalized tables avoid whole-campaign JSON decoding in `#66` and support reverse SQL queries by `target_id` (including deceased parents) while keeping `UNAVAILABLE` distinct from `EMPTY`. Existing same-day restore limits apply. A complete empty read can establish only absence from its source. Derived kinship traversal and conflict quarantine stay deferred to `#66`.
 
 ## Migration Plan
 

@@ -15,7 +15,7 @@
 
 ## Impact
 
-D11–D13, D21–D25, D31–D32, D60–D65 and D79–D84 already cover provenance, identity, replay and family authority. Keep the relationship diagrams, family design, ADRs, legacy normalization and tagged feature map unchanged. Defer path resolution, clan service, eligibility and lookup to #66–#69. No writes to native relationships, D213 planning or publication. The build check must establish which live sources can be read.
+D11–D13, D21–D25, D31–D32, D60–D65 and D79–D84 already cover provenance, identity, replay and family authority. This change implements the `#65` slice of [Milestone 2 · 0C Technical Seam](../../../docs/engineering/seams/milestone-2-relationship-graph.md). Keep the relationship diagrams, family design, ADRs, legacy normalization and tagged feature map unchanged. Defer path resolution, clan service, eligibility and lookup to #66–#69. No writes to native relationships, D213 planning or publication. The build check must establish which live sources can be read.
 
 | Repository | Operation | Path | Reason |
 |---|---|---|---|
@@ -28,11 +28,14 @@ D11–D13, D21–D25, D31–D32, D60–D65 and D79–D84 already cover provenanc
 | hero-ai-contract | Add | `src/jvmTest/kotlin/io/github/hvtklab/heroai/contract/event/FamilyGoldenFixtureTest.kt` | Generate the replay. |
 | hero-ai-contract | Add | `fixtures/v1/family-replay.json` | Share one anonymized batch. |
 | hero-ai-contract | Edit | `api/contract.api` | Record public API. |
-| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/entity/FamilyEvidenceEntity.kt` | Keep directed observations by owner and day. |
-| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/dao/FamilyEvidenceDao.kt` | Read history and revert later rows. |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/FamilyEvidenceModel.kt` | Name source, slot, coverage status and directed role enums. |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/entity/FamilyEvidenceEdgeEntity.kt` | Store normalized directed edges indexed by owner and target. |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/entity/FamilyEvidenceCoverageEntity.kt` | Record per-slot availability transitions (`PRESENT`, `EMPTY`, `UNAVAILABLE`). |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/RelationTypeConverters.kt` | Convert family evidence enums to stable strings. |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/dao/FamilyEvidenceDao.kt` | Query edges by owner or target, read coverage and revert/reopen on rewind. |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/HeroAiDatabase.kt` | Migrate 9 to 10. |
 | hero-ai-server | Add | `schemas/io.github.hvtklab.heroai.server.infra.database.HeroAiDatabase/10.json` | Export Room schema. |
-| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/service/FamilyEvidenceRecorder.kt` | Compare source contents. |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/service/FamilyEvidenceRecorder.kt` | Diff normalized edges and coverage transitions per slot. |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/EventIngestionService.kt` | Record within the batch transaction. |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt` | Restore within the sync transaction. |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/HeroAiApplication.kt` | Wire the DAO into both paths. |
