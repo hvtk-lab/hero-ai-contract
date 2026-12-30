@@ -4,33 +4,36 @@
 
 ## Where to stop now
 
-**Recommendation after 0B.3.** Pause the general decision series before D213. Take [Rival Challenges and Crush Marking](https://github.com/hvtk-lab/hero-ai-contract/milestone/2) and its [milestone issue #32](https://github.com/hvtk-lab/hero-ai-contract/issues/32) into implementation review. The player should hear about a rival proposal only when it would otherwise succeed. This exercises timing, personal choice and continuity without waiting for all of 0B.7.
+**Pause broad planning after 0B.3, before D213.** Deliver [Milestone 2 · Relationship Graph Foundation](https://github.com/hvtk-lab/hero-ai-contract/milestone/2) first. Players should see supported family and service ties and avoid proposals ruled out by those relationships. Follow the [December Workshop updates](https://steamcommunity.com/workshop/filedetails/discussion/3855394991/563676326119117436/) and the [kinship and clan decisions](architecture/relationships/README.md#kinship-marriage-and-lineage).
 
-Start with one testable change. In [server v1.3.0](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/RomanceEligibility.kt#L193-L202), interception precedes the success roll. Reproduce that ordering on the implementation branch. Test a failed proposal with no interruption, a successful one with a single eligible prompt and a player who steps aside after reload. If still eligible, the same proposal should continue once without another roll. Recheck a changed situation before applying effects.
+**Start with [#65](https://github.com/hvtk-lab/hero-ai-contract/issues/65).** Trace one parent and child from capture to ingestion, then replay a partial observation. Verify that an unavailable source cannot erase the known relationship. Extend that evidence to family paths, clan leadership, households and retainer service. Use the results in existing proposal checks and Social Lookup. A missing clan label alone cannot establish a departure.
 
-That is a candidate first PR. [Workshop 1.4.1](vision/social-simulation.md#challenges-and-disputes) lets the player reject a rival. Under #32 the recipient would retain the final choice even if the player wins. Playable and quick challenges, marks, journal, localization and recovery also remain in scope. Keep the issue open through its exit checks. Agree on any smaller release explicitly and track the remaining scope before splitting it. A simulated result cannot verify a playable route.
+**After the kinship release**, review player feedback and use it to scope the **Player Act Intervention System**. [Rival challenges and crush marking (#32)](https://github.com/hvtk-lab/hero-ai-contract/issues/32) belong within that system, outside Milestone 2. Keep the [released rival choice and future challenge](vision/social-simulation.md#challenges-and-disputes) distinct. The same design should later support opportunities to protect family or close friends.
+
+**Every activity we design from D213 onward should explicitly address player intervention.** Apply the [activity questions](architecture/activities/README.md#player-intervention) even when the player cannot intervene. Explain why and what the player can still learn or do.
 
 ## When to switch from planning to delivery
 
 ```mermaid
 flowchart LR
-    M["Milestone issue"] --> Q{"Can we test one player outcome?"}
+    M["GitHub milestone and feature issues"] --> Q{"Can we test one player outcome?"}
     Q -->|No| D["Resolve the blocking question"]
     D --> Q
     Q -->|Yes| I["Implement and playtest"]
-    I --> E{"Milestone exit checks ready for release?"}
+    I --> E{"Pre-release checks passed?"}
     E -->|Gaps| I
     E -->|Yes| R["Run release and verify Workshop"]
-    R --> F["Review player feedback"]
+    R -->|Verified| C["Record evidence and close milestone"]
+    C --> F["Review player feedback"]
     F --> M
 ```
 
 | Moment | Evidence to look for | Next action |
 |---|---|---|
-| Choose a release | A GitHub milestone groups the release. Its tracking issue names the player problem, exclusions, exit checks and in-game tester. | Reuse existing [suite issues](https://github.com/hvtk-lab/hero-ai-contract/issues). Link component issues and PRs from the tracking issue. |
+| Choose a release | The GitHub milestone description states the player goal, exclusions and release exit criteria. | Assign [suite feature issues](https://github.com/hvtk-lab/hero-ai-contract/issues) to it. Keep each feature's acceptance checks, tester, component PRs and results on its issue. |
 | Stop designing | One player action has a known starting state, expected result, failure or interruption case and a way to verify both. The team knows who owns each affected component, what data changes and how to recover. | Resolve only blockers for that slice in the [shared change](../openspec/README.md#one-change-one-scope-list). Start with a test that reproduces the problem. Defer unrelated design decisions. |
 | Implement and play | A reviewed change connects the affected components. Deterministic checks cover applicable isolation, retries, reload and rewind. | Have a player try the actual scenario. Record the build, results and remaining gaps on the issue. A missing native capability calls for a focused check or a scope decision. |
-| Release | The agreed scope passes the milestone checks. | Follow the [release runbook](https://github.com/hvtk-lab/game-companion/blob/main/docs/RELEASE_RUNBOOK.md) through QA, approved publication and Workshop verification. Link reviewed PRs, component tags, package evidence, known limits and the [feature map](../openspec/feature-map.md) on the milestone issue. Close it when its exit criteria pass. |
+| Release | The agreed scope passes pre-release checks. | Follow the [release runbook](https://github.com/hvtk-lab/game-companion/blob/main/docs/RELEASE_RUNBOOK.md) through QA, approved publication and Workshop verification. Record component tags, package evidence, known limits and the [feature map](../openspec/feature-map.md) in the milestone description. Close the milestone only when all exit criteria pass. |
 | Resume planning | Compare the released behavior with the player goal, actual play and reported problems. | Prioritize regressions or the next playable improvement. Reopen the smallest design question the evidence exposes. Return to the [decision index](architecture/domain-overview.md#phase-0b-decision-index) if it changes the model. |
 
 If a test fails, return to that slice. If a release exposes no new design question, move directly to the next issue. Keep the detailed task list and session handoff in OpenSpec.
@@ -56,7 +59,7 @@ These numbers locate questions. The [decision index](architecture/domain-overvie
 
 ## Delivery goals
 
-Use these goals to group related player improvements. GitHub milestones set actual release scope and order. A narrow intervention on an existing feature can ship before a general intervention system.
+Use these goals to group related player improvements. GitHub milestones set actual release scope and order. The numbers below identify delivery goals independently of GitHub milestone numbers.
 
 | Phase | Player-visible result |
 |---|---|
