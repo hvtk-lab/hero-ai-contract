@@ -30,8 +30,9 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.2.6 · Faction membership and allegiance](relationships/README.md#faction-membership-and-allegiance) | D105–D124 |
 | [0B.2.7 · Jurisdiction, authority and command](relationships/README.md#jurisdiction-authority-and-command) | D125–D148 |
 | [0B.2.8 · Institutional continuity, succession and dissolution](relationships/README.md#institutional-continuity-succession-and-dissolution) | D149–D172 |
+| [0B.3.1 · Ability and potential](capabilities/README.md#phase-0b3-decisions) | D173–D184 |
 
-**Proposed next discussion.** When choosing an officer for a long posting, how should a hero weigh present [capability](capabilities/README.md), potential and the evidence available to them?
+**Proposed next discussion.** How do several sources affect one task, and what can a displayed rating explain?
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 
