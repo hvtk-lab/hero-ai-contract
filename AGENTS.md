@@ -8,6 +8,12 @@
 
 For shared Hero AI work, read the [OpenSpec guide](openspec/README.md) and run `openspec context` and `openspec list` here. This checkout hosts the `hero-ai` store. Confirm its branch before writing changes from a consumer. See the [suite index](docs/README.md) for architecture and requirements. Follow the relevant Handoff and declared paths. Check the current checkout for unrelated work. Use the existing installation and player profile.
 
+### Design work
+
+Before proposing or editing a design, follow the [design review](openspec/README.md#review-a-design-change). For Phase 0B, start with the [decision index](docs/architecture/domain-overview.md#phase-0b-decision-index) and the relevant handoff. Separate accepted decisions from open questions. Get the human's decision before settling a new trade-off or reversing an accepted choice.
+
+Before closing, trace a case across the affected sources, reconcile contradictions and report the result alongside the automated checks. Leave the next open question in the handoff.
+
 ## 2. Boundary Invariants (`hero-ai-contract`)
 - **Pure Kotlin Multiplatform + `kotlinx.serialization` only**: zero framework leakage (no Ktor, Room, Compose, Android, Unity, or `java.*` calls in common code).
 - **Single Source of Truth for Hero AI wire payloads**: `hero-ai-server` and the dashboard in `game-companion` consume these Kotlin modules directly.

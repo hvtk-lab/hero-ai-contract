@@ -9,6 +9,7 @@ Read the affected repository's `AGENTS.md` first. For shared work, check [OpenSp
 | Task | First stop | Follow only as needed |
 |---|---|---|
 | Resume work | Active change's `tasks.md` → Handoff | Proposal scope, relevant delta and linked research |
+| Resume Phase 0B planning | [Decision index and open questions](architecture/domain-overview.md#phase-0b-decision-index) | [Design review](../openspec/README.md#review-a-design-change) and the latest related handoff |
 | Investigate native behavior | [Research index](research/native-social/README.md) | Owning bridge report → [research handling](../openspec/README.md#research-in-a-change) |
 | Explore a player experience | [Vision questions](vision/README.md) | [Design references](research/references/README.md) → relevant domain concept |
 | Change the model | [Domain map](architecture/domain-overview.md) | [Relationships and institutions](architecture/relationships/README.md), [evidence and reconciliation](architecture/relationship-domain.md), [agency](architecture/hero-agency/README.md) or [development](architecture/hero-development/README.md) |

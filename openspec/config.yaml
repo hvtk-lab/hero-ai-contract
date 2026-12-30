@@ -9,23 +9,29 @@ context: |
   Use existing checkouts, Steam installation and player profile. Preserve mods and saves.
 rules:
   proposal:
+    - For design work follow the impact review in openspec/README.md. Identify accepted constraints, unanswered questions, document owners, affected references and any deliberate exclusions.
     - List every affected repository and exact relative path with add, edit or retire and why. Separate non-goals.
     - Follow the organization DOCUMENTATION.md page criteria and templates. Include the required justification for new permanent pages.
     - For substantial investigation list and link an optional research.md beside this proposal. Follow the research guidance in openspec/README.md.
   specs:
+    - Compare existing guarantees and scenarios. Preserve earlier cases unless an approved change supersedes them. Distinguish proposed behavior from a tagged release.
     - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario.
     - Separate native facts, viewer knowledge and AI interpretations. Preserve unknowns.
   design:
+    - Explain how the design fits accepted decisions. Flag new or reversed trade-offs for human decision. For Phase 0B consult the decision index in docs/architecture/domain-overview.md.
     - Explain decisions, alternatives, evidence limits and any cross-repository order. Link existing explanations. Keep change-specific tradeoffs here.
     - Link shared requirements and scenarios from engineering references. Update existing references first. Reserve ADRs for lasting choices and technical designs for complex implemented mechanisms.
   tasks:
+    - For design work include an explicit semantic review before archive. Trace a boundary case across affected sources and record the result separately from automated checks.
     - Group small checkboxes by repository and deliverable. Include validation of scope and relative links.
     - If research.md exists, check its sources, limits and links. Route reusable evidence to its owner and keep one-time exploration in the change.
     - End with Handoff covering completed work, remaining work, decisions, blockers and next action.
 operations:
   apply:
     guidance:
+      - For design work update the owner first, reconcile related explanations and diagrams, and check references before retirement. Keep Phase 0B decision tables aligned with approved definitions.
       - Compare working trees with the proposal and preserve unrelated edits. Update tasks and handoff when pausing.
   archive:
     guidance:
+      - Check the semantic review and deferred decisions for design changes. Keep unresolved work open. Verify Phase 0B numbering with node scripts/check-decisions.mjs when relevant and leave the next open question in the handoff.
       - Verify each repository, strict validation and the handoff. Keep design guarantees distinct from runtime delivery. Never generate ADRs or technical designs automatically at archive time.

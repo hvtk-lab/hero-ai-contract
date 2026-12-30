@@ -17,6 +17,21 @@ This map describes proposed responsibilities. See [system overview](system-overv
 | How does a person change through experience? | [Hero development](hero-development/README.md) |
 | Why reconsider now, and what could the hero choose? | [Hero agency](hero-agency/README.md) |
 
+## Phase 0B decision index
+
+These ranges record accepted design decisions. Each topic index links the pages that define them. For delivery, check the [feature map](../../openspec/feature-map.md).
+
+| Accepted design | Decisions |
+|---|---|
+| [0B.1 · Campaign history and personal perspective](foundations/README.md) | D1–D35 |
+| [0B.2.1–0B.2.3 · Attitudes, obligations and personal bonds](relationships/README.md) | D36–D59 |
+
+**Next discussion · 0B.2.4.** What makes someone a member of a family? Start with the [kinship and household evidence](relationships/personal-and-household.md) and the [continuity decisions](foundations/identity-and-continuity.md). Kinship, marriage and lineage policy remains open.
+
+**Later questions.** Who belongs to a household or serves as a retainer (0B.2.5)? How does faction membership relate to allegiance (0B.2.6)? Who holds jurisdiction and command (0B.2.7)? What survives succession or dissolution (0B.2.8)? See [faction service and authority](relationships/faction-and-service.md) for examples.
+
+Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
+
 ## Who owns each decision?
 
 ```mermaid
