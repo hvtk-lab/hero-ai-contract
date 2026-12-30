@@ -1,6 +1,6 @@
 # Who is still the same after a change?
 
-[Foundations](README.md) · [Households](../relationships/personal-and-household.md) · [Faction service](../relationships/faction-and-service.md)
+[Foundations](README.md) · [Clans and households](../relationships/clans.md#how-a-family-organizes-its-households) · [Faction service](../relationships/faction-and-service.md)
 
 ## Following a person through several roles
 
@@ -8,7 +8,7 @@
 
 **D17 · People.** A hero keeps their identity through a change of name, employer, office, custody or allegiance. Death ends living participation. Descendants can still refer to that person and their history.
 
-**D18 · Succession.** A lineage, household, faction and military unit each have their own conditions for continuity. If Cao Pi succeeds Cao Cao, check which institution continues, which agreements bind it and who inherits property. Accession alone cannot transfer a private promise.
+**D18 · Succession.** Check continuity separately for a lineage, an organized clan, its household arrangements, a faction and a military unit. D85 clarifies how one clan can sustain several households. If Cao Pi succeeds Cao Cao, check which institution continues, which agreements bind it and who inherits property. Accession alone cannot transfer a private promise.
 
 **D19 · Episodes.** A returning Governor begins another term. Keep the two terms distinct while preserving the officer's friendships across the gap. **Observed** in [K17–K18](https://github.com/hvtk-lab/game-bridge/blob/1e8b5e7ca24ba006631493b6eec420ed2ed30441/docs/native/investigations/phase-0a-relationship-and-kinship/phase-0a-1-household-and-kinship-findings.md#L219), Xun Yu's oath survived dismissal from household service. The exact dismissal time remains unknown.
 
