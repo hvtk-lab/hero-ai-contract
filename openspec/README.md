@@ -21,7 +21,7 @@ If a command resolves elsewhere, check `openspec context`, `openspec store list`
 
 1. Read `AGENTS.md` in the contract and in each affected checkout. Confirm the root with `openspec context`. Run `openspec list` for active work and `openspec list --specs` for the baseline.
 2. **Active change** — read `openspec/changes/<name>/tasks.md`, starting with Handoff. Check the proposal's file list, linked research if present and relevant deltas. Run `openspec status --change <name>`. Resume the first unfinished task within the request.
-3. **Nothing active** — read the relevant accepted spec and latest related archived handoff. Confirm present branches, commits and the owning roadmap. Archived status describes that moment. For a new measurement within an existing plan, work directly in the owner's report.
+3. **Nothing active** — read the relevant accepted spec and latest related archived handoff. Confirm present branches and commits. For suite work, check the [roadmap and release milestone](../docs/roadmap.md#when-to-switch-from-planning-to-delivery) before opening another design batch. Archived status describes that moment. For a new measurement within an existing plan, work directly in the owner's report.
 4. Before editing, check `git status --short -uall` in each checkout. Preserve unrelated work. Use the existing checkouts, installation and player profile.
 
 ## Review a design change

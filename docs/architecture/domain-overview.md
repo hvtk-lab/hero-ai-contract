@@ -34,7 +34,9 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.3.2 · Strategy access and effectiveness](capabilities/README.md#phase-0b3-decisions) | D185–D196 |
 | [0B.3.3 · Officer assessment and selection](capabilities/README.md#phase-0b3-decisions) | D197–D212 |
 
-**Proposed next discussion.** For [Phase 0B.4 · Activities](activities/README.md#questions-for-any-activity), starting at D213, which transitions need confirmation between advice, an order and completed work?
+**Before advancing the index**, check [where to stop planning and what to build](../roadmap.md#where-to-stop-now). A release may need only one activity question.
+
+**Next open design question.** When resuming [0B.4 · Activities](activities/README.md#questions-for-any-activity) at D213, which transitions need confirmation between advice, an order and completed work? Check [when a player can still intervene](activities/README.md#player-intervention) at each transition.
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 
