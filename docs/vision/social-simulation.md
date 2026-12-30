@@ -11,7 +11,7 @@ One hero may want to swear an oath while the other still distrusts them.
 Use each hero's memories and attitudes to explain their choices. Let each
 side decide independently, then distinguish mutual agreement from a bond
 confirmed by the game. See [Deliberation](deliberation.md) and the
-[Relationship Domain](../architecture/relationship-domain.md).
+[personal bond design](../architecture/relationships/personal-bonds.md).
 
 An oath can be personally welcome and politically dangerous. A clan elder
 may fear divided loyalties. A commander may ask whether the oath extends
@@ -20,11 +20,11 @@ delay the ceremony or decline without losing respect for the other.
 If the player later hears about the refusal, the source of the news
 determines how much of that private discussion they can learn.
 
-Keep observed relationships separate from simulated intentions. Learn
-caps, thresholds, and eligibility from native behavior. Where a rule
-remains unknown, record actual outcomes and respect native limits.
-
 ## Challenges and disputes
+
+**Workshop 1.4.1.** The [released rival choice](../../openspec/feature-map.md#workshop-141) lets the player reject a qualifying suitor. The [milestone rules](../../openspec/specs/relationship-milestones/spec.md#requirement-handle-rivals) apply a cooldown and record the decision.
+
+**Proposed experience.** The challenge below is a design example. Check [native eligibility and limits](native-game-integration.md) before offering it.
 
 Heroes may spar to learn, defend a reputation or contest a rival's proposal.
 A clan might nominate a representative for a duel, debate or military exercise.
@@ -44,7 +44,7 @@ receives a proposal or two NPCs compete without the player.
 
 ### Deferred example for [#32](https://github.com/hvtk-lab/hero-ai-contract/issues/32)
 
-Imagine hearing that a proposal has already been accepted. Show who proposed to whom, even when the person the player marked took the initiative. Stepping aside leaves that answer intact. No second roll or player veto. A mark records interest. Any future close-friend alert should consider the relationship path and stage. A high level alone could describe kinship or an oath.
+Imagine hearing that a proposal has already been accepted. Show who proposed to whom, even when the person the player marked took the initiative. Stepping aside leaves that answer intact without a second roll. Any future close-friend alert should consider the relationship path and stage. A high level alone could describe kinship or an oath.
 
 Choosing a challenge could open a 60-day journey while the world keeps moving. An explicit quick simulation offers a separate route. Never silently substitute it for a playable contest. The person being courted might prefer debate to a duel. The journal could distinguish attendance, who won, each person's reply and what the game confirmed. Timing, alert settings, formats, rewards and native support remain open. See the [agency stress test](../architecture/hero-agency/decisions-and-consequences.md#stress-test--a-rival-challenge).
 

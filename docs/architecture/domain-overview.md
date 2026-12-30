@@ -45,7 +45,7 @@ The server models [how relationships between NPCs develop](../vision/social-simu
 flowchart TB
     H["Hero"] --> I["Identity and personality"]
     H --> K["Capabilities and potential"]
-    H --> R["Personal bonds and directed attitudes"]
+    H --> R["Bonds and directed attitudes"]
     H --> L["Lineage and household service"]
     H --> F["Faction service and career"]
     F --> J["Office, jurisdiction and command"]
@@ -58,7 +58,9 @@ flowchart TB
     E -->|If learned| M["Beliefs and memories"]
     M --> D["Motivation and intentions"]
     I --> D
-    R --> D
+    M --> P["Perceived ties and obligations"]
+    R --> P
+    P --> D
     D --> Y["Hero weighs options now"]
     M -->|Recognized situation| Y
     J -->|Current mandate| Y
@@ -68,7 +70,9 @@ flowchart TB
 
 Use stable identities and time bounds for people, households, lineages, factions, territories and units. Distinguish who owns a resource, who can spend it and who receives it. An officer can use faction supplies, hold personal equipment and receive household support simultaneously. Record costs and rewards only when observed.
 
-A shared structural fact can yield inverse descriptions such as father and child. Feelings remain directional. A displayed level cannot recover a relationship path or stage. Personal trust, political loyalty, title, rank, appointment and temporary command may all change independently. Preserve [native and simulated relationship evidence](relationship-domain.md) through conflicts.
+A shared bond can mean different things to its participants. Guo Jia may see Xun Yu as a [friend and rival](relationships/personal-bonds.md), [trust his military advice](relationships/personal-attitudes.md) and believe Xun Yu [broke a promise](relationships/commitments-and-obligations.md). Guo Jia acts on the account he has, even when it is wrong. [Reconcile native evidence](relationship-domain.md) separately for an action or a viewer's account.
+
+Personal trust, political loyalty, title, rank, appointment and temporary command may all change independently. An officer can lose authority and still owe a favor.
 
 [Agency](hero-agency/README.md) connects the other four subjects. An outcome can change the world before a hero hears of it. A later warning can change their intentions without changing the original event. Separate what the hero could notice, what they understood and what they could still do.
 

@@ -2,7 +2,7 @@
 
 [Relationship map](README.md) · [Faction service and authority](faction-and-service.md)
 
-**Phase 0A.1.** Cao Cao and Xun Yu swear brotherhood. Is a later household invitation necessary? What should each hero see in the other's profile?
+**Phase 0A.1 · Evidence.** When Cao Cao and Xun Yu swear brotherhood, does Xun Yu also enter household service? Check the roster independently. See [personal bonds](personal-bonds.md) for what an oath means and [obligations](commitments-and-obligations.md) for what can survive dismissal.
 
 ## Check household service when the oath is made
 
@@ -55,7 +55,7 @@ Suppose Cao Cao grants Xun Yu a title and appoints him Viceroy. Later Xun Yu los
 | Historical gentry | One or several memberships, same or different surnames | Preserve the original memberships. Shared gentry plus surname is a proposed eligibility test. |
 | Personal commitment | Sworn sibling, beloved, lover, spouse | Retain the evidence for each role, conflicts and end reasons. A proposal is a separate event. |
 | Household service | Head, retainer, fellow retainer, former retainer | Derive from service in a particular household at the relevant time. Borrowing, mercenary service and succession remain open. |
-| Intent and rivalry | Crush, courtship, competing suitors | A crush belongs to its owner. A Love Rival case involves a player, target and suitor. |
+| Intent and rivalry | Crush, courtship, competing suitors | A crush belongs to its owner. The [player rival choice](../../../openspec/specs/relationship-milestones/spec.md#requirement-handle-rivals) is one case of [rivalry](personal-bonds.md#friendship-and-rivalry). |
 | Experience | Historical affinity, shared battles, co-residence, travel and former service | These may explain an interaction. They do not prove friendship. |
 
 ## Why a single label cannot represent the evidence

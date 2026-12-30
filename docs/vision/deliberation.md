@@ -34,7 +34,6 @@ or pretend to agree while seeking a second opinion.
 
 ## Agreement and execution
 
-Consider sworn brotherhood. One hero can propose it and the other can
-decline, defer, or accept. Acceptance records mutual intent. Only native
-confirmation establishes that the bond took effect. A journal entry
-should distinguish the proposal, the answer, and the confirmed outcome.
+If Xun Yu privately promises Guo Jia to protect his family, that [promise](../architecture/relationships/commitments-and-obligations.md) can guide Xun Yu's next decision. Guo Jia owes no reciprocal duty merely by hearing it. An absent official may know nothing about it.
+
+For [sworn brotherhood](../architecture/relationships/personal-bonds.md#what-did-they-agree-to), either hero may decline or defer. Acceptance records mutual intent. Keep the answer, any required ceremony and the game's confirmation of the native bond distinct. Show each journal reader only what they could have learned.

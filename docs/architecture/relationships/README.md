@@ -4,7 +4,7 @@
 
 **Phase 0B.2 · Relationships and institutions.** A hero can be someone's sworn brother, household retainer and regional superior on the same day. If he loses his office, which of those descriptions should disappear?
 
-The [relationship domain](../relationship-domain.md) explains the difference between a native observation and a simulated relationship. This map explores how several roles could coexist. An office can survive the end of a particular assignment. Use [activities](../activities/README.md) to identify who ordered, performed and received credit for the work. The proposed model leaves wire changes and save repair outside its scope.
+Check the term of office first. The oath and household service each need their own evidence. Use [relationship resolution](../relationship-domain.md) when native readings, personal accounts and pending actions disagree.
 
 ## Personal relationships
 
@@ -48,8 +48,9 @@ The same officer might recruit a captive, conduct a secret talk or negotiate a t
 | Question | Facts to retain | What a viewer can derive |
 |---|---|---|
 | How are they related? | Typed parent and sibling links, dates and sources | Father versus child, grandparents, cousins and other kin |
-| What have they committed to? | Sworn, beloved, lover or spouse evidence and lifecycle | Current and former bonds, including conflicting observations |
-| How does A regard B? | Directional metrics, stage, level, intent and source | A's attitude, an unresolved stage, or a pending proposal |
+| What have they established together? | Agreements, applicable conditions, recognition and native confirmation | Current or former bonds and unresolved claims |
+| Who owes what? | Promises, duties, conditions, performance and each account | A disputed debt or a duty that survives dismissal |
+| How does A regard B? | A's experiences, reports, contextual judgments and perceived ties | A may trust B in battle and compete for the same office |
 | Where do they belong? | Gentry, household and faction memberships separately | Clanmate, fellow retainer or faction colleague |
 | Who has authority here? | Rank, title, office, jurisdiction, dates, duty and command | Local authority, administrative peers or temporary command |
 | Who acts for whom? | Sponsor, agent, target, mandate, attempts and outcome | Envoy, recruiter, prospective recruit, rescuer or research contributor |
@@ -60,44 +61,11 @@ Derive colleague relationships from shared service when queried. A faction of 30
 
 ## Which facts can change independently?
 
-```mermaid
-flowchart LR
-    F["Faction service"] --> G["Governance"]
-    F --> I["Internal affairs"]
-    F --> E["External affairs"]
-    F --> M["Military service"]
-    G --> G1["Rank, title and office"]
-    G --> G2["Loyalty, rewards and sanctions"]
-    I --> I1["Domestic work and recruitment"]
-    I --> I2["Technology research"]
-    E --> E1["Diplomacy"]
-    E --> E2["Rescue, assassination and subversion"]
-    M --> M1["Command and deployment"]
-    M --> M2["Battle and captivity"]
-```
-
-A title can outlast a duty. A mission can change a target's loyalty without changing service. An incident can be real while the sponsor's identity remains unknown to the victim. Ask separately what happened, whose status changed and who learned about it.
+A title can outlast a duty. A mission can change a target's loyalty without changing service. A diplomatic alliance may affect travel without making two officers friends. See [faction service](faction-and-service.md) for governance, internal affairs, diplomacy and command.
 
 ## From evidence to a decision
 
-```mermaid
-flowchart LR
-    N["Native observations by source and direction"] --> R["Resolve facts at a campaign date"]
-    S["Simulation history and pending actions"] --> R
-    O["Memberships, offices and agreements"] --> R
-    R --> V["Viewer-specific labels and evidence gaps"]
-    R --> E["Eligibility for a specific action"]
-    R --> X["Contradictions requiring more evidence"]
-    E --> P["Proposed change"]
-    P --> Q["Await confirmation"]
-    Q --> N
-```
-
-1. Identify the campaign, timeline, participants and observation time. Keep the viewer separate from the owner of a measured attitude.
-2. Preserve unavailable sources, empty maps, absent keys, explicit zero and unrecognized codes. A missing stage differs from a measured stage of `NONE`.
-3. Keep observed, inferred and simulated values distinguishable. A proposal, an accepted offer and a confirmed membership may arrive at different times.
-4. Resolve each question using the relevant evidence. A diplomatic alliance may affect travel without making two officers friends. A family invitation may change household service while leaving sworn status intact.
-5. On rewind, evaluate the restored date and timeline. A discarded appointment, treaty, recruit or pending action must not reappear from a later checkpoint.
+[Resolve the relevant evidence](../relationship-domain.md#three-states-and-one-transition) at the selected date. Check [what the hero knows](../foundations/knowledge-and-perspective.md) before explaining a choice and [who can act](../activities/participation-and-lifecycle.md) before execution. On [rewind](../foundations/README.md), evaluate each history at the restored cutoff.
 
 ## Evidence and scope
 
@@ -116,4 +84,4 @@ flowchart LR
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |
 
-The bridge owns native reads and code translation. The contract owns shared vocabulary and wire observations. The server resolves context and policy. The UI presents the selected perspective. See [system overview](../system-overview.md), [native social research](../../research/native-social/README.md) and [governance vision](../../vision/faction-and-governance.md).
+See [system responsibilities](../system-overview.md), [native social research](../../research/native-social/README.md) and [governance vision](../../vision/faction-and-governance.md).

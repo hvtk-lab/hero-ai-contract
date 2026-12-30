@@ -1,73 +1,61 @@
 # Relationship Domain
 
-The conceptual model for relationships in the Hero AI Suite. Native
-behavioral evidence lives in [`research/native-social/`](../research/native-social/README.md);
-wire semantics in [TD-0002](../engineering/technical-designs/0002-native-social-snapshots.md);
-the observation decision in [ADR-0003](../engineering/adr/0003-native-relationships.md).
+Use this page to reconcile game observations with simulation history. Start with the [relationship map](relationships/README.md) for attitudes, obligations, bonds and institutions. [ADR-0003](../engineering/adr/0003-native-relationships.md) explains why we preserve directed observations. [ADR-0005](../engineering/adr/0005-personal-relationships.md) explains why the participants can disagree.
 
 ## Directional by Default
 
-Attitudes are directed: A toward B and B toward A are separate facts
-and may differ or be absent independently (Guo Tu → Zhang He is
-Antagonistic −3; the reverse has no entry). Existing relationship
-models and commands use `HeroPair` to identify an unordered pair.
-For new observations, use explicit source and target IDs for attitudes
-and reserve the pair alone for shared data such as compatibility. Never
-infer a reverse entry, a mutual bond, or exact scores from one
-direction.
+In A → B, A owns the observation and the role describes B relative to A. A child's map can list a father while the father's map lists a child. Keep both directions separate. Guo Tu → Zhang He has level −3 in the [recorded example](../engineering/adr/0003-native-relationships.md#context). The reverse has no entry.
 
-A reciprocal relationship can have different roles at each end. A father's entry can identify a child while the child's entry identifies the father. Keep those observed directions separate even when the domain links them. An oath and [household service](relationships/personal-and-household.md) can also coexist. Withdrawing from service alone says nothing about the oath.
+Existing models and commands use `HeroPair` to identify an unordered pair. Use explicit owner and target IDs for new directed observations. Reserve the pair alone for shared data such as compatibility. One direction cannot establish the reverse, a mutual bond or an exact score for the other hero.
 
 ## Five Axes, Kept Separate
 
+These axes help compare integration data. The first four describe game observations. The fifth describes simulation state. None can tell us on its own [why Guo Jia trusts an adviser in one context](relationships/personal-attitudes.md) or [whether he believes a promise was broken](relationships/commitments-and-obligations.md).
+
 | Axis | Meaning | Example |
 |---|---|---|
-| Type / role | Social role each direction holds | Child vs Father across the same pair |
+| Type / role | Role of the target relative to the owner | Child vs Father across the same pair |
 | Stage / path | Progression branch and position on it | Friend → GoodFriend → BestFriend |
 | Level | Native-resolved numeric level, per direction | −3, 0, 2, 3, 5 |
-| Metrics | Component counters (player ↔ NPC) | Favor, Respect, Gratitude, Approval |
-| Bond | The mod's own social bond (e.g. `SWORN_BOND`) | Simulation-side commitment |
+| Metrics | Components of the NPC's relationship toward the player | Favor, Respect, Gratitude, Approval |
+| Bond | Bond recorded by the simulation | `SWORN_BOND` pending game confirmation |
 
-Friendship, sworn, romance, and blood are distinct progression branches.
-The bridge resolves one special role per directed partner. A spouse listed
-in both native romance sources appears once as `SPOUSE`. An independent
-level can still describe attitude toward that partner. Verify allowed
-transitions per branch. `Stranger` type with level −3 is valid, stage
-None can carry a negative level, and a native sworn pair legitimately
-has **no level entry** — so no generic rule like
-`max(native.level, mod.level)` may be applied across axes.
+The bridge reports one normalized special role per directed partner. A spouse listed in both romance sources appears once as `SPOUSE`. That output limit still permits [concurrent personal and institutional ties](relationships/personal-and-household.md#check-household-service-when-the-oath-is-made).
+
+Derive friendship, sworn, romance or blood paths only from known stages. Preserve unmapped codes. A missing stage differs from `NONE`. A negative level can accompany `Stranger` or stage `NONE`, and a sworn pair can lack a level entry. The [Liu Shi observations](relationships/personal-and-household.md#why-a-single-label-cannot-represent-the-evidence) show why level alone cannot recover a stage. Never take a maximum across native and simulated values to resolve these differences.
 
 ## Three States (and One Transition)
 
+An **effective relationship** is the answer to a particular question on a selected campaign timeline and date. Identify the actor, viewer and proposed action where relevant. Two people can share an oath while only one knows of an alleged betrayal.
+
 ```mermaid
-flowchart LR
-    G[Native Game] --> N[Native Observations]
-    S[Mod Simulation] --> M[Simulated Relationships]
-    N --> R[Reconciliation]
-    M --> R
-    R --> E[Effective Relationship]
-    R --> C[Pending Transitions]
-    C --> B[Bridge Execution]
-    B --> G
-    E --> UI[Lookup and Journal]
-    E --> AI[Social Decisions]
+flowchart TD
+    N[Native observations by owner] --> R[Resolve question at campaign date]
+    S[Simulation history and pending actions] --> R
+    R --> E[Evidence and gaps for this viewer]
+    E --> V[Lookup or journal]
+    R --> K[What the acting hero knows]
+    K --> D[Hero weighs a choice]
+    D -->|Private promise made| S
+    D -->|Proposed game action| C[Check eligibility and authority]
+    R --> C
+    C -->|Supported and authorized| B[Bridge rechecks and attempts]
+    C -->|Blocked| H[Defer or reconsider]
+    B -->|Observe result| N
 ```
 
-| State | Meaning |
+| State | Example and limit |
 |---|---|
-| Native observation | What the game actually stores and displays |
-| Simulated relationship | What the mod has experienced, proposed, or intends |
-| Effective relationship | The reconciled result both sides act on |
-| Pending transition | A simulated change not yet confirmed by native execution |
+| Native observation | The game reports a sworn role for one owner. It leaves the other direction and private trust open. |
+| Simulated relationship | Xun Yu privately promises protection. His obligation can guide him even if there is no corresponding game role. |
+| Effective relationship | A journal uses the viewer's evidence. A hero acts on their own understanding. The game determines native eligibility, even when the hero expects a different answer. |
+| Pending transition | A requested native change awaits verification. Agreement, dispatch and acknowledgment alone cannot establish the native outcome. |
 
-This diagram describes the full design. The [release map](../../openspec/feature-map.md) identifies implemented paths for special roles, directed levels and pending commands. Coverage varies by operation. A simulated bond, an acknowledged request and a verified native outcome can disagree. See [TD-0002](../engineering/technical-designs/0002-native-social-snapshots.md) for the current limits and [#27](https://github.com/hvtk-lab/hero-ai-contract/issues/27) for design context.
+On [restore](foundations/authority-and-reconciliation.md#a-restore-that-exposes-a-conflict), check reopened commands against evidence at the cutoff. A stale roster cannot undo a pending update. Retain conflicting observations and verify the outcome before any retry. See the [runtime guard](../../openspec/specs/social-simulation/spec.md#requirement-guard-pending-changes) and [restore design](../../openspec/specs/campaign-history/spec.md#requirement-ownership-of-consequences).
 
 ## Observation Completeness
 
-Any captured map distinguishes: **Unavailable** (source unreadable),
-**Empty** (read, zero entries), **Absent** (no key for this partner in
-a complete read), and **Explicit zero** (key present, value 0).
-Collapsing these states is what loses directionality; see the [observation requirements](../../openspec/specs/native-social-observations/spec.md) for examples.
+Distinguish an **unavailable** source, a complete **empty** map, an **absent** partner in a complete map and an **explicit zero**. An unreadable source leaves a prior role unresolved. Use the [observation requirements](../../openspec/specs/native-social-observations/spec.md) for guarantees, [TD-0002](../engineering/technical-designs/0002-native-social-snapshots.md) for mapping and [native research](../research/native-social/README.md) for evidence.
 
 ## Existing Conflict Rules and Their Scope
 
@@ -81,5 +69,4 @@ Collapsing these states is what loses directionality; see the [observation requi
 - Stale level entries on NPC ↔ NPC sworn pairs are cleared on load;
   level promotion to 5 is player-path only (bridge PR #55).
 
-Reconciliation should evaluate each axis separately and preserve these
-rules when deciding which transitions are valid.
+Check restrictions for the particular operation. Use the [feature map](../../openspec/feature-map.md) for tagged coverage and [#27](https://github.com/hvtk-lab/hero-ai-contract/issues/27) for design context.

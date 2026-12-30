@@ -29,17 +29,17 @@ flowchart LR
     P[Proposed oath] --> D[Declined]
     P --> A[Both agree privately]
     A --> C[Required ceremony completed]
-    C --> W[Witness learns of bond]
+    C --> W[Witness sees ceremony]
     C --> N[Check native evidence]
     N --> U[Unavailable]
     N --> V[Confirmed by game]
 ```
 
-This example assumes a required ceremony. Agreement, publicity and game confirmation answer different questions. See [native observations and pending changes](../relationship-domain.md).
+This example assumes a required ceremony. A witness can report the ceremony. Only [native evidence](../relationship-domain.md#three-states-and-one-transition) establishes that the game applied the sworn role. If that evidence is unavailable, keep the native outcome unknown. A separate [promise of protection](commitments-and-obligations.md#who-believes-what-is-owed) can already guide the person who made it.
 
 ## What survives a rupture?
 
-**D57 · Dormancy.** After twenty years apart, two friends may retain affection while doubting how well they know each other today. Distance, inactivity, strain and estrangement need separate evidence from an ending.
+**D57 · Dormancy.** After twenty years apart, two friends may retain affection while doubting how well they know each other today. The [runtime decay rules](../../../openspec/specs/social-simulation/spec.md#requirement-decay-eligible-metrics) govern eligible metrics. Distance, strain, inactivity or a lower score alone cannot establish that the friendship ended.
 
 **D58 · Repair.** Guo Jia learns why Xun Yu opposed his appointment. He may understand the explanation and forgive him while still declining to confide in him. An accusation, an established breach, an apology, restitution, forgiveness, reconciliation and regained trust can occur separately. Some may never occur.
 

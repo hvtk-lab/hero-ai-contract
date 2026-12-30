@@ -11,7 +11,7 @@ Read the affected repository's `AGENTS.md` first. For shared work, check [OpenSp
 | Resume work | Active change's `tasks.md` → Handoff | Proposal scope, relevant delta and linked research |
 | Investigate native behavior | [Research index](research/native-social/README.md) | Owning bridge report → [research handling](../openspec/README.md#research-in-a-change) |
 | Explore a player experience | [Vision questions](vision/README.md) | [Design references](research/references/README.md) → relevant domain concept |
-| Change the model | [Domain map](architecture/domain-overview.md) | [Existing relationship states](architecture/relationship-domain.md), [proposed roles](architecture/relationships/README.md), [agency](architecture/hero-agency/README.md) or [development](architecture/hero-development/README.md) |
+| Change the model | [Domain map](architecture/domain-overview.md) | [Relationships and institutions](architecture/relationships/README.md), [evidence and reconciliation](architecture/relationship-domain.md), [agency](architecture/hero-agency/README.md) or [development](architecture/hero-development/README.md) |
 | Change a guarantee or wire payload | Applicable spec below → [change workflow](../openspec/README.md#one-change-one-scope-list) | [Contract checks](../AGENTS.md) and [fixtures](../fixtures/v1/) |
 | Debug or review a release | [Tagged feature map](../openspec/feature-map.md) → affected tests | [Runtime boundaries](architecture/system-overview.md) and relevant implementation note |
 | Maintain documentation | [Page criteria](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md#before-creating-a-permanent-page) | Update the existing owner and verify inbound links |

@@ -1,8 +1,7 @@
 # Social context
 
 A hero can be a child, a friend, a clan elder and a faction officer at once.
-Each role brings different obligations. The [relationship model](../architecture/relationship-domain.md)
-describes a pair. A decision can affect many people beyond that pair.
+Each role can bring [obligations](../architecture/relationships/commitments-and-obligations.md). A promise between two people can affect an entire [household or faction](../architecture/relationships/README.md).
 
 ## A letter from home
 
