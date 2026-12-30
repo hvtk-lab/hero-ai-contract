@@ -70,7 +70,7 @@ The later profile also changed from Magistrate to Regular and loyalty from 95 to
 | Marriage-related kin | Step-parent, step-child, parent-in-law, child-in-law | Preserve the [historical path](marriage-and-children.md#marriage-episodes) and check continuing recognition after divorce or death. |
 | Historical gentry | One or several memberships, same or different surnames | Preserve original entries. See [eligibility and evidence](family-evidence.md#may-this-action-proceed) for the proposed surname test. |
 | Personal commitment | Sworn sibling, beloved, lover, spouse | Retain the evidence for each role, conflicts and end reasons. A proposal is a separate event. |
-| Household service | Head, retainer, fellow retainer, former retainer | Derive from service in a particular household at the relevant time. See [temporary service](service-and-resources.md#obligations-and-control). Native compatibility and succession remain open. |
+| Household service | Head, retainer, fellow retainer, former retainer | Derive from service in a particular household at the relevant time. See [temporary service](service-and-resources.md#obligations-and-control). Apply [D165](inheritance-and-handover.md#who-owes-what) at succession. Native compatibility remains open. |
 | Intent and rivalry | Crush, courtship, competing suitors | A crush belongs to its owner. The [player rival choice](../../../openspec/specs/relationship-milestones/spec.md#requirement-handle-rivals) is one case of [rivalry](personal-bonds.md#friendship-and-rivalry). |
 | Experience | Historical affinity, shared battles, co-residence, travel and former service | These may explain an interaction. They do not prove friendship. |
 

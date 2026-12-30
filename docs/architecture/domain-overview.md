@@ -29,8 +29,9 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.2.5 · Clan organization, households and retainer service](relationships/README.md#clan-organization-households-and-retainer-service) | D85–D104 |
 | [0B.2.6 · Faction membership and allegiance](relationships/README.md#faction-membership-and-allegiance) | D105–D124 |
 | [0B.2.7 · Jurisdiction, authority and command](relationships/README.md#jurisdiction-authority-and-command) | D125–D148 |
+| [0B.2.8 · Institutional continuity, succession and dissolution](relationships/README.md#institutional-continuity-succession-and-dissolution) | D149–D172 |
 
-**Next discussion · 0B.2.8.** When a ruler dies and two heirs claim the realm, which institutions continue, which powers and obligations survive, and what changes if the faction splits or dissolves? Start with [identity and continuity](foundations/identity-and-continuity.md) and [handover](relationships/command-and-handover.md).
+**Proposed next discussion.** When choosing an officer for a long posting, how should a hero weigh present [capability](capabilities/README.md), potential and the evidence available to them?
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 

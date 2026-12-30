@@ -195,7 +195,7 @@ Check [acting terms and resumption](command-and-handover.md#who-can-resume-civil
 | A recruiter becomes the recruit's Governor | Appointment date and geographic scope | A permanent patronage or reporting relationship |
 | A commander is captured, rescued or released | Custody, deployment, task availability and return | Defection or a permanent change of command |
 | An officer withdraws, defects or rebels | Service dates, mandate, titles and pending missions | Automatic loss of family or personal ties |
-| A ruler dies or a faction dissolves | Successor, control, new employer and treaties | Transfer of every personal promise to the successor |
+| A [ruler dies](institutional-succession.md) or a [faction dissolves](division-and-restoration.md) | Successor, control, new employer and treaties | Any [assumption of a private promise](inheritance-and-handover.md#who-owes-what) |
 | A prisoner is executed | Death, custody, surviving relatives and witness evidence | Knowledge of the order or a universal vengeance response |
 | An earlier save is restored | Which attempts, terms, memberships and commands existed then | Any outcome recorded solely on the discarded timeline |
 

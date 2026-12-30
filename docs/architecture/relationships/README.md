@@ -56,9 +56,19 @@ The [design requirements](../../../openspec/specs/jurisdiction-and-command/spec.
 | [0B.2.7 · Orders and accountability](orders-and-accountability.md) | D138–D143 | What reached the officer and who bears responsibility? |
 | [0B.2.7 · Command and handover](command-and-handover.md) | D144–D148 | Who governs during a campaign and what survives a recall? |
 
+## Institutional continuity, succession and dissolution
+
+The [design requirements](../../../openspec/specs/institutional-succession/spec.md) follow rival heirs and a disputed debt. [ADR-0010](../../engineering/adr/0010-institutional-succession.md) explains why each transfer needs its own basis.
+
+| Phase | Decisions | Question |
+|---|---|---|
+| [0B.2.8 · Institutional succession](institutional-succession.md) | D149–D159 | Who governs when two heirs claim the realm? |
+| [0B.2.8 · Inheritance and handover](inheritance-and-handover.md) | D160–D166 | Which powers, duties and records reach a successor? |
+| [0B.2.8 · Division and restoration](division-and-restoration.md) | D167–D172 | What survives partition, dissolution or a rewind? |
+
 ## Evidence and open questions
 
-Next consider institutional continuity, succession and dissolution in 0B.2.8. Verify native compatibility at implementation.
+Verify native succession procedures and transfers when implementing the relevant feature.
 
 | Read next | Question |
 |---|---|
@@ -117,13 +127,13 @@ A title can outlast a duty. A mission can change a target's native Loyalty witho
 | Phase | Decision it should support | Deferred work |
 |---|---|---|
 | 0A · recorded | Separate reciprocal descriptions, directional observations and unresolved progression | Automatic repair from partial evidence |
-| 0A.1 · household | Distinguish genealogy, historical gentry, household service and concurrent personal bonds | NPC household succession |
+| 0A.1 · household | Distinguish genealogy, historical gentry, household service and concurrent personal bonds | Native NPC household succession |
 | [0A.2 · capabilities](../capabilities/README.md) | Distinguish potential, effective skill, strategy ownership and activation | Detailed growth formulas |
 | 0A.3 · governance | Separate rank, title, jurisdiction, appointment, rewards and loyalty | Political influence and title rivalry |
 | 0A.4 · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
 | 0A.5 · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
 | 0A.6 · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
-| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship, clans, service, allegiance and command | Succession, database and wire migration decisions |
+| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship, clans, service, allegiance, command and succession | Database and wire migration decisions |
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |
 

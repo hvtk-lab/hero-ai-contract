@@ -28,7 +28,7 @@
 
 Years of retirement followed by recruitment elsewhere do not establish an earlier defection. In [E7](https://github.com/hvtk-lab/game-bridge/blob/e6f251d90a830f401c19c7609f422cb70dfa3300/docs/native/investigations/phase-0a-relationship-and-kinship/phase-0a-5-external-affairs-findings.md#L138), Zhen Mi disappeared from Ye's roster during a mission. The city list alone cannot establish a faction departure or its cause.
 
-**D122 · Collective transitions.** Record the collective event and each confirmed consequence, including native group transfers. A governor's rebellion might transfer a city and two officers. One might welcome the change and the other learn of it later. Leave a third officer's status unresolved without evidence. Assess private forces, retainers, assets and personal obligations separately. Successor institutions remain a later question.
+**D122 · Collective transitions.** Record the collective event and each confirmed consequence, including native group transfers. A governor's rebellion might transfer a city and two officers. One might welcome the change and the other learn of it later. Leave a third officer's status unresolved without evidence. Assess private forces, retainers, assets and personal obligations separately. Check [successor institutions](division-and-restoration.md) separately.
 
 ## What did Guo Jia know?
 
