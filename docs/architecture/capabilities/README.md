@@ -1,43 +1,46 @@
 # Hero capabilities
 
-[Domain map](../domain-overview.md) · [Attributes and development](attributes-and-development.md) · [Effectiveness and modifiers](effectiveness-and-modifiers.md)
+[Domain map](../domain-overview.md) · [Design requirements](../../../openspec/specs/hero-capabilities/spec.md) · [Delivery status](../../../openspec/feature-map.md#capability-coverage)
 
-**Decision.** Cao Cao needs agriculture improved quickly. A high displayed score helps him compare available candidates. For a long posting he may also value growth, continuity and other duties the candidate would have to abandon.
+**Phase 0B.3 · Design.** Cao Cao needs someone to organize sowing. The player can see the novice's talent. A governor has only the tutor's letter. What can the governor recommend, and what would have to happen before the novice starts work?
 
 ```mermaid
 flowchart LR
-    A["Attributes and training"] --> R["Native duty rating"]
-    P["Task proficiency"] --> R
-    E["Gear and condition"] --> R
-    S["Active effects in scope"] -.->|May already be included| R
-    R -->|Evidence for selection| Q["Candidate assessment"]
-    H["History known to the evaluator"] --> Q
-    T["Talent and learning opportunities"] --> Q
-    Q --> D["Proposed assignment"]
-    D -->|Recheck before acting| V["Authority and availability"]
-    V -->|If carried out| O["Observed work and outcome"]
+    T["Ability and potential"] -.->|If disclosed| K["Evidence available to this evaluator"]
+    R["Rating for this task and place"] -.->|If learned| K
+    H["Tutor's letter and remembered work"] --> K
+    K --> C["Compare staffing plans"]
+    D["Deadline and competing duties"] -->|As understood| C
+    C -->|Seek evidence| K
+    C --> P["Conditional recommendation"]
+    P --> V["Check mandate, support and eligibility"]
+    V -->|Mentor unavailable| C
+    V -->|Supported action| A["Offer or order"]
+    A --> O["Verify response, work and result separately"]
+    O -.->|If learned| K
 ```
 
-Arrows show questions about inputs. Verify them for each activity. Ratings may describe different units, contexts or times.
-
-| Distinction | How it affects selection |
-|---|---|
-| Capability | Can the officer perform this work effectively here? |
-| Authority | Who can assign the work, spend the resources and approve exceptions? |
-| Availability | Is the officer free at the relevant place and time? |
-| Motivation | Would the officer accept, given known goals, loyalties and obligations? |
-| Opportunity cost | Which other task, benefit or unique source of expertise would be lost? |
-
-Compare a candidate with the best available replacement for the work they leave behind. A second holder may preserve access to an agriculture strategy while a unique recruitment opportunity disappears. Check actual activation and eligibility in both positions.
-
-The evaluator can use only known observations. An adviser with incomplete information may recommend an interview or trial assignment. See [officer selection](officer-selection.md) for the trade-offs. Exact weights and scheduling remain open. See [authority and delegation](../../vision/authority-and-delegation.md).
-
 ## Phase 0B.3 decisions
-
-[Design scenarios](../../../openspec/specs/hero-capabilities/spec.md) · [Why preserve several readings?](../../engineering/adr/0011-capability-evidence.md)
 
 | Design owner | Decisions | Question |
 |---|---|---|
 | [0B.3.1 · Ability and potential](attributes-and-development.md) | D173–D184 | Did the officer improve or recover? |
 | [0B.3.2 · Strategy access and effectiveness](effectiveness-and-modifiers.md) | D185–D196 | Which benefits survive a transfer? |
 | [0B.3.3 · Officer assessment and selection](officer-selection.md) | D197–D212 | Who should take the posting? |
+
+[ADR-0011](../../engineering/adr/0011-capability-evidence.md) explains why several readings can coexist. [ADR-0012](../../engineering/adr/0012-officer-selection.md) explains why the comparison includes work left behind.
+
+## Follow a recommendation
+
+| Question | Example | Check |
+|---|---|---|
+| What does the officer bring? | Politics 99 and talent 17 describe different things. | [Potential and progress](../../../openspec/specs/hero-capabilities/spec.md#requirement-potential-and-progress) |
+| What applies here? | A displayed Agriculture rating can already include a visible bonus. | [Two contexts](../../../openspec/specs/hero-capabilities/spec.md#scenario-agriculture-in-two-places) |
+| Who knows? | The governor can trust the letter while remaining unaware of the exact score. | [A hidden talent](../../../openspec/specs/hero-capabilities/spec.md#scenario-a-hidden-talent) |
+| Who covers the vacancy? | A deputy needed full time at court cannot also supervise full time. | [The same deputy twice](../../../openspec/specs/hero-capabilities/spec.md#scenario-the-same-deputy-twice) |
+| Who can act? | The governor may advise while the ruler reserves appointment. | [Authority](../relationships/jurisdiction-and-delegation.md) |
+| Would the candidate serve? | An officer can ask for support or object where the route allows it. | [Orders and accountability](../relationships/orders-and-accountability.md) |
+| What happened? | Recalling the mentor can block the plan before anyone approaches the novice. | [Assignment checks](../activities/participation-and-lifecycle.md) |
+| What survives? | A mistaken judgment can outlast the memory of its source. | [A lasting error](../../../openspec/specs/hero-capabilities/spec.md#scenario-a-lasting-error-about-a-harvest) |
+
+The examples illustrate separate cases. Exact weights, scheduling and native measurements remain with implementation. See the [delegation vision](../../vision/authority-and-delegation.md) for the player's choices.

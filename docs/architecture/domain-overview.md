@@ -1,6 +1,6 @@
 # How a campaign shapes a hero
 
-**Conceptual design for Phase 0B.** Cao Cao needs a Governor. Xun Yu has a strong record, a personal bond with Cao Cao and a skill the court may need for recruitment. Who may appoint him? What would his departure cost? Who would learn of his promotion, and how might it change their next decision?
+**Conceptual design for Phase 0B.** Cao Cao needs a Governor. Xun Yu has a strong record, a personal bond with Cao Cao and a skill the court may need for recruitment. Who may appoint him? What would [his departure cost](capabilities/officer-selection.md#which-plans-can-work)? Who would learn of his promotion, and how might it change their next decision?
 
 This map describes proposed responsibilities. See [system overview](system-overview.md) for the running components and [feature map](../../openspec/feature-map.md) for shipped behavior. Wire types, persistence, balancing and automation policy remain separate decisions.
 
@@ -12,7 +12,7 @@ This map describes proposed responsibilities. See [system overview](system-overv
 |---|---|
 | What survives a rewind, and who knows what happened? | [Domain foundations](foundations/README.md) |
 | What connects the people and organizations? | [Relationships](relationships/README.md) |
-| What can each person do or learn? | [Capabilities](capabilities/README.md) |
+| What can each person do or learn, and who knows? | [Capabilities](capabilities/README.md) |
 | Who can act, on whose behalf, and what happened? | [Activities](activities/README.md) |
 | How does a person change through experience? | [Hero development](hero-development/README.md) |
 | Why reconsider now, and what could the hero choose? | [Hero agency](hero-agency/README.md) |
@@ -34,7 +34,7 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.3.2 · Strategy access and effectiveness](capabilities/README.md#phase-0b3-decisions) | D185–D196 |
 | [0B.3.3 · Officer assessment and selection](capabilities/README.md#phase-0b3-decisions) | D197–D212 |
 
-**Proposed next discussion.** For Phase 0B.4, which activity transitions need independent confirmation between a recommendation, an order and completed work?
+**Proposed next discussion.** For [Phase 0B.4 · Activities](activities/README.md#questions-for-any-activity), starting at D213, which transitions need confirmation between advice, an order and completed work?
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 
@@ -118,6 +118,6 @@ The following sequence is illustrative. Each step needs its own evidence or expl
 
 ## When is native investigation sufficient?
 
-Investigate a distinction when it changes identity, direction, authority, visibility, available choices, attribution or learning. Prefer an observed native effectiveness value when the game provides one. Defer exact coefficients and rounding unless a decision depends on them. Keep missing evidence open rather than filling it with a plausible story.
+Investigate a distinction when it changes identity, direction, authority, visibility, available choices, attribution or learning. Use a [native effectiveness reading](capabilities/effectiveness-and-modifiers.md#read-the-native-answer-at-the-right-stage) once in its applicable context. A hero can rely on it only if they learned it. Defer exact coefficients and rounding unless a decision depends on them. Keep missing evidence open rather than filling it with a plausible story.
 
 The [activity questions](activities/README.md#questions-for-any-activity) guide future work across internal affairs, external affairs and military service. Keep model boundaries consistent even when only some domains have observations today.

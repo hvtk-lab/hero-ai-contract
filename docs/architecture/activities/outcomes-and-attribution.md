@@ -2,6 +2,8 @@
 
 [Activities](README.md) · [Experience and learning](../hero-development/README.md#learning-from-experience)
 
+The [Agriculture readings of 170 and 198](../capabilities/effectiveness-and-modifiers.md#what-the-guandu-readings-support) describe ratings under different conditions. Neither establishes harvest output.
+
 Suppose Xun Yu completes agricultural work. The city gains production, he gains Merit and Cao Cao's Merit rises in the same period. Which changes can the game actually connect to that duty?
 
 ```mermaid

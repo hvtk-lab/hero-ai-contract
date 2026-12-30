@@ -23,7 +23,7 @@ flowchart TB
 | What is it? | Distinguish a particular attempt from a recurring kind of work. |
 | Who participates? | Requester, sponsor, authority, executor, contributors, affected parties and beneficiaries. |
 | Who is eligible? | Office, delegation, restrictions, resources and native availability. |
-| What matters for performance? | Relevant skills, active effects, context and native preview if available. |
+| What matters for performance? | Relevant skills, [effects and contextual ratings](../capabilities/effectiveness-and-modifiers.md) and a native preview if available. |
 | What happened over time? | Start, travel, work, interruption, decision, settlement and return where observed. |
 | What changed? | Individual, organizational, territorial and resource outcomes. |
 | Who receives credit? | Native award, stated reason, perceived contribution and disputed blame. |

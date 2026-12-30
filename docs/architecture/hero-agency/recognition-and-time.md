@@ -28,7 +28,7 @@ Illustrative days below describe a possible campaign. They are not a native even
 | Recognition | Connects consumption and harvest timing on day 3 | Understands the danger immediately on day 12 |
 | Response | Requests transport on day 4 | The route closed on day 10. Suggests local rationing instead. |
 
-An officer without a source may never learn about the shortage. A dated report can be sincere and obsolete. A friend may relay information quickly or withhold it. Expertise helps interpret available clues and may still produce a mistaken inference. Preserve uncertainty about when a hero first knew or understood something. A UI screenshot generally establishes only what the viewer could see then.
+An officer without a source may never learn about the shortage. A dated report can be sincere and obsolete. A friend may relay information quickly or withhold it. [Expertise](../capabilities/attributes-and-development.md#recognizing-a-problem) helps interpret available clues and can still lead to a mistaken inference. A governor reading a tutor’s letter can [infer potential](../capabilities/officer-selection.md#what-can-this-evaluator-defend) without learning a hidden talent score. Preserve uncertainty about when a hero first knew or understood something. A UI screenshot generally establishes only what the viewer could see then.
 
 **Time changes the decision.** Reconsider a plan as reports age, routes close, an appointment expires or a promise comes due. Ask whether waiting for confirmation improves the decision enough to justify losing time. A hero may identify danger yet lack authority, expect disbelief or choose concealment.
 

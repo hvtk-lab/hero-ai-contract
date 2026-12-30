@@ -26,7 +26,7 @@ losses and reputations that emerge shape the next campaign.
 
 ## Competence and character
 
-A governor staffing a granary should consider ability, availability,
+A governor [staffing a granary](../architecture/capabilities/officer-selection.md) should consider ability, availability,
 local knowledge and what the candidate would leave undone elsewhere.
 Trust may justify choosing a less experienced officer to manage scarce
 grain. Favoritism could produce the same appointment for a different

@@ -6,21 +6,23 @@ Cao Cao may approve a request from Xun Yu while a third officer performs it. The
 
 ```mermaid
 flowchart LR
-    P["Proposal"] -->|Refused| F["No assignment"]
-    P -->|Accepted| A["Assigned"]
+    P["Proposal"] -->|Refused| F["No assignment through this proposal"]
+    P -->|Accepted| V["Check mandate, availability and eligibility"]
+    V -->|Condition fails| B["Reconsider"]
+    V -->|Assignment confirmed| A["Assigned"]
     A -->|Local| W["Working"]
-    A --> T["Travelling"]
+    A --> T["Traveling"]
     T --> W
     W --> R["Resolved"]
     A --> I["Interrupted"]
     W --> I
     I -->|Resumed| W
-    I -->|Cancelled| C["Ended early"]
+    I -->|Canceled| C["Ended early"]
     R --> U["Check return and availability separately"]
     C --> U
 ```
 
-These are possible observations. A direct order may skip proposal. A report can first arrive after completion. Leave unobserved steps unknown. A countdown reaching zero or a menu closing does not establish success.
+These are possible observations. A direct order may skip the proposal. If [a mentor is recalled](../../../openspec/specs/hero-capabilities/spec.md#scenario-the-mentor-is-recalled) after agreement, review the plan. The recall alone establishes neither a refusal nor an appointment. A report can first arrive after completion. Leave unobserved steps unknown. A countdown reaching zero or a menu closing does not establish success.
 
 ## Before there is an assignment
 

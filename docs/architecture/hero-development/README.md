@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-    E["Campaign event"] --> N["Native progression"]
+    E["Campaign event"] -.->|When a gain is confirmed| N["Native progression"]
     E -->|Known to this hero| M["Personal experience"]
     M --> B["Revised beliefs"]
     M --> R["Social and career history"]
@@ -48,7 +48,7 @@ flowchart TD
 
 ### What survives the event?
 
-- **Practice.** Record that Xun Yu managed a difficult posting. Only a measured native change establishes an attribute or proficiency increase.
+- **Practice.** Record that Xun Yu managed a difficult posting. Use [comparable readings](../capabilities/attributes-and-development.md#what-can-the-officer-use-today) to distinguish gains from recovery.
 - **Learning about others.** Cao Cao may become more confident in Xun Yu after repeated comparable results. If policy, resources or weather changed too, he has weaker grounds for attributing the difference to Xun Yu.
 - **Learning about oneself.** A poorly supported assignment may teach an officer to request supplies or help next time. The officer need not conclude that they lack talent.
 - **Remembering recognition.** An officer can remember who publicly praised their work even when the native game grants no personal relationship change.
@@ -63,7 +63,7 @@ What a hero learns depends on [when the information arrived](../hero-agency/reco
 flowchart TB
     O["Oath and household entry"] --> D["Administrative duty"]
     D --> S["Successful service"]
-    S --> G["Governor appointment"]
+    S -.->|If separately appointed| G["Governor appointment"]
     G --> V["Possible Viceroy appointment"]
     G --> X["Xun Yu experiences recognition"]
     G --> C["Cao Cao observes his choice"]
@@ -90,7 +90,7 @@ An aspiration is a direction a hero values over time. An intention is a particul
 
 ### Cao Cao's choice
 
-An urgent harvest favors an experienced officer. A stable district may give a junior officer the chance to learn under supervision. Cao Cao must also consider whether assigning Xun Yu would leave a recruitment promise unfulfilled. Who could take over that duty, and how current are the reports on each candidate?
+An [urgent harvest](../capabilities/officer-selection.md#which-plans-can-work) can favor an experienced officer. A stable district may give a junior officer the chance to learn under supervision. Cao Cao must also consider whether assigning Xun Yu would leave a recruitment promise unfulfilled. Who could take over that duty, and how current are the reports on each candidate?
 
 ### Xun Yu's choice
 
