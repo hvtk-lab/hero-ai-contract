@@ -30,3 +30,11 @@ Arrows show questions about inputs. Verify them for each activity. Ratings may d
 Compare a candidate with the best available replacement for the work they leave behind. A second holder may preserve access to an agriculture strategy while a unique recruitment opportunity disappears. Check actual activation and eligibility in both positions.
 
 The evaluator can use only known observations. An adviser with incomplete information may recommend an interview or trial assignment. Leave exact weights and selection policy to later design. See [authority and delegation](../../vision/authority-and-delegation.md).
+
+## Phase 0B.3 decisions
+
+[Design scenarios](../../../openspec/specs/hero-capabilities/spec.md) · [Why preserve several readings?](../../engineering/adr/0011-capability-evidence.md)
+
+| Design owner | Decisions | Question |
+|---|---|---|
+| [0B.3.1 · Ability and potential](attributes-and-development.md) | D173–D184 | Did the officer improve or recover? |
