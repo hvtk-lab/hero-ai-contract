@@ -9,7 +9,7 @@ flowchart LR
     A["Attributes and training"] --> R["Native duty rating"]
     P["Task proficiency"] --> R
     E["Gear and condition"] --> R
-    S["Active effects in scope"] --> R
+    S["Active effects in scope"] -.->|May already be included| R
     R -->|Evidence for selection| Q["Candidate assessment"]
     H["History known to the evaluator"] --> Q
     T["Talent and learning opportunities"] --> Q
@@ -38,3 +38,4 @@ The evaluator can use only known observations. An adviser with incomplete inform
 | Design owner | Decisions | Question |
 |---|---|---|
 | [0B.3.1 · Ability and potential](attributes-and-development.md) | D173–D184 | Did the officer improve or recover? |
+| [0B.3.2 · Strategy access and effectiveness](effectiveness-and-modifiers.md) | D185–D196 | Which benefits survive a transfer? |

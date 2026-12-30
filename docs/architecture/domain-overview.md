@@ -31,8 +31,9 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.2.7 · Jurisdiction, authority and command](relationships/README.md#jurisdiction-authority-and-command) | D125–D148 |
 | [0B.2.8 · Institutional continuity, succession and dissolution](relationships/README.md#institutional-continuity-succession-and-dissolution) | D149–D172 |
 | [0B.3.1 · Ability and potential](capabilities/README.md#phase-0b3-decisions) | D173–D184 |
+| [0B.3.2 · Strategy access and effectiveness](capabilities/README.md#phase-0b3-decisions) | D185–D196 |
 
-**Proposed next discussion.** How do several sources affect one task, and what can a displayed rating explain?
+**Proposed next discussion.** How should a ruler compare a veteran with a promising novice for an urgent duty or a long posting?
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 
