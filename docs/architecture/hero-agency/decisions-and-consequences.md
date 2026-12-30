@@ -2,7 +2,7 @@
 
 [Hero agency](README.md) · [Activity lifecycle](../activities/participation-and-lifecycle.md) · [Experience and learning](../hero-development/README.md#learning-from-experience)
 
-An officer may privately decide to help a friend. A promise adds an obligation. A proposal gives another person a choice. An accepted plan may still fail before the game records its outcome.
+An officer may privately decide to help a friend. A private [promise of help](../relationships/commitments-and-obligations.md) can obligate the speaker without requiring a game role. A proposal gives another person a choice. An accepted plan may still fail before the game records its outcome.
 
 ```mermaid
 flowchart TB
@@ -20,7 +20,7 @@ flowchart TB
 
 ## Plans outlive a decision
 
-A promise to send aid can remain active across many turns. Reassess progress, deadlines, competing promises and interruption before committing to new work. Continue, delegate where permitted, renegotiate or break the promise. A broken commitment may matter even if no native task ever began.
+A promise to send aid can remain active across many turns. Reassess progress, deadlines, competing promises and interruption before committing to new work. Continue, delegate where permitted, renegotiate or break the promise. Check [the terms and the attempt](../relationships/commitments-and-obligations.md#did-xun-yu-break-his-promise) before concluding that a missed delivery was a breach. The recipient may blame the sender long before learning what happened.
 
 If two commanders seek the same convoy, recheck availability at dispatch. A proposal can be valid when made and impossible when accepted. Wait for the native result before recording a departure. Keep an unanswered request distinct from refusal. A failed attempt can still teach the sender something.
 

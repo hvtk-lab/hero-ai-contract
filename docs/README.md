@@ -11,7 +11,7 @@ Read the affected repository's `AGENTS.md` first. For shared work, check [OpenSp
 | Resume work | Active change's `tasks.md` → Handoff | Proposal scope, relevant delta and linked research |
 | Investigate native behavior | [Research index](research/native-social/README.md) | Owning bridge report → [research handling](../openspec/README.md#research-in-a-change) |
 | Explore a player experience | [Vision questions](vision/README.md) | [Design references](research/references/README.md) → relevant domain concept |
-| Change the model | [Domain map](architecture/domain-overview.md) | [Existing relationship states](architecture/relationship-domain.md), [proposed roles](architecture/relationships/README.md), [agency](architecture/hero-agency/README.md) or [development](architecture/hero-development/README.md) |
+| Change the model | [Domain map](architecture/domain-overview.md) | [Relationships and institutions](architecture/relationships/README.md), [evidence and reconciliation](architecture/relationship-domain.md), [agency](architecture/hero-agency/README.md) or [development](architecture/hero-development/README.md) |
 | Change a guarantee or wire payload | Applicable spec below → [change workflow](../openspec/README.md#one-change-one-scope-list) | [Contract checks](../AGENTS.md) and [fixtures](../fixtures/v1/) |
 | Debug or review a release | [Tagged feature map](../openspec/feature-map.md) → affected tests | [Runtime boundaries](architecture/system-overview.md) and relevant implementation note |
 | Maintain documentation | [Page criteria](https://github.com/hvtk-lab/.github/blob/main/DOCUMENTATION.md#before-creating-a-permanent-page) | Update the existing owner and verify inbound links |
@@ -23,6 +23,7 @@ Read only the row relevant to your change. Design requirements can precede imple
 | Concern | Contract | Rationale and implementation |
 |---|---|---|
 | Historical state, evidence and personal perspective | [Campaign history design](../openspec/specs/campaign-history/spec.md) | [Foundations](architecture/foundations/README.md) · [Decision record](engineering/adr/0004-campaign-history.md) |
+| Personal attitudes, obligations and bonds | [Personal relationships design](../openspec/specs/personal-relationships/spec.md) | [Relationship map](architecture/relationships/README.md) · [Decision record](engineering/adr/0005-personal-relationships.md) |
 | Decisions, knowledge and time | [Hero Agency design](../openspec/specs/hero-agency/spec.md) | [Pressures](architecture/hero-agency/pressures-and-judgment.md), [recognition](architecture/hero-agency/recognition-and-time.md), [consequences](architecture/hero-agency/decisions-and-consequences.md) |
 | Campaign identity, replay and rewind | [Campaign continuity](../openspec/specs/campaign-continuity/spec.md) | [Sidecar decision](engineering/adr/0001-local-kotlin-sidecar.md) · [Storage and rewind](engineering/technical-designs/0001-campaign-isolation-and-rewind.md) |
 | Knowledge of native relationships | [Native social observations](../openspec/specs/native-social-observations/spec.md) | [Observation decision](engineering/adr/0003-native-relationships.md) · [Snapshot mapping](engineering/technical-designs/0002-native-social-snapshots.md) |

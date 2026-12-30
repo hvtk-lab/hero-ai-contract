@@ -80,13 +80,13 @@ flowchart TB
 | Removal or transfer | End of office and any continuing personal ties | A voluntary transfer, punishment and loss of the city invite different interpretations. |
 | Recommending another officer | Sponsor, approval and destination | Repeated support may develop into mentorship. |
 
-**Same event, different people.** If Guo Jia sought the same office and hears the announcement, he might question the process, respect Xun Yu's record or pursue another post. A colleague who never sought the office need not feel passed over. A distant officer may learn nothing until a later report.
+**Same event, different people.** If Guo Jia sought the same office and hears the announcement, he might [question the process while respecting Xun Yu's record](../relationships/personal-attitudes.md) or pursue another post. A colleague who never sought the office need not feel passed over. A distant officer may learn nothing until a later report.
 
-Record rank, official title, office, Merit, quarterly performance, Influence, Renown, Alignment and political loyalty independently. A superior's formal authority can end on removal while gratitude, distrust, friendship or a personal promise continues. Derive former colleagues from overlapping service. Create individual memories when an interaction matters to the participant.
+Record rank, official title, office, Merit, quarterly performance, Influence, Renown, Alignment and political loyalty independently. A superior's formal authority can end on removal while gratitude, distrust, friendship or a personal promise continues. Overlapping service establishes former colleagues. A shared crisis may become a [turning point](../relationships/personal-bonds.md#friendship-and-rivalry) for only one of them. Check [what survived the separation](../relationships/personal-bonds.md#what-survives-a-rupture) before treating renewed contact as a new friendship.
 
 ## Aspirations and choices
 
-An aspiration is a direction a hero values over time. An intention is a particular step the hero is considering. A commitment adds an obligation to someone else. Distinguish all three from a native assignment.
+An aspiration is a direction a hero values over time. An intention is a particular step the hero is considering. A [promise](../relationships/commitments-and-obligations.md) can bind its maker even when the beneficiary expects nothing. Distinguish all three from a native assignment.
 
 ### Cao Cao's choice
 
