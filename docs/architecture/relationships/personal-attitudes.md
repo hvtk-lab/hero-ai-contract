@@ -14,7 +14,7 @@
 
 | Question | Guo Jia's account |
 |---|---|
-| Capability | He spots weaknesses in a defense. |
+| [Capability](../capabilities/officer-selection.md#what-can-this-evaluator-defend) | He spots weaknesses in a defense. |
 | Character | He usually keeps his word. |
 | Present intention | I think he wants another candidate to win. |
 | Personal attitude | I still like him, though I envy his influence. |
