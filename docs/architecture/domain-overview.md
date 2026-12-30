@@ -10,6 +10,7 @@ This map describes proposed responsibilities. See [system overview](system-overv
 
 | Question | Read |
 |---|---|
+| What survives a rewind, and who knows what happened? | [Domain foundations](foundations/README.md) |
 | What connects the people and organizations? | [Relationships](relationships/README.md) |
 | What can each person do or learn? | [Capabilities](capabilities/README.md) |
 | Who can act, on whose behalf, and what happened? | [Activities](activities/README.md) |

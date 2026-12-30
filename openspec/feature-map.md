@@ -8,6 +8,7 @@ Each row marks either a design guarantee or a code path in Workshop 1.4.1 with c
 
 | Feature | Specification | Status | Evidence |
 |---|---|---|---|
+| World and personal histories | [campaign-history](specs/campaign-history/spec.md) | Design | [Foundations](../docs/architecture/foundations/README.md) |
 | Autonomous decisions | [hero-agency](specs/hero-agency/spec.md) | Design | No delivery claim |
 | Session restore and rewind | [campaign-continuity](specs/campaign-continuity/spec.md) | Tagged | [Source](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt) · [Tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt) |
 | Directed observations | [native-social-observations](specs/native-social-observations/spec.md) | Tagged | [Source](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconciler.kt) · [Tests](https://github.com/hvtk-lab/hero-ai-server/blob/v1.3.0/src/test/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconcilerTest.kt) |
