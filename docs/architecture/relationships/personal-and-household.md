@@ -51,8 +51,8 @@ Suppose Cao Cao grants Xun Yu a title and appoints him Viceroy. Later Xun Yu los
 |---|---|---|
 | Direct kin | Father, mother, child, brother, sister, shared parent | Preserve both perspectives. A child label by itself leaves the parent's specific role unresolved. |
 | Extended kin | Grandparent, descendant, aunt or uncle, niece or nephew, first cousin | Derive from supported family links, including deceased intermediaries. |
-| Marriage-related kin | Step-parent, step-child, parent-in-law, child-in-law | Keep the marriage history. Decide separately how divorce and death affect each derived link. |
-| Historical gentry | One or several memberships, same or different surnames | Preserve the original memberships. Shared gentry plus surname is a proposed eligibility test. |
+| Marriage-related kin | Step-parent, step-child, parent-in-law, child-in-law | Preserve the [historical path](marriage-and-children.md#marriage-episodes) and check continuing recognition after divorce or death. |
+| Historical gentry | One or several memberships, same or different surnames | Preserve original entries. See [eligibility and evidence](family-evidence.md#may-this-action-proceed) for the proposed surname test. |
 | Personal commitment | Sworn sibling, beloved, lover, spouse | Retain the evidence for each role, conflicts and end reasons. A proposal is a separate event. |
 | Household service | Head, retainer, fellow retainer, former retainer | Derive from service in a particular household at the relevant time. Borrowing, mercenary service and succession remain open. |
 | Intent and rivalry | Crush, courtship, competing suitors | A crush belongs to its owner. The [player rival choice](../../../openspec/specs/relationship-milestones/spec.md#requirement-handle-rivals) is one case of [rivalry](personal-bonds.md#friendship-and-rivalry). |

@@ -40,7 +40,7 @@ flowchart TD
     D -->|Proposed game action| C[Check eligibility and authority]
     R --> C
     C -->|Supported and authorized| B[Bridge rechecks and attempts]
-    C -->|Blocked| H[Defer or reconsider]
+    C -->|Blocked, uncertain or unavailable| H[Defer or reconsider]
     B -->|Observe result| N
 ```
 
@@ -48,7 +48,7 @@ flowchart TD
 |---|---|
 | Native observation | The game reports a sworn role for one owner. It leaves the other direction and private trust open. |
 | Simulated relationship | Xun Yu privately promises protection. His obligation can guide him even if there is no corresponding game role. |
-| Effective relationship | A journal uses the viewer's evidence. A hero acts on their own understanding. The game determines native eligibility, even when the hero expects a different answer. |
+| Effective relationship | A journal uses the viewer's evidence. A hero acts on their own understanding. [Family eligibility](relationships/family-evidence.md#may-this-action-proceed) distinguishes ordinary gaps from credible conflicts. The game determines native eligibility. |
 | Pending transition | A requested native change awaits verification. Agreement, dispatch and acknowledgment alone cannot establish the native outcome. |
 
 On [restore](foundations/authority-and-reconciliation.md#a-restore-that-exposes-a-conflict), check reopened commands against evidence at the cutoff. A stale roster cannot undo a pending update. Retain conflicting observations and verify the outcome before any retry. See the [runtime guard](../../openspec/specs/social-simulation/spec.md#requirement-guard-pending-changes) and [restore design](../../openspec/specs/campaign-history/spec.md#requirement-ownership-of-consequences).
