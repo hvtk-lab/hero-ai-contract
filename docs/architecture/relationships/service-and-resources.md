@@ -18,7 +18,7 @@
 
 **D102 · Service episodes.** Separate absence, captivity, incapacity, leave and suspension from resignation, dismissal, expiry, desertion, transfer or death. Record changes of standing, assignment, replacement and dissolution only where supported. A complete roster can bound a departure without identifying its cause. Preserve gaps in coverage. Readmission after a confirmed end begins another episode.
 
-**D103 · Continuing ties.** Reassess leadership, membership, residence, property, unpaid obligations, office, spending authority, personal bonds and confidentiality on their own terms. A former steward can lose access to funds yet retain a claim for wages. A head's death alone cannot transfer personal devotion to a successor. Detailed succession and dissolution rules remain open.
+**D103 · Continuing ties.** Reassess leadership, membership, residence, property, unpaid obligations, office, spending authority, personal bonds and confidentiality on their own terms. A former steward can lose access to funds yet retain a claim for wages. A head's death alone cannot transfer personal devotion to a successor. See [inheritance and handover](inheritance-and-handover.md) and [dissolution](division-and-restoration.md#can-the-old-name-return).
 
 ## What Guo Jia believes
 
