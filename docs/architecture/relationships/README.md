@@ -16,9 +16,20 @@ The [design requirements](../../../openspec/specs/personal-relationships/spec.md
 | [0B.2.2 · Commitments and obligations](commitments-and-obligations.md) | D41–D48 | Did the promised help fail, or was the promise broken? |
 | [0B.2.3 · Personal bonds](personal-bonds.md) | D49–D59 | Can close friends be rivals, and what survives a rupture? |
 
+## Kinship, marriage and lineage
+
+The [family design requirements](../../../openspec/specs/family-relationships/spec.md) follow an adopted heir whose ancestry becomes public years later. [ADR-0006](../../engineering/adr/0006-family-relationships.md) explains why descent, recognition and permission have separate answers.
+
+| Phase | Decisions | Question |
+|---|---|---|
+| [0B.2.4 · Kinship and lineage](kinship-and-lineage.md) | D60–D65 | What did the heir know in 192? |
+| [0B.2.4 · Clans](clans.md) | D66–D68, D75–D78 | Who can speak for a divided clan? |
+| [0B.2.4 · Marriage and children](marriage-and-children.md) | D69–D74 | Which duties survive remarriage? |
+| [0B.2.4 · Family evidence](family-evidence.md) | D79–D84 | When does conflicting evidence block an action? |
+
 ## Evidence and open questions
 
-Kinship, household and institutional policy remain open. These pages distinguish recorded cases from design questions.
+Next consider who belongs to a household and who serves it. Native compatibility, household rules, inheritance and succession remain open.
 
 | Read next | Question |
 |---|---|
@@ -34,7 +45,8 @@ flowchart TB
     B -->|"B's attitude toward A"| A
     A -->|"Heads"| H["Household"]
     B -->|"Serves"| H
-    B -->|"Belongs to"| G["Historical gentry"]
+    B -->|"Listed in"| G["Historical gentry"]
+    B -->|"Recognized member of"| L["Clan"]
     A -->|"Rules"| F["Faction"]
     B -->|"Serves"| F
     B -->|"Holds office in"| D["District"]
@@ -51,7 +63,7 @@ The same officer might recruit a captive, conduct a secret talk or negotiate a t
 | What have they established together? | Agreements, applicable conditions, recognition and native confirmation | Current or former bonds and unresolved claims |
 | Who owes what? | Promises, duties, conditions, performance and each account | A disputed debt or a duty that survives dismissal |
 | How does A regard B? | A's experiences, reports, contextual judgments and perceived ties | A may trust B in battle and compete for the same office |
-| Where do they belong? | Gentry, household and faction memberships separately | Clanmate, fellow retainer or faction colleague |
+| Where do they belong? | Gentry records, clan recognition, household ties and faction membership separately | Clanmate, fellow retainer or faction colleague |
 | Who has authority here? | Rank, title, office, jurisdiction, dates, duty and command | Local authority, administrative peers or temporary command |
 | Who acts for whom? | Sponsor, agent, target, mandate, attempts and outcome | Envoy, recruiter, prospective recruit, rescuer or research contributor |
 | What binds organizations? | Agreement parties, terms, effective dates and evidence | Active alliance, expired truce or disputed breach |
@@ -80,7 +92,7 @@ A title can outlast a duty. A mission can change a target's loyalty without chan
 | 0A.4 · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
 | 0A.5 · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
 | 0A.6 · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
-| 0B · design | Apply the [foundations](../foundations/README.md) to attitudes, commitments and bonds | Kinship and institutional policy, database and wire migration decisions |
+| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship and clans | Household service, succession, database and wire migration decisions |
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |
 
