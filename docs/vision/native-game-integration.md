@@ -53,7 +53,7 @@ hero's history without replaying old payments or relationship changes.
 Treat the game's portrayal and reviewed historical sources as starting
 material. Let the campaign determine whom a hero trusts or betrays.
 Respect the player's native Major Event choices. If a scripted event
-changes a ruler, allegiance or city owner, observe the confirmed outcome
+changes a ruler, faction membership or city owner, observe the confirmed outcome
 and revisit affected plans. Avoid forcing a historical result a second
 time or quietly undoing the event to restore a simulated plan.
 

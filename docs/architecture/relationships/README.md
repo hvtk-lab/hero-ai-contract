@@ -37,9 +37,18 @@ The [design requirements](../../../openspec/specs/clan-organization/spec.md) fol
 | [0B.2.5 · Retainer service](retainer-service.md) | D93–D97 | Whose consent and authority establish service? |
 | [0B.2.5 · Resources and service history](service-and-resources.md) | D98–D104 | Which obligations and beliefs survive a dismissal? |
 
+## Faction membership and allegiance
+
+The [political design requirements](../../../openspec/specs/faction-allegiance/spec.md) follow a disputed departure. [ADR-0008](../../engineering/adr/0008-faction-allegiance.md) explains why service and devotion can diverge.
+
+| Phase | Decisions | Question |
+|---|---|---|
+| [0B.2.6 · Political allegiance](political-allegiance.md) | D105–D117 | Can a loyal governor resist an order? |
+| [0B.2.6 · Political transitions](political-transitions.md) | D118–D124 | Who knew that a departure was permitted? |
+
 ## Evidence and open questions
 
-Next consider faction membership and allegiance. Verify native compatibility at implementation. Detailed command, inheritance and succession remain open.
+Next consider jurisdiction and command in 0B.2.7. Verify native compatibility at implementation. Succession and dissolution remain open.
 
 | Read next | Question |
 |---|---|
@@ -59,14 +68,15 @@ flowchart TB
     B -->|"Listed in"| G["Historical gentry"]
     B -->|"Recognized member of"| L["Another clan"]
     A -->|"Rules"| F["Faction"]
-    B -->|"Serves"| F
+    B -->|"Formally serves"| F
+    B -->|"Privately supports"| X["Political cause"]
     B -->|"Holds office in"| D["District"]
     F -->|"Commissions"| M["Mission"]
     M -->|"Assigned to"| B
     M -->|"Acts on"| T["Target or project"]
 ```
 
-The same officer might recruit a captive, conduct a secret talk or negotiate a treaty. The mission connects people temporarily. Its outcome may change a different relationship, such as the captive's allegiance or a treaty between factions.
+The same officer might recruit a captive, conduct a secret talk or negotiate a treaty. The mission connects people temporarily. Its outcome may change a different relationship, such as the captive's faction membership or a treaty between factions.
 
 | Question | Facts to retain | What a viewer can derive |
 |---|---|---|
@@ -84,7 +94,7 @@ Derive colleague relationships from shared service when queried. A faction of 30
 
 ## Which facts can change independently?
 
-A title can outlast a duty. A mission can change a target's loyalty without changing service. A diplomatic alliance may affect travel without making two officers friends. See [faction service](faction-and-service.md) for governance, internal affairs, diplomacy and command.
+A title can outlast a duty. A mission can change a target's native Loyalty without changing service. A diplomatic alliance may affect travel without making two officers friends. See [faction service](faction-and-service.md) for governance, internal affairs, diplomacy and command.
 
 ## From evidence to a decision
 
@@ -103,7 +113,7 @@ A title can outlast a duty. A mission can change a target's loyalty without chan
 | 0A.4 · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
 | 0A.5 · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
 | 0A.6 · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
-| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship, clans and service | Faction allegiance, command, succession, database and wire migration decisions |
+| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship, clans, service and political allegiance | Command, succession, database and wire migration decisions |
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |
 

@@ -27,10 +27,11 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.2.1–0B.2.3 · Attitudes, obligations and personal bonds](relationships/README.md) | D36–D59 |
 | [0B.2.4 · Kinship, marriage and lineage](relationships/README.md#kinship-marriage-and-lineage) | D60–D84 |
 | [0B.2.5 · Clan organization, households and retainer service](relationships/README.md#clan-organization-households-and-retainer-service) | D85–D104 |
+| [0B.2.6 · Faction membership and allegiance](relationships/README.md#faction-membership-and-allegiance) | D105–D124 |
 
-**Next discussion · 0B.2.6.** How does faction membership relate to allegiance when an officer's clan, ruler and personal commitments pull in different directions? Start with [political service](relationships/service-and-resources.md#obligations-and-control).
+**Next discussion · 0B.2.7.** When a governor joins a campaign under another commander, who can order the governor to move troops, spend supplies or resume civil duties? Start with [jurisdiction and command](relationships/faction-and-service.md#0a3-governance-and-authority).
 
-**Later questions.** Who holds jurisdiction and command (0B.2.7)? What survives succession or dissolution (0B.2.8)? See [faction service and authority](relationships/faction-and-service.md) for examples.
+**Later discussion · 0B.2.8.** What survives succession or dissolution? See [faction service and authority](relationships/faction-and-service.md) for examples.
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 
@@ -65,6 +66,8 @@ flowchart TB
     H --> R["Bonds and directed attitudes"]
     H --> L["Lineage, clans and retainer service"]
     H --> F["Faction service and career"]
+    H --> PC["Political commitments"]
+    PC --> D
     F --> J["Office, jurisdiction and command"]
     J -->|May authorize| A["Activity"]
     K -->|May affect performance| A
@@ -89,7 +92,7 @@ Use stable identities and time bounds for people, clans, households, lineages, f
 
 A shared bond can mean different things to its participants. Guo Jia may see Xun Yu as a [friend and rival](relationships/personal-bonds.md), [trust his military advice](relationships/personal-attitudes.md) and believe Xun Yu [broke a promise](relationships/commitments-and-obligations.md). Guo Jia acts on the account he has, even when it is wrong. [Reconcile native evidence](relationship-domain.md) separately for an action or a viewer's account.
 
-Personal trust, political loyalty, title, rank, appointment and temporary command may all change independently. An officer can lose authority and still owe a favor.
+Personal trust, [allegiance](relationships/political-allegiance.md), native Loyalty, membership, title, rank, appointment and temporary command may all change independently. An officer can lose authority and still owe a favor.
 
 [Agency](hero-agency/README.md) connects the other four subjects. An outcome can change the world before a hero hears of it. A later warning can change their intentions without changing the original event. Separate what the hero could notice, what they understood and what they could still do.
 
