@@ -22,6 +22,7 @@ Read only the row relevant to your change. Design requirements can precede imple
 
 | Concern | Contract | Rationale and implementation |
 |---|---|---|
+| Historical state, evidence and personal perspective | [Campaign history design](../openspec/specs/campaign-history/spec.md) | [Foundations](architecture/foundations/README.md) · [Decision record](engineering/adr/0004-campaign-history.md) |
 | Decisions, knowledge and time | [Hero Agency design](../openspec/specs/hero-agency/spec.md) | [Pressures](architecture/hero-agency/pressures-and-judgment.md), [recognition](architecture/hero-agency/recognition-and-time.md), [consequences](architecture/hero-agency/decisions-and-consequences.md) |
 | Campaign identity, replay and rewind | [Campaign continuity](../openspec/specs/campaign-continuity/spec.md) | [Sidecar decision](engineering/adr/0001-local-kotlin-sidecar.md) · [Storage and rewind](engineering/technical-designs/0001-campaign-isolation-and-rewind.md) |
 | Knowledge of native relationships | [Native social observations](../openspec/specs/native-social-observations/spec.md) | [Observation decision](engineering/adr/0003-native-relationships.md) · [Snapshot mapping](engineering/technical-designs/0002-native-social-snapshots.md) |
