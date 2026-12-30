@@ -46,9 +46,19 @@ The [political design requirements](../../../openspec/specs/faction-allegiance/s
 | [0B.2.6 · Political allegiance](political-allegiance.md) | D105–D117 | Can a loyal governor resist an order? |
 | [0B.2.6 · Political transitions](political-transitions.md) | D118–D124 | Who knew that a departure was permitted? |
 
+## Jurisdiction, authority and command
+
+The [design requirements](../../../openspec/specs/jurisdiction-and-command/spec.md) follow a governor's powers during an expedition. [ADR-0009](../../engineering/adr/0009-jurisdiction-and-command.md) explains why each decision needs its own authority check.
+
+| Phase | Decisions | Question |
+|---|---|---|
+| [0B.2.7 · Jurisdiction and delegation](jurisdiction-and-delegation.md) | D125–D137 | Who can move grain or appoint a governor? |
+| [0B.2.7 · Orders and accountability](orders-and-accountability.md) | D138–D143 | What reached the officer and who bears responsibility? |
+| [0B.2.7 · Command and handover](command-and-handover.md) | D144–D148 | Who governs during a campaign and what survives a recall? |
+
 ## Evidence and open questions
 
-Next consider jurisdiction and command in 0B.2.7. Verify native compatibility at implementation. Succession and dissolution remain open.
+Next consider institutional continuity, succession and dissolution in 0B.2.8. Verify native compatibility at implementation.
 
 | Read next | Question |
 |---|---|
@@ -85,7 +95,7 @@ The same officer might recruit a captive, conduct a secret talk or negotiate a t
 | Who owes what? | Promises, duties, conditions, performance and each account | A disputed debt or a duty that survives dismissal |
 | How does A regard B? | A's experiences, reports, contextual judgments and perceived ties | A may trust B in battle and compete for the same office |
 | Where do they belong? | Gentry records, clan recognition, household ties and faction membership separately | Clanmate, fellow retainer or faction colleague |
-| Who has authority here? | Rank, title, office, jurisdiction, dates, duty and command | Local authority, administrative peers or temporary command |
+| Who has authority here? | Office, dated jurisdiction, action, mandate, restrictions and command | Local authority, administrative peers or temporary command |
 | Who acts for whom? | Sponsor, agent, target, mandate, attempts and outcome | Envoy, recruiter, prospective recruit, rescuer or research contributor |
 | What binds organizations? | Agreement parties, terms, effective dates and evidence | Active alliance, expired truce or disputed breach |
 | What happened together? | Participation, location, date and historical context | Former colleagues, shared battles or repeated encounters |
@@ -113,7 +123,7 @@ A title can outlast a duty. A mission can change a target's native Loyalty witho
 | 0A.4 · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
 | 0A.5 · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
 | 0A.6 · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
-| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship, clans, service and political allegiance | Command, succession, database and wire migration decisions |
+| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship, clans, service, allegiance and command | Succession, database and wire migration decisions |
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |
 

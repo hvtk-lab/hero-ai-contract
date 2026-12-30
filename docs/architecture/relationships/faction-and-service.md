@@ -4,7 +4,7 @@
 
 **Phases 0A.3–0A.6.** A ruler can authorize a mission, an officer can carry it out, and a faction can receive the benefit. Keep all three identities even when the same hero fills several roles.
 
-See [activity participation](../activities/participation-and-lifecycle.md) for authority at each step and [effectiveness](../capabilities/effectiveness-and-modifiers.md) for the scope of a strategy.
+For the design, see [jurisdiction and delegation](jurisdiction-and-delegation.md) and [how orders reach officers](orders-and-accountability.md). See [activity participation](../activities/participation-and-lifecycle.md) for authority at each step and [effectiveness](../capabilities/effectiveness-and-modifiers.md) for the scope of a strategy.
 
 **Evidence boundary.** The installed game files under `ThreeKingdom_Data/StreamingAssets` provide the vocabulary. `Language/English.json` describes interactions. The catalogues under `Json` identify titles and technologies. These sources leave authority checks, storage, side effects and timing open. The diagrams describe questions for the investigation.
 
@@ -175,11 +175,14 @@ flowchart TB
     C --> D
     D --> E["Complete, fail or cancel"]
     E --> F["Returning"]
-    F --> A
-    E --> A
+    F --> G{Available for this duty?}
+    E --> G
+    G -->|Yes| A
+    G -->|No| I[Defer or reassign]
+    G -->|Unclear| H[Check current role and commitments]
 ```
 
-This example allows local work to skip travel. Check actual phases for each duty. Game text indicates that a scheme can block visits and that the final operation can continue after the timer reaches zero. Keep home city, assigned city, actual location, destination and visit availability separate. Confirm whether capture, recall or reassignment interrupts the task.
+Check [acting terms and resumption](command-and-handover.md#who-can-resume-civil-work) independently. This example allows local work to skip travel. Check actual phases for each duty. Game text indicates that a scheme can block visits and that the final operation can continue after the timer reaches zero. Keep home city, assigned city, actual location, destination and visit availability separate. Confirm whether capture, recall or reassignment interrupts the task.
 
 ### Cases that connect the systems
 
@@ -196,10 +199,10 @@ This example allows local work to skip travel. Check actual phases for each duty
 | A prisoner is executed | Death, custody, surviving relatives and witness evidence | Knowledge of the order or a universal vengeance response |
 | An earlier save is restored | Which attempts, terms, memberships and commands existed then | Any outcome recorded solely on the discarded timeline |
 
-## What should influence Phase 0B?
+## Applying the evidence
 
-Agree now on representing people, organizations, territories, appointments, temporary assignments and dated outcomes independently. Preserve the difference between a principal and someone acting on its behalf. Distinguish a shared agreement from either party's directional standing.
+[Phase 0B.2.7](README.md#jurisdiction-authority-and-command) treats people, organizations, territories, appointments, temporary assignments and dated outcomes independently. Preserve the difference between a principal and someone acting on its behalf. Distinguish a shared agreement from either party's directional standing.
 
 Before using a new observation, compare the next tick, same-save reload and rewind against a fresh load of the earlier checkpoint. Check for stale missions, duplicate rewards and duties that leave officers unavailable.
 
-Leave exact reporting lines, office compatibility, diplomatic modifiers, recruitment probability, AI strategy and behavioral effects for later evidence and design. The [delegation vision](../../vision/authority-and-delegation.md) and [governance vision](../../vision/faction-and-governance.md) describe why these questions matter.
+Verify exact native reporting lines and office compatibility during implementation. Diplomatic modifiers, recruitment probability, AI strategy and behavioral effects remain open. The [delegation vision](../../vision/authority-and-delegation.md) and [governance vision](../../vision/faction-and-governance.md) describe why these questions matter.
