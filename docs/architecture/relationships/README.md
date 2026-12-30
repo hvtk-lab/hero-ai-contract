@@ -27,13 +27,23 @@ The [family design requirements](../../../openspec/specs/family-relationships/sp
 | [0B.2.4 · Marriage and children](marriage-and-children.md) | D69–D74 | Which duties survive remarriage? |
 | [0B.2.4 · Family evidence](family-evidence.md) | D79–D84 | When does conflicting evidence block an action? |
 
+## Clan organization, households and retainer service
+
+The [design requirements](../../../openspec/specs/clan-organization/spec.md) follow an officer across changes of service. [ADR-0007](../../engineering/adr/0007-clan-organization.md) explains how separate families share one institutional model.
+
+| Phase | Decisions | Question |
+|---|---|---|
+| [0B.2.5 · Clan organization](clans.md#how-a-family-organizes-its-households) | D85–D92 | How can patronage outlast a governor? |
+| [0B.2.5 · Retainer service](retainer-service.md) | D93–D97 | Whose consent and authority establish service? |
+| [0B.2.5 · Resources and service history](service-and-resources.md) | D98–D104 | Which obligations and beliefs survive a dismissal? |
+
 ## Evidence and open questions
 
-Next consider who belongs to a household and who serves it. Native compatibility, household rules, inheritance and succession remain open.
+Next consider faction membership and allegiance. Verify native compatibility at implementation. Detailed command, inheritance and succession remain open.
 
 | Read next | Question |
 |---|---|
-| [Personal bonds and households](personal-and-household.md) | What changes when Cao Cao invites his sworn brother Xun Yu into his household? |
+| [Personal bonds and households](personal-and-household.md) | What establishes Xun Yu’s service or Zheng Hun’s standing after an oath? |
 | [Faction service and authority](faction-and-service.md) | Who grants titles, assigns work and orders missions? What survives a transfer? |
 
 ## One campaign, several kinds of facts
@@ -43,10 +53,11 @@ flowchart TB
     A["Hero A"] <-->|"Shared bond with two perspectives"| B["Hero B"]
     A -->|"A's attitude toward B"| B
     B -->|"B's attitude toward A"| A
-    A -->|"Heads"| H["Household"]
+    A -->|"Heads"| H["Organized family"]
+    H -->|"Administers"| P["Household"]
     B -->|"Serves"| H
     B -->|"Listed in"| G["Historical gentry"]
-    B -->|"Recognized member of"| L["Clan"]
+    B -->|"Recognized member of"| L["Another clan"]
     A -->|"Rules"| F["Faction"]
     B -->|"Serves"| F
     B -->|"Holds office in"| D["District"]
@@ -92,7 +103,7 @@ A title can outlast a duty. A mission can change a target's loyalty without chan
 | 0A.4 · internal affairs | Identify who orders, performs and benefits from domestic work, recruitment and research | Efficiency and recruitment formulas |
 | 0A.5 · external affairs | Distinguish diplomacy and the three schemes, including who knows the sponsor | Negotiation AI, rumors and retaliation |
 | 0A.6 · military and transitions | Map command, captivity, availability, service changes and rewind | Autonomous strategy and battlefield behavior |
-| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship and clans | Household service, succession, database and wire migration decisions |
+| 0B · design | Apply the [foundations](../foundations/README.md) to personal relationships, kinship, clans and service | Faction allegiance, command, succession, database and wire migration decisions |
 | 0C and 0D | Verify observation resolution, persistence, viewer-specific lookup and wire compatibility | Automatic cleanup |
 | Kinship and repair | Validate eligibility first, then test existing saves against independent evidence | Unverified native writes |
 

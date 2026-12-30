@@ -15,7 +15,7 @@ The diagram illustrates coexistence. The optional invitation applies when servic
 ```mermaid
 flowchart TB
     C["Cao Cao"] <-->|"Sworn brothers"| X["Xun Yu"]
-    C -->|"Head"| H["Cao Cao's household"]
+    C -->|"Head"| H["Cao Cao’s organized family"]
     X -->|"Retainer"| H
     C -->|"Member"| CG["Cao gentry"]
     X -->|"Member"| XG["Xun gentry"]
@@ -45,6 +45,22 @@ Suppose Cao Cao grants Xun Yu a title and appoints him Viceroy. Later Xun Yu los
 | Xun Yu is sent away on a mission | Station, current location and availability | Dismissal from the household or loss of title |
 | A household head dies | Succession, service and historical kinship | Automatic transfer of personal commitments to the successor |
 
+## When a clan head appears on the roster
+
+**Recorded** in [K19, build 27142855](https://github.com/hvtk-lab/game-bridge/blob/e39a6f1f4a77d89624e727a944e4a75e668261d6/docs/native/investigations/phase-0a-relationship-and-kinship/phase-0a-1-household-and-kinship-findings.md#L252), the Zheng clan of Xingyang identified Zheng Hun as head. He refused Cao Cao's direct invitation. The later Sworn menu still showed Best Friend (4) and the Zheng clan. Reassign then listed him at Xuchang and his profile showed a sworn connection. The route and order of changes remain unknown.
+
+```mermaid
+flowchart LR
+    A[Original Family Details] --> B[Zheng Hun was head]
+    R[Later Reassign roster] --> S[Service confirmed]
+    P[Later profile] --> O[Sworn connection confirmed]
+    P --> L[Zheng label absent]
+    B --> Q[Current head and membership unresolved]
+    L --> Q
+```
+
+The later profile also changed from Magistrate to Regular and loyalty from 95 to 180. It cannot explain the cause or establish removal, succession or annexation. Apply [D95–D96](retainer-service.md#from-an-approach-to-established-service) and [D101–D103](service-and-resources.md). For implementation, compare the original family and appointment records independently.
+
 ## What the viewer's labels mean
 
 | Dimension | Examples | Interpretation |
@@ -54,7 +70,7 @@ Suppose Cao Cao grants Xun Yu a title and appoints him Viceroy. Later Xun Yu los
 | Marriage-related kin | Step-parent, step-child, parent-in-law, child-in-law | Preserve the [historical path](marriage-and-children.md#marriage-episodes) and check continuing recognition after divorce or death. |
 | Historical gentry | One or several memberships, same or different surnames | Preserve original entries. See [eligibility and evidence](family-evidence.md#may-this-action-proceed) for the proposed surname test. |
 | Personal commitment | Sworn sibling, beloved, lover, spouse | Retain the evidence for each role, conflicts and end reasons. A proposal is a separate event. |
-| Household service | Head, retainer, fellow retainer, former retainer | Derive from service in a particular household at the relevant time. Borrowing, mercenary service and succession remain open. |
+| Household service | Head, retainer, fellow retainer, former retainer | Derive from service in a particular household at the relevant time. See [temporary service](service-and-resources.md#obligations-and-control). Native compatibility and succession remain open. |
 | Intent and rivalry | Crush, courtship, competing suitors | A crush belongs to its owner. The [player rival choice](../../../openspec/specs/relationship-milestones/spec.md#requirement-handle-rivals) is one case of [rivalry](personal-bonds.md#friendship-and-rivalry). |
 | Experience | Historical affinity, shared battles, co-residence, travel and former service | These may explain an interaction. They do not prove friendship. |
 
@@ -86,4 +102,4 @@ The hostile branch can take precedence. The table does not describe NPC-only out
 - **Repair** should preserve existing marriages. Conflicting roles, a stale stage or a high tier alone cannot justify creating or revoking a bond. Effective metrics can change when native storage changes.
 - **Simulation** should account for salary, housing and family standing only after checking which effects the game already applies.
 
-Family labels alone cannot identify typed kinship. Generated and custom heroes may lack scenario records. Open questions include the inverse sequence of retainer then oath, whether a retainer can remain in a different faction, and which facts survive dismissal, death, succession and reload. See [career and social development](../hero-development/README.md#career-and-relationships) for possible consequences.
+Family labels alone cannot identify typed kinship. Generated and custom heroes may lack scenario records. Open native questions include the inverse sequence of retainer then oath, whether a retainer can remain in a different faction, and which facts survive dismissal, death, succession and reload. See [career and social development](../hero-development/README.md#career-and-relationships) for possible consequences.

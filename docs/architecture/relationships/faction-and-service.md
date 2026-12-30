@@ -61,7 +61,7 @@ Trace who granted or revoked the title, who held it before and after, and which 
 
 ### Loyalty, rewards and punishment
 
-Separate faction membership, political loyalty, household service and personal approval. Identify whether the loyalty value belongs to the officer's relationship with a ruler, faction or office. Record the issuer, recipient, equipment or merit changes, and any measured effect of rewards, sanctions or unpaid salaries. Gratitude, resentment, patronage and rivalry remain hypotheses for later simulation.
+Separate faction membership, political loyalty, household service and personal approval. Identify whether the loyalty value belongs to the officer's relationship with a ruler, faction or office. Record the issuer, recipient, equipment or merit changes, and any measured effect of rewards, sanctions or unpaid salaries. A score change alone cannot establish gratitude, resentment, [patronage](clans.md#how-influence-reaches-another-generation) or rivalry.
 
 ## 0A.4 Internal affairs
 
@@ -105,7 +105,7 @@ flowchart TB
 | Repeat attempt | One mission can contain several attempts. Preserve the result of each without duplicating a hire. |
 | Competing offers | Record the sponsor of each offer and the actual destination. A failed attempt need not be a personal rejection. |
 | Returning officer | Keep earlier service dates and departure history distinct from the new appointment |
-| Household invitation | Record the receiving household. Confirm any faction change independently. |
+| Household invitation | Record the receiving family and scope. [One action can change service and faction](service-and-resources.md#obligations-and-control). Confirm each result independently. |
 
 Questions for 0A.4 include who can initiate recruitment, how willingness differs from loyalty, whether a recommendation has a distinct sponsor, and whether success changes gratitude toward the recruiter, ruler or neither. Check which of these are observable before proposing any scoring formula.
 
