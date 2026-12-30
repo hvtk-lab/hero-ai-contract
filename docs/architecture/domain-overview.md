@@ -32,8 +32,9 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.2.8 · Institutional continuity, succession and dissolution](relationships/README.md#institutional-continuity-succession-and-dissolution) | D149–D172 |
 | [0B.3.1 · Ability and potential](capabilities/README.md#phase-0b3-decisions) | D173–D184 |
 | [0B.3.2 · Strategy access and effectiveness](capabilities/README.md#phase-0b3-decisions) | D185–D196 |
+| [0B.3.3 · Officer assessment and selection](capabilities/README.md#phase-0b3-decisions) | D197–D212 |
 
-**Proposed next discussion.** How should a ruler compare a veteran with a promising novice for an urgent duty or a long posting?
+**Proposed next discussion.** For Phase 0B.4, which activity transitions need independent confirmation between a recommendation, an order and completed work?
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 
