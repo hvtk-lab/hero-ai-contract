@@ -28,10 +28,9 @@ These ranges record accepted design decisions. Each topic index links the pages 
 | [0B.2.4 · Kinship, marriage and lineage](relationships/README.md#kinship-marriage-and-lineage) | D60–D84 |
 | [0B.2.5 · Clan organization, households and retainer service](relationships/README.md#clan-organization-households-and-retainer-service) | D85–D104 |
 | [0B.2.6 · Faction membership and allegiance](relationships/README.md#faction-membership-and-allegiance) | D105–D124 |
+| [0B.2.7 · Jurisdiction, authority and command](relationships/README.md#jurisdiction-authority-and-command) | D125–D148 |
 
-**Next discussion · 0B.2.7.** When a governor joins a campaign under another commander, who can order the governor to move troops, spend supplies or resume civil duties? Start with [jurisdiction and command](relationships/faction-and-service.md#0a3-governance-and-authority).
-
-**Later discussion · 0B.2.8.** What survives succession or dissolution? See [faction service and authority](relationships/faction-and-service.md) for examples.
+**Next discussion · 0B.2.8.** When a ruler dies and two heirs claim the realm, which institutions continue, which powers and obligations survive, and what changes if the faction splits or dissolves? Start with [identity and continuity](foundations/identity-and-continuity.md) and [handover](relationships/command-and-handover.md).
 
 Follow the [design review](../../openspec/README.md#review-a-design-change) before changing the index. Check the current handoff for any work still in progress.
 
@@ -69,7 +68,9 @@ flowchart TB
     H --> PC["Political commitments"]
     PC --> D
     F --> J["Office, jurisdiction and command"]
-    J -->|May authorize| A["Activity"]
+    J --> U["Authority for this action"]
+    B["Grants, policies and restrictions"] --> U
+    U -->|May authorize| A["Activity"]
     K -->|May affect performance| A
     W["Resources and availability"] -->|Constrain| A
     A --> E["Observed events and outcomes"]
@@ -82,8 +83,7 @@ flowchart TB
     R --> P
     P --> D
     D --> Y["Hero weighs options now"]
-    M -->|Recognized situation| Y
-    J -->|Current mandate| Y
+    M -->|Recognized situation and perceived mandate| Y
     Y -->|Propose or attempt| A
     Y -->|Defer or reconsider| D
 ```

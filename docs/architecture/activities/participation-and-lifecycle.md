@@ -16,7 +16,7 @@ flowchart LR
     W --> I
     I -->|Resumed| W
     I -->|Cancelled| C["Ended early"]
-    R --> U["Returning or available"]
+    R --> U["Check return and availability separately"]
     C --> U
 ```
 
@@ -42,12 +42,12 @@ These paths are optional. A promise can outlive a failed proposal. Keep the init
 | Moment | Question |
 |---|---|
 | Proposal | Who asked and who can approve? Is this personal work or faction business? |
-| Dispatch | Who currently holds the mandate? Which territory, budget, officer and duration does it cover? |
+| Dispatch | Who currently holds the [mandate](../relationships/jurisdiction-and-delegation.md)? Which territory, budget, officer and duration does it cover? |
 | Execution | Is the executor still available? Has capture, injury or reassignment changed the situation? |
 | Settlement | Which parties actually paid, benefited or received recognition? |
-| Return | Has the officer resumed ordinary service or become available for a different duty? |
+| Return | Which [acting powers](../relationships/command-and-handover.md#who-can-resume-civil-work) remain, which tasks resumed and is the officer available? |
 
-A district can contain a city without giving its Viceroy every city permission. Verify each action independently. A player opening a district screen establishes no NPC mandate. If a mandate expires between planning and dispatch, recheck authority and native eligibility. Avoid sending an action on the strength of an old plan.
+A district can contain a city without giving its Viceroy every city permission. Verify each action independently. A player opening a district screen establishes no NPC mandate. If a mandate expires between planning and dispatch, recheck authority and native eligibility. A [delayed revocation](../relationships/command-and-handover.md#when-the-revocation-arrives-late) can leave an officer sincerely mistaken. Keep that belief separate from the authority required for automated dispatch.
 
 Track station, present location, destination, task and availability separately. An officer can continue to hold civil office while away. A new Governor need not inherit a predecessor's personal promises. Preserve assignment history even if the office changes mid-task.
 
