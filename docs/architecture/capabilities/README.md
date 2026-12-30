@@ -14,7 +14,8 @@ flowchart LR
     H["History known to the evaluator"] --> Q
     T["Talent and learning opportunities"] --> Q
     Q --> D["Proposed assignment"]
-    D -->|If accepted| O["Observed work and outcome"]
+    D -->|Recheck before acting| V["Authority and availability"]
+    V -->|If carried out| O["Observed work and outcome"]
 ```
 
 Arrows show questions about inputs. Verify them for each activity. Ratings may describe different units, contexts or times.
@@ -29,7 +30,7 @@ Arrows show questions about inputs. Verify them for each activity. Ratings may d
 
 Compare a candidate with the best available replacement for the work they leave behind. A second holder may preserve access to an agriculture strategy while a unique recruitment opportunity disappears. Check actual activation and eligibility in both positions.
 
-The evaluator can use only known observations. An adviser with incomplete information may recommend an interview or trial assignment. Leave exact weights and selection policy to later design. See [authority and delegation](../../vision/authority-and-delegation.md).
+The evaluator can use only known observations. An adviser with incomplete information may recommend an interview or trial assignment. See [officer selection](officer-selection.md) for the trade-offs. Exact weights and scheduling remain open. See [authority and delegation](../../vision/authority-and-delegation.md).
 
 ## Phase 0B.3 decisions
 
@@ -39,3 +40,4 @@ The evaluator can use only known observations. An adviser with incomplete inform
 |---|---|---|
 | [0B.3.1 · Ability and potential](attributes-and-development.md) | D173–D184 | Did the officer improve or recover? |
 | [0B.3.2 · Strategy access and effectiveness](effectiveness-and-modifiers.md) | D185–D196 | Which benefits survive a transfer? |
+| [0B.3.3 · Officer assessment and selection](officer-selection.md) | D197–D212 | Who should take the posting? |
