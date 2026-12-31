@@ -28,9 +28,16 @@
 - [x] Run `.\gradlew.bat test` (JDK 21) and `git diff --check`.
 
 ## 7. Bridge Verification & Release Evidence (`game-bridge`)
-- [x] Run `dotnet test tests/Hvtk.Bridge.Tests/Hvtk.Bridge.Tests.csproj` (260 passed) and build `Hvtk.Bridge.Plugin`, `Hvtk.Sidecar.Host`, `Hvtk.Social.UI` against `$env:HVTK_GAME_ROOT` (0 warnings, 0 errors).
-- [ ] Nero Nguyen verifies Guandu (`S10102`) T0–T7 on an isolated Steam save and records build, pair IDs, results, and limits on `#68`.
+- [x] Run `dotnet test tests/Hvtk.Bridge.Tests/Hvtk.Bridge.Tests.csproj` (272 passed) and build `Hvtk.Bridge.Plugin`, `Hvtk.Sidecar.Host`, `Hvtk.Social.UI` against `$env:HVTK_GAME_ROOT` (0 warnings, 0 errors).
+- [ ] Nero Nguyen verifies Guandu (`S10102`) T0–T7 on an isolated Steam save plus F6 `RelationLevels` downgrade save/reload persistence (Profile → Connection without duplicate cards) and records build, pair IDs, results, and limits on `#68`.
+
+## 8. Review Fixes (`HVTK-Issue-68-Review-and-Fixes.md`)
+- [x] **F1 + F2 (`D1 = A`):** Added `NativeScenarioProfileSnapshot`, `DayTickEvent.scenarioProfile`, golden fixture, Bridge catalogue SHA-256 hashing + runtime Cao anchor capture (including deceased `WJ10816`/`WJ10819`), Server anchor recording under `SCENARIO`, and strict verifier requiring profile ID, audited hashes, and loaded anchors.
+- [x] **F4:** Passed in-batch `latestRosterJson` directly into `handlePlayerDecision` with same-batch vs. split-batch, reversed-order, and duplicate-reply tests.
+- [x] **F3:** Extracted shared `FamilyKinshipResolver.PreparedFamilyGraph`, removed duplicated `computeCleanGraph` from `ProposalEligibility`, and cached unordered pair verdicts per snapshot.
+- [x] **F6 (`D2 = B`, `D3 = A`):** Added `RevokeRelationCommand` + golden fixture, Bridge `SpecialRelationsNormalizer` kinship priority + `ClearSworn`/`ClearNonSpouseRomance`/`SetRelationLevels` + `CommandExecutor` guard, and Server `REVOKED_KINSHIP` + NPC-only `KinshipBondReconciler` (player and `SPOUSE` untouched).
+- [ ] **F5 (Deferred P3):** Pin genealogy catalogue version in Room before introducing any breaking `v2` curated family edit.
 
 ## Handoff
-- Branches: `feat/68-proposal-eligibility` in `hero-ai-contract` (`d78436f`) and `hero-ai-server` (`063e143`, `23fe092`, `f733edd`, `1cb423a`, `2047eaf`); `game-bridge` unchanged on `main` (`fdd11bd`).
-- Next action: User reviews commits, runs Guandu (`S10102`) T0–T7 QA on Steam, and authorizes push + Contract `v3.2.0` release/pin.
+- Branches: `feat/68-proposal-eligibility` in `hero-ai-contract` (`5909c9f`), `game-bridge` (`d69f663`, `404778b`), and `hero-ai-server` (`063e143`..`6b55d69`).
+- Next action: User reviews commits, pushes branches, publishes/pins Contract `v3.2.0`, and runs Guandu (`S10102`) T0–T7 + F6 `RelationLevels` Steam QA (**Nero Nguyen**).
