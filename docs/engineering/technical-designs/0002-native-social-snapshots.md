@@ -33,6 +33,23 @@ Use the atomic player observation when available. The compatibility field `nativ
 
 An empty `specialRelations` map reports no roles from that source for this owner at capture time. The server evaluates persisted rows separately. For example, a pending bond command can protect a pair from replacement while the bridge awaits confirmation. Check command state before interpreting a difference as a bond ending.
 
+## Directed family evidence in development
+
+[Issue #65](https://github.com/hvtk-lab/hero-ai-contract/issues/65) adds two optional fields to `nativeSocial`. The released mapping above still applies to older messages. [The replay](../../../fixtures/v1/family-replay.json) exercises the new fields.
+
+| Field | Evidence |
+|---|---|
+| `scenarioFamily` | The scenario definition associated with this owner, when available. |
+| `liveFamily` | Directly readable fields on the current hero record. |
+
+For either source, `fathers`, `mothers` and `children` hold target ID sets. A sibling map describes each target as `BROTHER`, `SISTER` or `SIBLING` when specificity is unknown. Keep actual unmapped role codes in `unknownRoleCodes`, including zero. Sworn membership, dictionary scores and player stages supply none of these fields.
+
+Read each slot independently. Missing or null leaves it unavailable. An empty collection reports a successful read with no entries. A child can list a father even when that father's row is absent. An owner omitted from the roster makes no observation. Keep legacy roles on their existing path without assigning a new source.
+
+Server schema 10 retains changes per campaign and owner, with separate scenario and live snapshots. The tick dates the observation. On day 101 of the replay the child loses the live father read. The day 100 report remains in history even after day 102 reports an empty slot. Neither gap settles parentage. The session transaction excludes observations after a rewind cutoff.
+
+Upgrade readers before enabling capture. Room adds an empty table without converting old roles. For rollback restore a closed pre-upgrade database backup with the previous components. Rebuild Kotlin consumers and verify the fixture bundle against the selected component versions.
+
 ## Consumers and compatibility
 
 | Path | Effect and limits |

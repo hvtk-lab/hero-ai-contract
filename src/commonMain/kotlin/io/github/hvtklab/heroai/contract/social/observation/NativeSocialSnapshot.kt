@@ -11,8 +11,12 @@ data class NativeSocialSnapshot(
     val outgoingLevels: Map<HeroId, NativeRelationLevel>? = null,
     /** One normalized role per partner, independent of the directional level. */
     val specialRelations: Map<HeroId, SpecialRelationType>? = null,
+    val scenarioFamily: NativeFamilySnapshot? = null,
+    val liveFamily: NativeFamilySnapshot? = null,
 ) {
     internal fun validateOwner(owner: HeroId) {
+        scenarioFamily?.validateOwner(owner)
+        liveFamily?.validateOwner(owner)
         require(outgoingLevels?.containsKey(owner) != true) { "self level" }
         require(specialRelations?.containsKey(owner) != true) { "self special relation" }
     }
