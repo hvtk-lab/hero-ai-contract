@@ -1363,6 +1363,20 @@ public final class io/github/hvtklab/heroai/contract/social/model/BondType$Compa
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource : java/lang/Enum {
+	public static final field CURATED_HISTORICAL Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource$Companion;
+	public static final field LIVE Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static final field SCENARIO Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/hvtklab/heroai/contract/social/model/HeroPair {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/HeroPair$Companion;
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
