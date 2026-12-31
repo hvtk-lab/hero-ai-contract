@@ -68,17 +68,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
         run: |
+          keep_versions=("${VERSION}")
+          if [[ -f release/live-versions.txt ]]; then
+            while IFS= read -r line || [[ -n "$line" ]]; do
+              line="${line%%#*}"
+              line="${line#"${line%%[![:space:]]*}"}"
+              line="${line%"${line##*[![:space:]]}"}"
+              [[ -z "$line" ]] && continue
+              keep_versions+=("$line")
+            done < release/live-versions.txt
+          fi
+          echo "Protected Maven package versions: ${keep_versions[*]}"
+
           packages=(
             "io.github.hvtklab.heroai.contract"
             "io.github.hvtklab.heroai.contract-jvm"
             "io.github.hvtklab.heroai.contract-wasm-js"
           )
           for pkg in "${packages[@]}"; do
-            echo "Checking older versions of ${pkg} (keeping ${VERSION})..."
+            echo "Checking older versions of ${pkg}..."
             versions=$(gh api --paginate "/orgs/${OWNER}/packages/maven/${pkg}/versions" \
-              --jq ".[] | select(.name != \"${VERSION}\") | \"\(.id) \(.name)\"")
+              --jq '.[] | "\(.id) \(.name)"')
             while read -r id name; do
               [[ -z "$id" ]] && continue
+              keep=false
+              for protected in "${keep_versions[@]}"; do
+                if [[ "$name" == "$protected" ]]; then
+                  keep=true
+                  break
+                fi
+              done
+              if [[ "$keep" == "true" ]]; then
+                echo "Keeping ${pkg} version ${name} (id=${id})"
+                continue
+              fi
               echo "Deleting ${pkg} version ${name} (id=${id})"
               gh api -X DELETE "/orgs/${OWNER}/packages/maven/${pkg}/versions/${id}"
             done <<< "$versions"

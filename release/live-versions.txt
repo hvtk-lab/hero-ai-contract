@@ -1,0 +1,4 @@
+# Contract versions pinned by live public Bridge/Server releases.
+# Kept by .github/workflows/publish.yml when pruning older GitHub Packages versions.
+# One version per line (without leading 'v'); update when cutting a new suite release.
+2.2.0
