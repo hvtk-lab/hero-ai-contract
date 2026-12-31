@@ -32,3 +32,14 @@ When a confirmed block or pair-relevant conflict affects an open offer, the serv
 #### Scenario: Love-rival outcome guarded on prohibited suitor and crush
 - **WHEN** a player responds to a pending love-rival choice after the suitor and crush have a confirmed or pair-relevant disputed prohibited path
 - **THEN** no branch grants points, records success, or forms a suitor-crush bond
+
+### Requirement: Reconcile legacy NPC kinship bonds without revoking player or spouse bonds
+Normalization SHALL resolve single unambiguous native blood roles ahead of `SPOUSE`, `BELOVED`, `LOVER`, and `SWORN_BOND`. Legacy NPC-to-NPC non-spouse bonds contradicted by confirmed kinship SHALL be downgraded via `RevokeRelationCommand` while preserving affinity metrics and never revoking player or `SPOUSE` bonds.
+
+#### Scenario: Extended kin NPC sworn bond downgraded to friendship tier
+- **WHEN** two NPCs hold a `SWORN_BOND` in a legacy save and verified `cao-v1` confirms they are first cousins
+- **THEN** the server ends the bond with `REVOKED_KINSHIP`, preserves metrics, caps stage at a friendship tier, and emits `RevokeRelationCommand` with positive directional `RelationLevel` values
+
+#### Scenario: Player and spouse bonds remain untouched
+- **WHEN** a pair involves the player or holds an active `SPOUSE` bond
+- **THEN** kinship-bond reconciliation never emits `RevokeRelationCommand` for that pair

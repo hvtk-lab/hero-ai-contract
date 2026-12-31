@@ -8,10 +8,14 @@ The contract SHALL define a single canonical string enum `FamilyEvidenceSource` 
 - **THEN** its step provenance carries `CURATED_HISTORICAL` while native `SCENARIO` and `LIVE` rows remain unmodified
 
 ### Requirement: Verified vanilla gating for curated ancestry
-Curated historical genealogy (starting with `cao-v1` covering Cao Song, Cao Cao, Cao De, Cao Ren, and Cao Chun via two anonymous intermediaries) SHALL apply only to campaigns whose `scenarioKey` is in the 23 verified vanilla scenarios and whose observed native `SCENARIO` anchor records match the expected vanilla identities and links. Unknown, modified, or unverifiable campaigns SHALL fall back to native-only evidence without affecting any other campaign.
+Curated `cao-v1` ancestry SHALL apply only when `DayTickEvent.scenarioProfile` carries a verified profile ID, matching audited catalogue SHA-256 hashes, a `scenarioKey` in the 23 vanilla scenarios, and matching loaded anchor records (including deceased anchors outside `heroes`). Unverified, modified, or legacy campaigns SHALL fall back to native-only evidence.
+
+#### Scenario: Deceased anchors still verify vanilla Guandu
+- **WHEN** Guandu (`S10102`) starts with Cao De and Cao Song in `Death` state outside `heroes` and supplies a matching `scenarioProfile` covering all five Cao anchors
+- **THEN** curated `cao-v1` ancestry is enabled without adding deceased heroes to the playable roster
 
 #### Scenario: Modified campaign reusing vanilla IDs falls back
-- **WHEN** a campaign reports a vanilla `scenarioKey` but native `SCENARIO` anchor links for the Cao anchors contradict or fail verification
+- **WHEN** a campaign reports a vanilla `scenarioKey` but catalogue hashes or loaded Cao anchor records contradict or are missing
 - **THEN** curated `cao-v1` ancestry stays disabled for that campaign while native evidence remains active
 
 ### Requirement: Anonymous intermediary boundaries
