@@ -3,6 +3,10 @@
 ### Requirement: Cutoff kinship recomputation
 The server SHALL recompute supported family paths and quarantined claims from non-reverted evidence active at the requested campaign cutoff day (`observed_day <= day` and `ended_day IS NULL OR ended_day > day`). Observation dates SHALL remain distinct from unknown effective dates (`effectiveDay = null` when not supplied). Earlier cutoff queries SHALL reveal nothing about later observations or withdrawals.
 
+#### Scenario: Consistent evidence during rewind
+- **WHEN** a rewind or ingestion commits while the server loads an explanation
+- **THEN** the server SHALL read edges and coverage from one database snapshot and resolve the graph after that transaction ends
+
 #### Scenario: Dispute, failed read, withdrawal, and rewind
 - **WHEN** day 100 scenario evidence names father A for Liu Feng, day 110 live evidence names father B, day 115 fails to read the live father slot, and day 120 reports a complete empty live father slot
 - **THEN** day 100 supports A with no quarantine, day 110 quarantines both A and B, day 115 preserves the quarantine, day 120 supports A again, and querying or rewinding to day 110 restores the dispute
@@ -18,6 +22,11 @@ The server SHALL derive parent, child, sibling, grandparent, grandchild, aunt, u
 - **WHEN** Cao Pi and Cao Zhi both name deceased Cao Cao as father without a direct sibling record
 - **THEN** the paternal sibling path survives with full-versus-half unresolved while mothers are unknown, becomes full when both share the same maternal ID, and becomes half when they have distinct established maternal IDs
 
+#### Scenario: Evidence for a classification outside the route
+- **WHEN** two siblings share a father but have different established mothers, and a separate child names one sibling as father
+- **THEN** the paternal half-sibling explanation SHALL include the two maternal reports separately from the route
+- **AND** an uncle label relying on that separate child SHALL cite its father report, with no later evidence visible at an earlier cutoff
+
 #### Scenario: Dual first-cousin paths and maternal control
 - **WHEN** Sun Ce and Sun Quan share Sun Jian and Lady Wu, and Sun Ce's daughter and Sun Deng are linked to their fathers
 - **THEN** resolving Sun Ce's daughter and Sun Deng returns both first-cousin paths, aunt/uncle and niece/nephew paths hold in both directions, and a maternal-only control resolves along the maternal line
@@ -28,6 +37,11 @@ The server SHALL derive parent, child, sibling, grandparent, grandchild, aunt, u
 
 ### Requirement: Conflict and cycle quarantine
 The server SHALL quarantine conflicting or impossible family claims regardless of input order while keeping unrelated clean paths intact. Quarantined conditions SHALL include more than one distinct father, more than one distinct mother, the same hero listed as both father and mother, more than two distinct total parents (including reverse `CHILD` edges), self-parentage, and parent-child cycles.
+
+#### Scenario: Explicit sibling report conflicts with established parents
+- **WHEN** both heroes have two established parents each and share none
+- **THEN** the server SHALL quarantine their explicit sibling reports and exclude them from direct and extended paths while retaining the clean parent links
+- **AND** incomplete parent sets alone SHALL NOT disprove a sibling report
 
 #### Scenario: Conflicting fathers do not break a clean maternal line
 - **WHEN** a child has two distinct fathers and one clean mother

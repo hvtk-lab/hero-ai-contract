@@ -9,7 +9,7 @@
 
 ## Decisions
 
-1. **Cutoff recomputation:** `FamilyEvidenceDao.findEdgesAt(campaignKey, day)` queries `is_reverted = 0 AND observed_day <= :day AND (ended_day IS NULL OR ended_day > :day)`. Coverage uses the existing `findLatestCoverageAt(campaignKey, day)`. Querying an earlier day before or after a later correction or withdrawal reproduces that day's exact conflict or clean state.
+1. **Cutoff recomputation:** `FamilyEvidenceDao.findEdgesAt(campaignKey, day)` queries `is_reverted = 0 AND observed_day <= :day AND (ended_day IS NULL OR ended_day > :day)`. Room wraps both reads in one transaction in `snapshotAt`. Graph computation runs after the snapshot returns. Coverage uses the existing `findLatestCoverageAt(campaignKey, day)`. Querying an earlier day before or after a later correction or withdrawal reproduces that day's exact conflict or clean state.
 2. **Keep unknown dates unknown:** `FamilyEvidenceStep` stores `observedDay: Int` and `effectiveDay: Int? = null`. Observation dates are never substituted for parentage start/end dates.
 3. **Directional normalization and unspecified roles:** `FATHER`/`MOTHER` establish `child -> parent` with known `ParentalRole`; reverse `CHILD` edges establish `child -> parent` with `ParentalRole.UNSPECIFIED` when no directed `FATHER`/`MOTHER` edge exists for that pair. Explicit `BROTHER`/`SISTER`/`SIBLING` edges remain usable in both directions without inventing sex for the reverse endpoint. `UNKNOWN` role codes never establish descent or sibling paths.
 4. **Order-independent quarantine preserving clean unrelated lines:**
@@ -18,7 +18,9 @@
    - Quarantine `DUAL_PARENTAL_ROLE` (same hero listed as both `FATHER` and `MOTHER` for a child), `CONFLICTING_FATHER` (`> 1` distinct fathers for a child), and `CONFLICTING_MOTHER` (`> 1` distinct mothers for a child), including reverse `CHILD` claims for those conflicted `(child, parent)` pairs.
    - Check `TOO_MANY_PARENTS` (`> 2` distinct total parents including reverse `CHILD` edges) on the remaining unquarantined parents per child so a clean single maternal line survives when the paternal slot has two competing fathers.
    - Detect `ANCESTRY_CYCLE` via strongly connected components (Tarjan's algorithm) on the remaining parent-child graph so every edge participating in a cycle is quarantined symmetrically while acyclic branches survive.
+   - After parent quarantine, exclude explicit sibling claims when both clean parent sets have two members and no overlap. Keep the claims reviewable as `DISJOINT_SIBLING_PARENTS`.
 5. **Derived path deduplication:** Group supporting evidence steps (`source`, `slot`, `role`, `direction`, `observedDay`, `effectiveDay`) on each genealogical hop so every distinct lineage route (for example, Sun Jian and Lady Wu for first cousins) produces its own `FamilyKinshipPath` without exponential duplication across `SCENARIO` and `LIVE` sources.
+   - Keep observations used to classify full or half siblings and sex-specific labels in `classificationEvidence` when the route does not already cite them. Preserve their stored direction and observation date.
 6. **Separation from non-descent ties:** `FamilyKinshipResolver` reads only `family_evidence_edges` and `family_evidence_coverage`. Adoption, marriage, oaths, clan recognition, and shared surnames never supply descent paths.
 7. **Component-scoped quarantine output:** `resolve(heroA, heroB, day)` returns quarantined claims in the connected component(s) touching `heroA` or `heroB` (across both supported and quarantined edges) so unrelated families in the same campaign do not clutter a clean query while disputes involving a queried hero (or their clean maternal line) remain visible.
 

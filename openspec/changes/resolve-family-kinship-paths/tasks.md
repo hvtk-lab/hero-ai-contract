@@ -11,11 +11,22 @@
 ## 3. Verification
 
 - [x] 3.1 Run Server test suite, Contract strict OpenSpec validation, and `node scripts/check-seams.mjs`.
-- [ ] 3.2 Review diffs and leave handoff linked to [#66](https://github.com/hvtk-lab/hero-ai-contract/issues/66).
+- [x] 3.2 Review diffs and leave handoff linked to [#66](https://github.com/hvtk-lab/hero-ai-contract/issues/66).
 
 ## Handoff
 
-- **Branches:** `hero-ai-contract` (`feat/66-kinship-paths-rewind` off `main` `6fb45c4`), `hero-ai-server` (`feat/66-kinship-paths-rewind` off `main` `2ebb337`).
-- **Scope:** Contract OpenSpec only + Server read-side DAO query, resolver, and tests. No Room schema change, wire change, or Bridge change (read-only Steam capture check remains under `#65`).
-- **Checks passed:** Contract `openspec validate --all --strict` (16/16), `node scripts/check-seams.mjs`, `node scripts/check-decisions.mjs`; Server full suite (`163/165` on first pass before `batchSequence` fix in two new tests, then `FamilyEvidenceTest` `8/8` passing).
-- **Next action:** Review the uncommitted diffs, commit on both feature branches with trailers, and link PRs/results to `#66`.
+[Issue #66](https://github.com/hvtk-lab/hero-ai-contract/issues/66) � Both repositories are on `feat/66-kinship-paths-rewind`. [Server PR #63](https://github.com/hvtk-lab/hero-ai-server/pull/63) includes the review fixes at `eda32bf`. Contract changes cover this OpenSpec delta, design and handoff only. Room stays at 10. The wire and Bridge are unchanged.
+
+### Review fixes
+
+- **F1.** Two complete, disjoint clean parent sets quarantine explicit sibling reports in both directions. Descendants cannot use them to establish extended paths. Missing parents alone leave the report usable. See `disjointEstablishedParentsQuarantineSiblingReportsAndDependentPaths`.
+- **F2.** Each path includes supporting observations outside its route in `classificationEvidence`. The half-sibling case now cites both mothers. The uncle case cites the separate child who identifies the uncle as father. Earlier cutoffs exclude later reports. See `classificationKeepsOffPathEvidenceAtTheCutoff`.
+- **F3.** `FamilyEvidenceDao.snapshotAt` reads edges and coverage in one Room transaction. The resolver runs after the transaction. See `explanationUsesOneSnapshotInsteadOfSeparateDaoReads`.
+
+### Verification
+
+The new F1 and F3 tests failed before the fixes. The full Server suite then passed with `gradlew.bat test` (168 passed, 0 skipped, including 11 in `FamilyEvidenceTest`). Room generated `performInTransactionSuspending` around `snapshotAt`. The regression guard catches separate DAO calls. A live concurrent rewind was not simulated.
+
+Contract passed `openspec validate --all --strict` (16/16), `node scripts/check-seams.mjs` and `node scripts/check-decisions.mjs` (212 decisions). Both repositories passed `git diff --check`.
+
+**Next action.** Nero Nguyen reviews the explanations and the local diffs before merge. See #66 for the companion PRs and verification results. No in-game checks ran during this pass. Read-only capture remains tracked under #65. No open design decisions.
