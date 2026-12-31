@@ -1,0 +1,120 @@
+{
+    "schemaVersion": 1,
+    "campaignKey": "example-profile",
+    "events": [
+        {
+            "type": "day_tick",
+            "date": {
+                "year": 200,
+                "month": 3,
+                "day": 1
+            },
+            "heroes": [
+                {
+                    "heroId": "anchor-A",
+                    "name": "A",
+                    "nativePlayerMetrics": {
+                        "favor": 0,
+                        "respect": 0,
+                        "gratitude": 0,
+                        "approval": 0
+                    },
+                    "gender": "UNKNOWN",
+                    "traits": [],
+                    "stats": {
+                        "leadership": 50,
+                        "valor": 50,
+                        "intelligence": 50,
+                        "politics": 50,
+                        "charm": 50,
+                        "will": 50
+                    },
+                    "isCivil": false,
+                    "merit": 0,
+                    "historicalAffinity": {},
+                    "isPlayerCrush": false,
+                    "nativeSocial": {
+                        "specialRelations": {
+                            "anchor-D": "BROTHER"
+                        },
+                        "mutableBonds": {
+                            "anchor-D": [
+                                "SWORN_BOND"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "heroId": "anchor-R",
+                    "name": "R",
+                    "nativePlayerMetrics": {
+                        "favor": 0,
+                        "respect": 0,
+                        "gratitude": 0,
+                        "approval": 0
+                    },
+                    "gender": "UNKNOWN",
+                    "traits": [],
+                    "stats": {
+                        "leadership": 50,
+                        "valor": 50,
+                        "intelligence": 50,
+                        "politics": 50,
+                        "charm": 50,
+                        "will": 50
+                    },
+                    "isCivil": false,
+                    "merit": 0,
+                    "historicalAffinity": {},
+                    "isPlayerCrush": false
+                }
+            ],
+            "scenarioProfile": {
+                "profileId": "vanilla-example",
+                "heroCatalogueSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+                "storyHeroCatalogueSha256": "0000000000000000000000000000000000000000000000000000000000000002",
+                "gentryCatalogueSha256": "0000000000000000000000000000000000000000000000000000000000000003",
+                "anchorFamilies": {
+                    "anchor-A": {
+                        "fathers": [
+                            "anchor-S"
+                        ],
+                        "siblings": {
+                            "anchor-D": "BROTHER"
+                        }
+                    },
+                    "anchor-D": {
+                        "fathers": [
+                            "anchor-S"
+                        ],
+                        "siblings": {
+                            "anchor-A": "BROTHER"
+                        }
+                    },
+                    "anchor-S": {
+                        "fathers": [],
+                        "children": [
+                            "anchor-A",
+                            "anchor-D"
+                        ]
+                    },
+                    "anchor-R": {
+                        "fathers": [],
+                        "siblings": {
+                            "anchor-C": "BROTHER"
+                        }
+                    },
+                    "anchor-C": {
+                        "fathers": [],
+                        "siblings": {
+                            "anchor-R": "BROTHER"
+                        }
+                    }
+                }
+            },
+            "repairSnapshotId": "capture-42"
+        }
+    ],
+    "sessionEpoch": 1,
+    "batchSequence": 1
+}

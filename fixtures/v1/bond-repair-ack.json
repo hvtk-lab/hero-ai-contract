@@ -1,0 +1,30 @@
+{
+    "schemaVersion": 1,
+    "campaignKey": "example-profile",
+    "commandIds": [
+        "cmd-revoke-direct",
+        "cmd-revoke-extended"
+    ],
+    "sessionEpoch": 1,
+    "appliedGameDay": 100,
+    "repairResults": [
+        {
+            "commandId": "cmd-revoke-direct",
+            "pair": {
+                "heroA": "anchor-A",
+                "heroB": "anchor-D"
+            },
+            "status": "APPLIED"
+        },
+        {
+            "commandId": "cmd-revoke-extended",
+            "pair": {
+                "heroA": "anchor-A",
+                "heroB": "anchor-R"
+            },
+            "status": "APPLIED",
+            "restoredLevelAToB": "BEST_FRIEND",
+            "restoredLevelBToA": "GOOD_FRIEND"
+        }
+    ]
+}

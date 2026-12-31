@@ -1,0 +1,27 @@
+{
+    "schemaVersion": 1,
+    "campaignKey": "example-profile",
+    "commands": [
+        {
+            "type": "revoke_relation",
+            "commandId": "cmd-revoke-direct",
+            "pair": {
+                "heroA": "anchor-A",
+                "heroB": "anchor-D"
+            },
+            "relation": "SWORN_BOND"
+        },
+        {
+            "type": "revoke_relation",
+            "commandId": "cmd-revoke-extended",
+            "pair": {
+                "heroA": "anchor-A",
+                "heroB": "anchor-R"
+            },
+            "relation": "BELOVED",
+            "restoredLevelAToB": "BEST_FRIEND",
+            "restoredLevelBToA": "GOOD_FRIEND",
+            "repairSnapshotId": "capture-42"
+        }
+    ]
+}

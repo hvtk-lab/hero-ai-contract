@@ -11,4 +11,6 @@ data class BridgeAckCommandsRequest(
     val commandIds: List<CommandId>,
     val sessionEpoch: Long? = null,
     val appliedGameDay: Int? = null,
+    /** Explicit verification outcomes for kinship repair commands (`#68`, R3). */
+    val repairResults: List<BondRepairResult>? = null,
 )

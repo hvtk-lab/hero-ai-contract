@@ -35,21 +35,77 @@ public final class io/github/hvtklab/heroai/contract/command/AdjustRelationMetri
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/command/BondRepairResult {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/command/BondRepairResult$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-JMVCCy4 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public final fun component4 ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun component5 ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy-px0xPAM (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/command/BondRepairResult;
+	public static synthetic fun copy-px0xPAM$default (Lio/github/hvtklab/heroai/contract/command/BondRepairResult;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/BondRepairResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommandId-JMVCCy4 ()Ljava/lang/String;
+	public final fun getPair ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getRestoredLevelAToB ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun getRestoredLevelBToA ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun getStatus ()Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/command/BondRepairResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/command/BondRepairResult$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/command/BondRepairResult;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/command/BondRepairResult;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/command/BondRepairResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/command/BondRepairStatus : java/lang/Enum {
+	public static final field ALREADY_APPLIED Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public static final field APPLIED Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/command/BondRepairStatus$Companion;
+	public static final field INCOMPLETE Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public static final field SKIPPED_PROTECTED Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public static final field SUPERSEDED Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/command/BondRepairStatus;
+}
+
+public final class io/github/hvtklab/heroai/contract/command/BondRepairStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest$Companion;
-	public synthetic fun <init> (ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()I
 	public final fun component2-gF6BM2s ()Ljava/lang/String;
 	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()Ljava/lang/Long;
 	public final fun component5 ()Ljava/lang/Integer;
-	public final fun copy-N9bOpks (ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;)Lio/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest;
-	public static synthetic fun copy-N9bOpks$default (Lio/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest;ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy-gzQ9f6A (ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;)Lio/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest;
+	public static synthetic fun copy-gzQ9f6A$default (Lio/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest;ILjava/lang/String;Ljava/util/List;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAppliedGameDay ()Ljava/lang/Integer;
 	public final fun getCampaignKey-gF6BM2s ()Ljava/lang/String;
 	public final fun getCommandIds ()Ljava/util/List;
+	public final fun getRepairResults ()Ljava/util/List;
 	public final fun getSchemaVersion ()I
 	public final fun getSessionEpoch ()Ljava/lang/Long;
 	public fun hashCode ()I
@@ -116,6 +172,44 @@ public final synthetic class io/github/hvtklab/heroai/contract/command/PromptPla
 }
 
 public final class io/github/hvtklab/heroai/contract/command/PromptPlayerChoiceCommand$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/command/RevokeRelationCommand : io/github/hvtklab/heroai/contract/command/ServerCommand {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/command/RevokeRelationCommand$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/BondType;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/BondType;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-JMVCCy4 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public final fun component4 ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun component5 ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy-px0xPAM (Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/BondType;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/command/RevokeRelationCommand;
+	public static synthetic fun copy-px0xPAM$default (Lio/github/hvtklab/heroai/contract/command/RevokeRelationCommand;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/social/model/HeroPair;Lio/github/hvtklab/heroai/contract/social/model/BondType;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;Ljava/lang/String;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/command/RevokeRelationCommand;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCommandId-JMVCCy4 ()Ljava/lang/String;
+	public final fun getPair ()Lio/github/hvtklab/heroai/contract/social/model/HeroPair;
+	public final fun getRelation ()Lio/github/hvtklab/heroai/contract/social/model/BondType;
+	public final fun getRepairSnapshotId ()Ljava/lang/String;
+	public final fun getRestoredLevelAToB ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun getRestoredLevelBToA ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/command/RevokeRelationCommand$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/command/RevokeRelationCommand$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/command/RevokeRelationCommand;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/command/RevokeRelationCommand;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/command/RevokeRelationCommand$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -808,8 +902,8 @@ public final class io/github/hvtklab/heroai/contract/event/BridgeSendEventsReque
 
 public final class io/github/hvtklab/heroai/contract/event/DayTickEvent : io/github/hvtklab/heroai/contract/event/BridgeEvent {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/event/DayTickEvent$Companion;
-	public fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;)V
-	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/hvtklab/heroai/contract/common/GameDate;
 	public final fun component2 ()Ljava/util/List;
 	public final fun component3 ()Ljava/util/Map;
@@ -817,8 +911,10 @@ public final class io/github/hvtklab/heroai/contract/event/DayTickEvent : io/git
 	public final fun component5 ()Ljava/util/Map;
 	public final fun component6 ()Ljava/util/Map;
 	public final fun component7 ()Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;
-	public final fun copy (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;)Lio/github/hvtklab/heroai/contract/event/DayTickEvent;
-	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/event/DayTickEvent;Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/event/DayTickEvent;
+	public final fun component8 ()Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/event/DayTickEvent;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/event/DayTickEvent;Lio/github/hvtklab/heroai/contract/common/GameDate;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;Ljava/lang/String;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/event/DayTickEvent;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDate ()Lio/github/hvtklab/heroai/contract/common/GameDate;
 	public final fun getDeceasedHeroIds ()Ljava/util/Set;
@@ -826,7 +922,9 @@ public final class io/github/hvtklab/heroai/contract/event/DayTickEvent : io/git
 	public final fun getLiveClans ()Ljava/util/Map;
 	public final fun getPlayerHousehold ()Lio/github/hvtklab/heroai/contract/social/observation/NativeHouseholdSnapshot;
 	public final fun getReferencedHeroNames ()Ljava/util/Map;
+	public final fun getRepairSnapshotId ()Ljava/lang/String;
 	public final fun getScenarioClans ()Ljava/util/Map;
+	public final fun getScenarioProfile ()Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -1363,6 +1461,20 @@ public final class io/github/hvtklab/heroai/contract/social/model/BondType$Compa
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource : java/lang/Enum {
+	public static final field CURATED_HISTORICAL Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource$Companion;
+	public static final field LIVE Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static final field SCENARIO Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/hvtklab/heroai/contract/social/model/HeroPair {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/model/HeroPair$Companion;
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -1764,20 +1876,59 @@ public final class io/github/hvtklab/heroai/contract/social/observation/NativeRe
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnchorFamilies ()Ljava/util/Map;
+	public final fun getGentryCatalogueSha256 ()Ljava/lang/String;
+	public final fun getHeroCatalogueSha256 ()Ljava/lang/String;
+	public final fun getProfileId ()Ljava/lang/String;
+	public final fun getStoryHeroCatalogueSha256 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot$Companion;
 	public fun <init> ()V
-	public fun <init> (Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;)V
-	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Ljava/util/Map;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;
 	public final fun component2 ()Ljava/util/Map;
 	public final fun component3 ()Ljava/util/Map;
 	public final fun component4 ()Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;
 	public final fun component5 ()Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;
-	public final fun copy (Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;)Lio/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot;
-	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Ljava/util/Map;)Lio/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;Ljava/util/Map;Ljava/util/Map;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;Ljava/util/Map;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getLiveFamily ()Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;
+	public final fun getMutableBonds ()Ljava/util/Map;
 	public final fun getOutgoingLevels ()Ljava/util/Map;
 	public final fun getPlayerRelationship ()Lio/github/hvtklab/heroai/contract/social/observation/NativePlayerRelationship;
 	public final fun getScenarioFamily ()Lio/github/hvtklab/heroai/contract/social/observation/NativeFamilySnapshot;

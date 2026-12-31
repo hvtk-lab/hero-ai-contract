@@ -6,6 +6,7 @@ import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeClanSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeHouseholdSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeScenarioProfileSnapshot
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -24,4 +25,8 @@ data class DayTickEvent(
     val liveClans: Map<ClanId, NativeClanSnapshot>? = null,
     /** Active player's personal household retainer roster (`FDJBDOAONLG`). */
     val playerHousehold: NativeHouseholdSnapshot? = null,
+    /** Optional runtime identity proof and anchor family records for vanilla profile verification (`#68`). */
+    val scenarioProfile: NativeScenarioProfileSnapshot? = null,
+    /** Opaque Bridge capture identity. Absent on older peers, which cannot authorize a native repair. */
+    val repairSnapshotId: String? = null,
 ) : BridgeEvent
