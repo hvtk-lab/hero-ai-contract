@@ -13,7 +13,7 @@ Locks the shared wire and storage seam for `#65`–`#69` before component work. 
 ## Shared wire pattern
 
 - Keep legacy `specialRelations` intact and binary-compatible for existing readers and mutable-bond reconciliation.
-- Add independent optional source snapshots on `NativeSocialSnapshot` (starting with `scenarioFamily` and `liveFamily` as `NativeFamilySnapshot`, followed by `#67` clan/household/retainer observations using the same shape rules).
+- Add independent optional source snapshots on `NativeSocialSnapshot` for per-hero family evidence (`scenarioFamily` and `liveFamily` as `NativeFamilySnapshot`), and independent optional world-level observations on `DayTickEvent` for `#67` (`scenarioClans`, `liveClans`, and `playerHousehold`) so full clan rosters (including `Not Appeared` members) are not duplicated per hero.
 - **Completeness invariant:** every slot is independently nullable (`null` = unavailable read, empty set/map = confirmed empty source). Unmapped native role codes stay in an explicit `unknownRoleCodes` map rather than failing decode or fabricating a known role.
 - Export one shared anonymized golden fixture under `fixtures/v1/` per additive payload change so Contract, Bridge and Server test identical JSON.
 
@@ -24,7 +24,7 @@ Separate **directional observations (write/store)** from **bidirectional or trav
 - **Layer 1 — Directional evidence (stored on write, never mirrored):**
   - `family_evidence_edges`: normalized directed rows `(campaign_key, owner_id, target_id, role / unknown_code, source, observed_day, is_reverted)`, indexed on both `owner_id` and `target_id` so multi-generation queries work in SQL without decoding whole-campaign JSON blobs.
   - `family_evidence_coverage`: per-`(campaign_key, owner_id, source, slot, observed_day)` status (`PRESENT`, `EMPTY`, `UNAVAILABLE`, `is_reverted`) so a failed read (`UNAVAILABLE`) never erases earlier edges while a confirmed empty read (`EMPTY`) remains distinguishable.
-  - `#67` reuses the same **Edges + Coverage** pattern for clan membership, headship, household affiliation and retainer service.
+  - `#67` reuses the same **Edges + Coverage** pattern in `organization_evidence_edges` and `organization_evidence_coverage` (Room `10 → 11`) for clan membership, headship, player household affiliation, and temporary borrowed retainer service, read atomically via `@Transaction` cutoff snapshots.
 - **Layer 2 — Derived & bidirectional views (computed on read, deferred reconciliation):**
   - **Kinship graph (`#66`):** traverses Layer 1 directed parent/child/sibling edges (including deceased intermediaries, quarantining cycles/conflicts) to derive grandparent, aunt/uncle, niece/nephew, cousin and full/half/unresolved siblings on demand. Never persist derived kin roles on the wire or in evidence tables.
   - **Mutable bidirectional bonds (unchanged):** `SPOUSE`, `SWORN_BOND`, `BELOVED`, `LOVER` remain in `special_relations` under the existing reconciler until reconciliation rules are updated deliberately.
