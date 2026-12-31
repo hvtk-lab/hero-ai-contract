@@ -61,3 +61,25 @@ jobs:
           if [[ "$VERSION" == *-* ]]; then prerelease=true; fi
           gh release create "$GITHUB_REF_NAME" "build/verification/fixtures-$VERSION.zip" \
             --title "$VERSION" --verify-tag --generate-notes --prerelease="$prerelease"
+
+      - name: Prune older Maven package versions
+        if: "!contains(env.VERSION, '-')"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          packages=(
+            "io.github.hvtklab.heroai.contract"
+            "io.github.hvtklab.heroai.contract-jvm"
+            "io.github.hvtklab.heroai.contract-wasm-js"
+          )
+          for pkg in "${packages[@]}"; do
+            echo "Checking older versions of ${pkg} (keeping ${VERSION})..."
+            versions=$(gh api --paginate "/orgs/${OWNER}/packages/maven/${pkg}/versions" \
+              --jq ".[] | select(.name != \"${VERSION}\") | \"\(.id) \(.name)\"")
+            while read -r id name; do
+              [[ -z "$id" ]] && continue
+              echo "Deleting ${pkg} version ${name} (id=${id})"
+              gh api -X DELETE "/orgs/${OWNER}/packages/maven/${pkg}/versions/${id}"
+            done <<< "$versions"
+          done
