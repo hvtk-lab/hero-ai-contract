@@ -4,7 +4,7 @@
 
 ## Goals / Non-Goals
 
-- **Goals:** Recompute `supportedPaths` and `quarantinedClaims` from non-reverted evidence active at a requested cutoff day; preserve `observedDay` separately from `effectiveDay` (`null` when unknown); derive parent, child, sibling (full/half/unresolved), grandparent, grandchild, aunt/uncle, niece/nephew, and first-cousin paths in both directions (including through deceased intermediaries and preserving each distinct lineage path, source, direction, and observation date); quarantine conflicting or impossible ancestry without input-order bias; keep unrelated clean paths intact.
+- **Goals:** Recompute `supportedPaths` and `quarantinedClaims` from non-reverted evidence active at a requested cutoff day; preserve `observedDay` separately from `effectiveDay` (`null` when unknown); derive parent, child, sibling (full/half/unresolved), grandparent, grandchild, aunt/uncle (`PARENT_SIBLING` when sex is unestablished), niece/nephew (`SIBLING_CHILD` when sex is unestablished), and first-cousin paths in both directions (including through deceased intermediaries and preserving each distinct lineage path, source, direction, and observation date); quarantine conflicting or impossible ancestry without input-order bias; keep unrelated clean paths intact.
 - **Non-Goals:** No Room 10 migration or schema change; no wire DTO or golden fixture change; no Bridge capture change; no changes to legacy `special_relations`, adoption, marriage, oaths, clan recognition, proposal rules (`#67`/`#68`), or viewer-facing UI lookup (`#69`).
 
 ## Decisions

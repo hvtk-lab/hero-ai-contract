@@ -12,7 +12,7 @@ The server SHALL recompute supported family paths and quarantined claims from no
 - **THEN** the supporting evidence retains `observedDay = 100` and `effectiveDay = null` without treating day 100 as the start or end of parentage
 
 ### Requirement: Multi-generation descent path resolution
-The server SHALL derive parent, child, sibling, grandparent, grandchild, aunt/uncle, niece/nephew, and first-cousin paths in both directions from supported directed evidence, including paths through deceased intermediaries. Each distinct lineage path SHALL preserve its supporting sources, directions, roles, and observation dates. Unspecified parental roles from reverse `CHILD` edges SHALL remain unresolved, and explicit sibling reports SHALL remain usable when parents are unknown.
+The server SHALL derive parent, child, sibling, grandparent, grandchild, aunt, uncle, niece, nephew, and first-cousin paths in both directions from supported directed evidence (including deceased intermediaries), using `PARENT_SIBLING` or `SIBLING_CHILD` when sex is unknown or conflicting. Each path SHALL keep its supporting sources, directions, roles, and observation dates; reverse `CHILD` parental roles stay unspecified and explicit sibling reports remain usable.
 
 #### Scenario: Shared deceased father with unknown, matching, or distinct mothers
 - **WHEN** Cao Pi and Cao Zhi both name deceased Cao Cao as father without a direct sibling record
