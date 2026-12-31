@@ -28,28 +28,49 @@
 - [x] Run `.\gradlew.bat test` (JDK 21) and `git diff --check`.
 
 ## 7. Bridge Verification & Release Evidence (`game-bridge`)
-- [x] Run `dotnet test tests/Hvtk.Bridge.Tests/Hvtk.Bridge.Tests.csproj` (272 passed) and build `Hvtk.Bridge.Plugin`, `Hvtk.Sidecar.Host`, `Hvtk.Social.UI` against `$env:HVTK_GAME_ROOT` (0 warnings, 0 errors).
-- [ ] Nero Nguyen verifies Guandu (`S10102`) T0–T7 on an isolated Steam save plus F6 `RelationLevels` downgrade save/reload persistence (Profile → Connection without duplicate cards) and records build, pair IDs, results, and limits on `#68`.
+- [x] Run `dotnet test tests/Hvtk.Bridge.Tests/Hvtk.Bridge.Tests.csproj` (see latest count below) and build `Hvtk.Bridge.Plugin`, `Hvtk.Sidecar.Host`, `Hvtk.Social.UI` against `$env:HVTK_GAME_ROOT` (0 warnings, 0 errors).
 
-## 8. Review Fixes (`HVTK-Issue-68-Review-and-Fixes.md`)
+## 8. Earlier review fixes
 - [x] **F1 + F2 (`D1 = A`):** Added `NativeScenarioProfileSnapshot`, `DayTickEvent.scenarioProfile`, golden fixture, Bridge catalogue SHA-256 hashing + runtime Cao anchor capture (including deceased `WJ10816`/`WJ10819`), Server anchor recording under `SCENARIO`, and verifier requiring profile ID, audited hashes, and loaded anchors.
 - [x] **F4:** Passed in-batch `latestRosterJson` directly into `handlePlayerDecision` with same-batch vs. split-batch, reversed-order, and duplicate-reply tests.
 - [x] **F3:** Extracted shared `FamilyKinshipResolver.PreparedFamilyGraph`, removed duplicated `computeCleanGraph` from `ProposalEligibility`, and cached unordered pair verdicts per snapshot.
 - [x] **F6 (superseded blanket `D3 = A` spouse protection below):** Added `RevokeRelationCommand` + golden fixture, Bridge `SpecialRelationsNormalizer` kinship priority + `ClearSworn`/`ClearNonSpouseRomance`/`SetRelationLevels` + `CommandExecutor` guard, and Server `REVOKED_KINSHIP` + NPC-only `KinshipBondReconciler`.
 - [ ] **F5 (Deferred P3):** Pin genealogy catalogue version in Room before introducing any breaking `v2` curated family edit.
 
-## 9. Reconciliation Plan (`HVTK-Issue-68-Reconciliation-Plan.md`, R1–R6 & T01–T18)
-- [x] Update OpenSpec deltas (`relationship-milestones`, `family-relationships`, `native-social-observations`) and Milestone 2 seam for R1–R6 and the shared-child policy.
-- [x] Add `NativeSocialSnapshot.mutableBonds`, `BondRepairStatus`, `BondRepairResult`, and `BridgeAckCommandsRequest.repairResults` with golden fixtures and T18 round-trip tests.
-- [ ] **R2 (T04–T05):** Require loaded `scenarioProfile.anchorFamilies` independently in `VanillaCampaignVerifier`; keep unverified runtime anchors out of `SCENARIO` in `FamilyEvidenceRecorder`.
-- [ ] **R6 (T13–T14):** Retain campaign/session/cutoff-scoped proof for standalone replies and invalidate on rewind/switch.
-- [ ] **R3 (T06–T08, T10):** Emit `mutableBonds` from Bridge; recheck player/spouse/child/role immediately before mutation; verify both directions & levels without swallowing failures; emit `BondRepairResult`.
-- [ ] **R1 (T01–T03):** Seed before repair, use persisted row IDs, protect pending repairs from `DIVORCED`, and close stale local rows without native commands when complete absence is confirmed.
-- [ ] **R4 (T09–T10):** Derive viewer-directed direct kinship roles from `PreparedFamilyGraph` (`SAME_BLOOD`, `null` levels) without inventing labels.
-- [ ] **R5 (T11–T12):** Unify `BEST_FRIEND` cap across `FriendshipStages`, `KinshipBondReconciler`, `SocialOverviewService`, and Bridge while preserving unrelated `BONDED`.
-- [ ] **Child policy (T15–T17):** Enforce `SharedChildStatus` (`PRESENT`/`ABSENT`/`UNKNOWN`) across all heroes; keep unsupported native spouse separation disabled.
-- [ ] Run Nero Nguyen's Guandu (`S10102`) live QA worksheet (save/reload, Profile → Connection, repair/rewind proof).
+## 9. Verification for the eight review findings
+
+[Issue #68](https://github.com/hvtk-lab/hero-ai-contract/issues/68) · [Design and failure boundaries](design.md#repair-and-failure-boundaries) · [Milestone 2 seam](../../../docs/engineering/seams/milestone-2-relationship-graph.md)
+
+### Contract
+
+- [x] Carry the optional capture ID through the tick and command. `ProposalEligibilityGoldenFixtureTest.scenarioProfileReplay` and `revokeRelationCommands` cover new and omitted IDs. Bridge `WireTests.RoundTripsProposalEligibilityAndRevokeRelationFixtures` reads both sides and the explicit result fixture.
+- [x] Validate the three runtime deltas, API dump, golden fixtures, milestone seam and relative file links. Rebuild JVM consumers together because the Kotlin constructors changed.
+
+### Server
+
+- [x] **1 · Verified completion.** `EventToCommandFlowTest.t01_t02_t03_firstImportWithSwornSiblingsProducesSingleRevokedKinshipWithoutDivorce` keeps the rows active after missing, incomplete, wrong-pair and wrong-level proof. Valid proof ends each once. Duplicate proof has no effect. Rewinding reopens the rows and command. A reconstructed queue retires the stale command without revocation.
+- [x] **1 · Refusal and pending state.** `refusedRepairLeavesRowsActiveAndDoesNotLoop` checks the next tick after refusal. `legacyCaptureCannotAuthorizeRemoval` checks an older tick. `SocialDayTickCoordinatorTest.pendingRepairFreezesBothDirectionsThroughCatchUp` checks that simulation does not write new scores or journal entries while waiting.
+- [x] **2 · Protected roles.** `KinshipBondReconcilerTest.t15_t16_t17_sharedChildPolicyProtectsOrDefersRomanceAndPreservesSpouse` checks both row orders for a shared child and a concurrent oath. Only the oath can end. Missing live lists and old coverage alone cannot prove absence. A fresh read can confirm an unchanged coverage transition.
+- [x] **4 · Local closure.** `newKinshipProofAndCompleteAbsenceCloseLocallyWithoutDivorce` starts with an unrelated oath and introduces a common father with two empty maps. It checks both rows, roles, no native command and no divorce. The shared-child test separately exercises one unavailable side.
+- [x] **5 · Directed anchors.** `CuratedGenealogyAndVerifierTest.rejectsUnknownScenariosAndModifiedCopiesReusingVanillaIds` rejects a missing father and a mother-only substitution even when Cao Song lists Cao De. Both cases run with and without stored links. `all23VanillaScenariosVerifyAndProduceExactSixNewCaoPairs` checks the valid controls.
+- [x] **6 · Viewer roles.** `t09_t10_graphOnlyFatherChildRestoresSameBloodAndNullLevels` checks FATHER and CHILD without scalar labels. The first-import test reads both views through Social Lookup and checks SISTER, BROTHER and SAME_BLOOD.
+- [x] **7 · Level parity.** `t11_t12_extendedKinCapsAtBestFriendAndStaleLocalRowsCloseWithoutCommand` checks the command and simulation levels at 1,500 and 750 points. `friendshipBoundaryPreservesScoresAndUnrelatedLevels` covers threshold edges. `SocialOverviewServiceTest.t11_t12_lookupCapsExtendedKinAtBestFriendWhileUnrelatedControlKeepsBonded` checks the lookup control. No level write is requested below the positive friendship range.
+- [x] **8 · Reply fallback.** `BridgeTimelineTest.guanduTickWithDeceasedAnchorsOutsideRosterStillRecordsAndBlocksCaoPairs` exercises a verified standalone withdrawal, missing proof after invalidation, an older reply following a future tick, and a known hash mismatch that resolves through native checks.
+
+### Bridge
+
+- [x] **3 · Obsolete delivery.** `BondRepairGuardTests.T08_ExpiredCaptureCannotTouchANewerOath` rejects missing or changed capture IDs. `T08_OnlyProvenPartialRemovalCanResumeLevelWrites` preserves 5/5 when an old request asks for 4/3, then verifies partial recovery, duplicate delivery and reappearance.
+- [x] **1–3 · Guard failures.** `T06_StopsBeforeWritingLevelsWhenPlayerSpouseOrSharedChildProtectsPair`, `T07_ReportsIncompleteOnOneSidedFailureOrFailedReadback`, `T10_ConcurrentRomanceOnlyPermitsIsolatedOathRemoval` and `T15_ReverseChildLinksAndIncompleteRosterPreventRemoval` cover the pure guard with controlled observations. These tests do not exercise IL2CPP storage.
+
+### Evidence and remaining checks
+
+**Trace.** With an oath and a protected romance, the Server stages row IDs for the oath only. The Bridge rejects any requested level rewrite over the romance. A refusal retires the command without ending rows. Matching success closes only the staged oath rows. The shared-child, guard and refusal tests exercise these boundaries separately.
+
+- [x] Contract passed 56 JVM tests, API checks and Wasm compilation. Server passed 203 tests with the sibling Contract. Bridge passed 278 tests and all three game-facing projects built with zero warnings or errors. Strict OpenSpec validation passed for this change and all 18 items. The seam and version checks passed.
+- [ ] **Native acceptance.** Nero Nguyen should run the Bridge worksheet on an isolated Guandu save, build 27142855. The branch is local. Use `game-bridge/docs/native/relationship-verification.md` until published. Verify both directions, child coverage, duplicate cards, save/reload and rewind through T0–T7. Record the actual build, IDs and limits on #68. Never separate a marriage in this test.
 
 ## Handoff
 
-Reopened after the eight failures in [#68](https://github.com/hvtk-lab/hero-ai-contract/issues/68). Verify staged completion, protected roles, stale delivery, local disappearance, runtime anchors, viewer roles, level parity and reply fallback before release. Native proof is outstanding.
+Local branch `feat/68-proposal-eligibility` in all three repositories. Contract includes the documentation workflow from `cb87c63` and the capture contract in `affd01c`. Server changes are `d83abb9` and `8803edd`. Bridge changes are `f9fbab2`. No open or closed PRs were found for this branch. Nothing was pushed or published.
+
+**Next action.** Run the isolated native worksheet above before release or archive. Spouse separation remains disabled. Catalogue version pinning is still due before a breaking v2.
