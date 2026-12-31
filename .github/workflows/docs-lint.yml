@@ -22,6 +22,8 @@ jobs:
           node-version: 24
       - name: Check Phase 0B decision coverage
         run: node scripts/check-decisions.mjs
+      - name: Check 0C technical seams
+        run: node scripts/check-seams.mjs
       - run: npx --yes @fission-ai/openspec@2.5.0 validate --all --strict
         env:
           OPENSPEC_TELEMETRY: '0'

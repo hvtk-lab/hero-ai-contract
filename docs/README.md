@@ -9,6 +9,7 @@ Read the affected repository's `AGENTS.md` first. For shared work, check [OpenSp
 | Task | First stop | Follow only as needed |
 |---|---|---|
 | Resume work | Active change's `tasks.md` → Handoff | Proposal scope, relevant delta and linked research |
+| Choose the next release or pause planning | [Suite roadmap and first implementation candidate](roadmap.md) | [When to build, release and resume](roadmap.md#when-to-switch-from-planning-to-delivery) · [GitHub milestones](https://github.com/hvtk-lab/hero-ai-contract/milestones) |
 | Resume Phase 0B planning | [Decision index and open questions](architecture/domain-overview.md#phase-0b-decision-index) | [Design review](../openspec/README.md#review-a-design-change) and the latest related handoff |
 | Investigate native behavior | [Research index](research/native-social/README.md) | Owning bridge report → [research handling](../openspec/README.md#research-in-a-change) |
 | Explore a player experience | [Vision questions](vision/README.md) | [Design references](research/references/README.md) → relevant domain concept |

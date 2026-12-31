@@ -21,7 +21,7 @@ If a command resolves elsewhere, check `openspec context`, `openspec store list`
 
 1. Read `AGENTS.md` in the contract and in each affected checkout. Confirm the root with `openspec context`. Run `openspec list` for active work and `openspec list --specs` for the baseline.
 2. **Active change** — read `openspec/changes/<name>/tasks.md`, starting with Handoff. Check the proposal's file list, linked research if present and relevant deltas. Run `openspec status --change <name>`. Resume the first unfinished task within the request.
-3. **Nothing active** — read the relevant accepted spec and latest related archived handoff. Confirm present branches, commits and the owning roadmap. Archived status describes that moment. For a new measurement within an existing plan, work directly in the owner's report.
+3. **Nothing active** — read the relevant accepted spec and latest related archived handoff. Confirm present branches and commits. For suite work, check the [roadmap and release milestone](../docs/roadmap.md#when-to-switch-from-planning-to-delivery) before opening another design batch. Archived status describes that moment. For a new measurement within an existing plan, work directly in the owner's report.
 4. Before editing, check `git status --short -uall` in each checkout. Preserve unrelated work. Use the existing checkouts, installation and player profile.
 
 ## Review a design change
@@ -43,7 +43,7 @@ After approval, give each decision one definition in the form `**D60 · Title.**
 
 | Step | Artifact and decision |
 |---|---|
-| Propose | Run `openspec new change <name>`. In `proposal.md` state outcome, exclusions and exact repository, path, operation and reason for every destination, including resulting main specs. Standard change artifacts and the archive move are implicit. Update scope before extending it. |
+| Propose | Run `openspec new change <name>`. In `proposal.md` state outcome, exclusions and exact repository, path, operation and reason for every destination, including resulting main specs. For changes touching code, wire, fixtures or schemas, link the milestone's 0C Technical Seam (`docs/engineering/seams/milestone-*.md`) in `proposal.md` or `design.md` (verified by `node scripts/check-seams.mjs`). Standard change artifacts and the archive move are implicit. Update scope before extending it. |
 | Specify | Write deltas under `specs/<capability>/spec.md` inside the change. Identify design or runtime scope, observable scenarios and exceptions. For a coordinated change with no requirements, set `skip_specs: true` in the change's `.openspec.yaml`. |
 | Design | In `design.md` record tradeoffs, dependencies and application order. Link durable explanations. |
 | Apply | Run `openspec instructions apply --change <name>`. Group checks by repo in `tasks.md`. Mark only verified work complete. Keep execution here and link the issue and PRs. |

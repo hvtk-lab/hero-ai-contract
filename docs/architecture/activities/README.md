@@ -31,6 +31,20 @@ flowchart TB
 | What could a hero learn? | Practice, recognition, disappointment, obligation or new evidence of ability. |
 | What can the bridge establish? | Direct observations, bounded changes and missing evidence. |
 
+## Player intervention
+
+From D213 onward, ask these questions for every activity, including work that normally proceeds without a prompt. Use the [player's role](../../vision/player-experience.md), what they can learn and the [available native controls](../../vision/native-game-integration.md) to explain the answers.
+
+| Moment | Questions to answer |
+|---|---|
+| Start | Can the player initiate it? Can NPCs initiate and complete it independently? |
+| Discovery | How could the player learn of it in time? Can they observe it or volunteer to participate? |
+| Influence | Who can the player advise, persuade or assist? Can an NPC resist or counteroffer? |
+| Intervention | Who can interrupt or redirect the work? What authority, access and time are required, and when does the opportunity expire? |
+| Afterward | What can the player learn about the outcome? What does each participant remember about the player's involvement, including after a rewind? |
+
+For example, a ruler who hears about a transfer may ask the officer to stay. If the game already moved the officer, preserve the move. Any request to return is a new action. Record an unavailable or unknown intervention point explicitly. Use the [roadmap](../../roadmap.md#design-topics) to revisit recurring questions in 0B.7.
+
 ## Where the distinctions matter
 
 - **Internal affairs.** A sponsor recommends an officer, a ruler approves service, and a city gains an administrator. Record the resulting faction and household separately. In technology research, distinguish an individual's contribution from a faction unlock.
