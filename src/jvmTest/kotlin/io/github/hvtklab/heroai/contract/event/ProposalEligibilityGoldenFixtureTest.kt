@@ -2,6 +2,9 @@ package io.github.hvtklab.heroai.contract.event
 
 import io.github.hvtklab.heroai.contract.ContractJsonPretty
 import io.github.hvtklab.heroai.contract.GoldenFixtureAssertions.assertMatchesGoldenFixture
+import io.github.hvtklab.heroai.contract.command.BondRepairResult
+import io.github.hvtklab.heroai.contract.command.BondRepairStatus
+import io.github.hvtklab.heroai.contract.command.BridgeAckCommandsRequest
 import io.github.hvtklab.heroai.contract.command.RevokeRelationCommand
 import io.github.hvtklab.heroai.contract.command.ServerCommandBatchResponse
 import io.github.hvtklab.heroai.contract.common.GameDate
@@ -13,8 +16,10 @@ import io.github.hvtklab.heroai.contract.social.model.BondType
 import io.github.hvtklab.heroai.contract.social.model.HeroPair
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.SiblingRole
+import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.social.observation.NativeFamilySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeScenarioProfileSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeSocialSnapshot
 import kotlin.test.Test
 
 class ProposalEligibilityGoldenFixtureTest {
@@ -25,7 +30,17 @@ class ProposalEligibilityGoldenFixtureTest {
             events = listOf(
                 DayTickEvent(
                     date = GameDate(200, 3, 1),
-                    heroes = listOf(HeroSnapshot(HeroId("anchor-A"), "A"), HeroSnapshot(HeroId("anchor-R"), "R")),
+                    heroes = listOf(
+                        HeroSnapshot(
+                            HeroId("anchor-A"),
+                            "A",
+                            nativeSocial = NativeSocialSnapshot(
+                                specialRelations = mapOf(HeroId("anchor-D") to SpecialRelationType.BROTHER),
+                                mutableBonds = mapOf(HeroId("anchor-D") to setOf(BondType.SWORN_BOND)),
+                            ),
+                        ),
+                        HeroSnapshot(HeroId("anchor-R"), "R"),
+                    ),
                     scenarioProfile = NativeScenarioProfileSnapshot(
                         profileId = "vanilla-example",
                         heroCatalogueSha256 = "0000000000000000000000000000000000000000000000000000000000000001",
@@ -91,6 +106,36 @@ class ProposalEligibilityGoldenFixtureTest {
             response,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<ServerCommandBatchResponse>(it) },
+        )
+    }
+
+    @Test
+    fun bondRepairAck() {
+        val ack = BridgeAckCommandsRequest(
+            campaignKey = CampaignKey("example-profile"),
+            commandIds = listOf(CommandId("cmd-revoke-direct"), CommandId("cmd-revoke-extended")),
+            sessionEpoch = 1,
+            appliedGameDay = 100,
+            repairResults = listOf(
+                BondRepairResult(
+                    commandId = CommandId("cmd-revoke-direct"),
+                    pair = HeroPair.of(HeroId("anchor-A"), HeroId("anchor-D")),
+                    status = BondRepairStatus.APPLIED,
+                ),
+                BondRepairResult(
+                    commandId = CommandId("cmd-revoke-extended"),
+                    pair = HeroPair.of(HeroId("anchor-A"), HeroId("anchor-R")),
+                    status = BondRepairStatus.APPLIED,
+                    restoredLevelAToB = RelationLevel.BEST_FRIEND,
+                    restoredLevelBToA = RelationLevel.GOOD_FRIEND,
+                ),
+            ),
+        )
+        assertMatchesGoldenFixture(
+            "bond-repair-ack.json",
+            ack,
+            encode = { ContractJsonPretty.encodeToString(it) },
+            decode = { ContractJsonPretty.decodeFromString<BridgeAckCommandsRequest>(it) },
         )
     }
 }

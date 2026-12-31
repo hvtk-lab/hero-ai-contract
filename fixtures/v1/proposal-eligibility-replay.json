@@ -32,7 +32,17 @@
                     "isCivil": false,
                     "merit": 0,
                     "historicalAffinity": {},
-                    "isPlayerCrush": false
+                    "isPlayerCrush": false,
+                    "nativeSocial": {
+                        "specialRelations": {
+                            "anchor-D": "BROTHER"
+                        },
+                        "mutableBonds": {
+                            "anchor-D": [
+                                "SWORN_BOND"
+                            ]
+                        }
+                    }
                 },
                 {
                     "heroId": "anchor-R",
