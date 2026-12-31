@@ -15,23 +15,26 @@ rules:
     - For substantial investigation list and link an optional research.md beside this proposal. Follow the research guidance in openspec/README.md.
   specs:
     - Compare existing guarantees and scenarios. Preserve earlier cases unless an approved change supersedes them. Distinguish proposed behavior from a tagged release.
-    - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario.
+    - Identify whether the subject is a design guarantee or runtime behavior. Give each requirement an observable scenario. For consequential changes, include the failure or boundary case most likely to break the guarantee.
     - Separate native facts, viewer knowledge and AI interpretations. Preserve unknowns.
   design:
+    - Trace one representative case across affected components. Consider missing evidence, partial failure, duplicate delivery, existing saves, rewind and player agency where relevant. Record only what changes the design.
     - Explain how the design fits accepted decisions. Flag new or reversed trade-offs for human decision. For Phase 0B consult the decision index in docs/architecture/domain-overview.md.
     - Explain decisions, alternatives, evidence limits and any cross-repository order. Link existing explanations. Keep change-specific tradeoffs here.
     - Link shared requirements and scenarios from engineering references. Update existing references first. Reserve ADRs for lasting choices and technical designs for complex implemented mechanisms.
   tasks:
     - For design work include an explicit semantic review before archive. Trace a boundary case across affected sources and record the result separately from automated checks.
-    - Group small checkboxes by repository and deliverable. Include validation of scope and relative links.
+    - Group small checkboxes by repository and deliverable. For consequential runtime changes, name the expected outcome and its test or runtime check in the same or an adjacent task. Include validation of scope and relative links.
     - If research.md exists, check its sources, limits and links. Route reusable evidence to its owner and keep one-time exploration in the change.
     - End with Handoff covering completed work, remaining work, decisions, blockers and next action.
 operations:
   apply:
     guidance:
+      - Reproduce regressions before fixing them when practical. Before marking a consequential change complete, try to break its riskiest assumption. Check the outcome and unintended side effects.
       - For design work update the owner first, reconcile related explanations and diagrams, and check references before retirement. Keep Phase 0B decision tables aligned with approved definitions.
       - Compare working trees with the proposal and preserve unrelated edits. Update tasks and handoff when pausing.
   archive:
     guidance:
+      - For runtime changes, trace one high-risk scenario from requirement through implementation to test or runtime evidence. Reconcile scope changes and leave unverified behavior open.
       - Check the semantic review and deferred decisions for design changes. Keep unresolved work open. Verify Phase 0B numbering with node scripts/check-decisions.mjs when relevant and leave the next open question in the handoff.
       - Verify each repository, strict validation and the handoff. Keep design guarantees distinct from runtime delivery. Never generate ADRs or technical designs automatically at archive time.
