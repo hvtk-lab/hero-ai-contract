@@ -1,26 +1,41 @@
 ## ADDED Requirements
 
 ### Requirement: Shared family evidence provenance
-The contract SHALL define a single canonical string enum `FamilyEvidenceSource` covering `SCENARIO`, `LIVE`, and `CURATED_HISTORICAL` so Server (`#68`) and Social Lookup (`#69`) share origin provenance without adding wire payload fields.
+The contract SHALL define a single canonical string enum `FamilyEvidenceSource` covering `SCENARIO`, `LIVE`, and `CURATED_HISTORICAL` so Server (`#68`) and Social Lookup (`#69`) share origin provenance without duplicating enum definitions.
 
 #### Scenario: Curated provenance preserved separately from native observations
 - **WHEN** a derived kinship path uses a curated historical supplement edge
 - **THEN** its step provenance carries `CURATED_HISTORICAL` while native `SCENARIO` and `LIVE` rows remain unmodified
 
-### Requirement: Verified vanilla gating for curated ancestry
-Curated `cao-v1` ancestry SHALL apply only when `DayTickEvent.scenarioProfile` carries a verified profile ID, matching audited catalogue SHA-256 hashes, a `scenarioKey` in the 23 vanilla scenarios, and matching loaded anchor records (including deceased anchors outside `heroes`). Unverified, modified, or legacy campaigns SHALL fall back to native-only evidence.
+### Requirement: Independent runtime verification for curated ancestry
+Curated `cao-v1` ancestry SHALL apply only when `DayTickEvent.scenarioProfile` independently satisfies all required loaded anchor links and roles, audited catalogue SHA-256 hashes, `profileId`, and a `scenarioKey` in the 23 vanilla scenarios. Stored DB rows SHALL detect contradictions only and SHALL NOT manufacture proof. Unverified runtime anchors SHALL NOT be stored as static `SCENARIO` evidence.
 
-#### Scenario: Deceased anchors still verify vanilla Guandu
-- **WHEN** Guandu (`S10102`) starts with Cao De and Cao Song in `Death` state outside `heroes` and supplies a matching `scenarioProfile` covering all five Cao anchors
-- **THEN** curated `cao-v1` ancestry is enabled without adding deceased heroes to the playable roster
+#### Scenario: Empty runtime anchors cannot verify from stored rows
+- **WHEN** `scenarioProfile` carries matching hashes and five empty runtime anchor records while stored `SCENARIO` edges contain the expected Cao links
+- **THEN** verification fails and curated `cao-v1` ancestry stays disabled
 
-#### Scenario: Modified campaign reusing vanilla IDs falls back
-- **WHEN** a campaign reports a vanilla `scenarioKey` but catalogue hashes or loaded Cao anchor records contradict or are missing
-- **THEN** curated `cao-v1` ancestry stays disabled for that campaign while native evidence remains active
+#### Scenario: Deceased anchors verify Guandu without entering playable roster
+- **WHEN** Guandu (`S10102`) starts with Cao De and Cao Song in `Death` state outside `heroes` and supplies a matching verified `scenarioProfile` covering all five Cao anchors
+- **THEN** curated `cao-v1` ancestry is enabled without adding deceased heroes to `heroes` or emitting placeholder IDs
+
+### Requirement: Shared child evidence across all heroes
+Shared-child checks for NPC romance/spouse repair SHALL inspect both parents' `CHILDREN` coverage and directed parent/child edges across all heroes (including deceased, off-roster, and generated heroes), distinguishing `PRESENT`, `ABSENT`, and `UNKNOWN`. Missing, incomplete, stale, or disputed evidence SHALL yield `UNKNOWN`.
+
+#### Scenario: Deceased or off-roster shared child preserves bond
+- **WHEN** two NPCs hold a `SPOUSE`, `LOVER`, or `BELOVED` bond and share a confirmed deceased or off-roster child
+- **THEN** the bond, parent links, and history are preserved with no repair command
+
+#### Scenario: Child by another partner alone does not block verified childless romance repair
+- **WHEN** complete `CHILDREN` coverage confirms two NPC lovers have no shared child (even if one has a child with another partner)
+- **THEN** shared-child status is `ABSENT` and non-spouse romance repair may proceed while preserving all parent links
+
+#### Scenario: Incomplete child evidence defers repair
+- **WHEN** either NPC's `CHILDREN` slot is unavailable, incomplete, stale, or disputed and no shared child is confirmed
+- **THEN** shared-child status is `UNKNOWN` and destructive repair is deferred
 
 ### Requirement: Anonymous intermediary boundaries
-Anonymous intermediary nodes created for curated ancestry SHALL use opaque non-historical identifiers (such as `placeholder:*`), SHALL never be written to native game records or persistent evidence tables, and SHALL never appear as actors, command targets, roster entries, search results, or player-facing names.
+Anonymous intermediary nodes created for curated ancestry SHALL use opaque non-historical identifiers (`placeholder:*`), SHALL never be written to native game records or persistent evidence tables, and SHALL never appear as actors, command targets, roster entries, search results, or player-facing names.
 
 #### Scenario: Anonymous ancestor connects cousins without leaking identity
 - **WHEN** `cao-v1` establishes the four first-cousin pairs and two uncle–nephew pairs among Cao Song, Cao Cao, Cao De, Cao Ren, and Cao Chun
-- **THEN** each pair triggers the `#66` relationship and proposal restriction in both directions while no placeholder ID or fabricated historical name appears in commands or notifications
+- **THEN** each pair triggers the `#66` relationship and proposal restriction in both directions while no placeholder ID or fabricated historical name appears in commands, rosters, or notifications

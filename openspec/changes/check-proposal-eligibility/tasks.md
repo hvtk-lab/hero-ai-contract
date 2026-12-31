@@ -32,12 +32,24 @@
 - [ ] Nero Nguyen verifies Guandu (`S10102`) T0–T7 on an isolated Steam save plus F6 `RelationLevels` downgrade save/reload persistence (Profile → Connection without duplicate cards) and records build, pair IDs, results, and limits on `#68`.
 
 ## 8. Review Fixes (`HVTK-Issue-68-Review-and-Fixes.md`)
-- [x] **F1 + F2 (`D1 = A`):** Added `NativeScenarioProfileSnapshot`, `DayTickEvent.scenarioProfile`, golden fixture, Bridge catalogue SHA-256 hashing + runtime Cao anchor capture (including deceased `WJ10816`/`WJ10819`), Server anchor recording under `SCENARIO`, and strict verifier requiring profile ID, audited hashes, and loaded anchors.
+- [x] **F1 + F2 (`D1 = A`):** Added `NativeScenarioProfileSnapshot`, `DayTickEvent.scenarioProfile`, golden fixture, Bridge catalogue SHA-256 hashing + runtime Cao anchor capture (including deceased `WJ10816`/`WJ10819`), Server anchor recording under `SCENARIO`, and verifier requiring profile ID, audited hashes, and loaded anchors.
 - [x] **F4:** Passed in-batch `latestRosterJson` directly into `handlePlayerDecision` with same-batch vs. split-batch, reversed-order, and duplicate-reply tests.
 - [x] **F3:** Extracted shared `FamilyKinshipResolver.PreparedFamilyGraph`, removed duplicated `computeCleanGraph` from `ProposalEligibility`, and cached unordered pair verdicts per snapshot.
-- [x] **F6 (`D2 = B`, `D3 = A`):** Added `RevokeRelationCommand` + golden fixture, Bridge `SpecialRelationsNormalizer` kinship priority + `ClearSworn`/`ClearNonSpouseRomance`/`SetRelationLevels` + `CommandExecutor` guard, and Server `REVOKED_KINSHIP` + NPC-only `KinshipBondReconciler` (player and `SPOUSE` untouched).
+- [x] **F6 (superseded blanket `D3 = A` spouse protection below):** Added `RevokeRelationCommand` + golden fixture, Bridge `SpecialRelationsNormalizer` kinship priority + `ClearSworn`/`ClearNonSpouseRomance`/`SetRelationLevels` + `CommandExecutor` guard, and Server `REVOKED_KINSHIP` + NPC-only `KinshipBondReconciler`.
 - [ ] **F5 (Deferred P3):** Pin genealogy catalogue version in Room before introducing any breaking `v2` curated family edit.
 
+## 9. Reconciliation Plan (`HVTK-Issue-68-Reconciliation-Plan.md`, R1–R6 & T01–T18)
+- [ ] Update OpenSpec deltas (`relationship-milestones`, `family-relationships`, `native-social-observations`) and Milestone 2 seam for R1–R6 and the shared-child policy.
+- [ ] Add `NativeSocialSnapshot.mutableBonds`, `BondRepairStatus`, `BondRepairResult`, and `BridgeAckCommandsRequest.repairResults` with golden fixtures and T18 round-trip tests.
+- [ ] **R2 (T04–T05):** Require loaded `scenarioProfile.anchorFamilies` independently in `VanillaCampaignVerifier`; keep unverified runtime anchors out of `SCENARIO` in `FamilyEvidenceRecorder`.
+- [ ] **R6 (T13–T14):** Retain campaign/session/cutoff-scoped proof for standalone replies and invalidate on rewind/switch.
+- [ ] **R3 (T06–T08, T10):** Emit `mutableBonds` from Bridge; recheck player/spouse/child/role immediately before mutation; verify both directions & levels without swallowing failures; emit `BondRepairResult`.
+- [ ] **R1 (T01–T03):** Seed before repair, use persisted row IDs, protect pending repairs from `DIVORCED`, and close stale local rows without native commands when complete absence is confirmed.
+- [ ] **R4 (T09–T10):** Derive viewer-directed direct kinship roles from `PreparedFamilyGraph` (`SAME_BLOOD`, `null` levels) without inventing labels.
+- [ ] **R5 (T11–T12):** Unify `BEST_FRIEND` cap across `FriendshipStages`, `KinshipBondReconciler`, `SocialOverviewService`, and Bridge while preserving unrelated `BONDED`.
+- [ ] **Child policy (T15–T17):** Enforce `SharedChildStatus` (`PRESENT`/`ABSENT`/`UNKNOWN`) across all heroes; keep unsupported native spouse separation disabled.
+- [ ] Run integrated checks across all three repos and complete Nero Nguyen's Guandu (`S10102`) live QA worksheet.
+
 ## Handoff
-- Branches: `feat/68-proposal-eligibility` in `hero-ai-contract` (`5909c9f`), `game-bridge` (`d69f663`, `404778b`), and `hero-ai-server` (`063e143`..`6b55d69`).
-- Next action: User reviews commits, pushes branches, publishes/pins Contract `v3.2.0`, and runs Guandu (`S10102`) T0–T7 + F6 `RelationLevels` Steam QA (**Nero Nguyen**).
+- Branches: `feat/68-proposal-eligibility` in `hero-ai-contract`, `game-bridge`, and `hero-ai-server`.
+- Verification gate: Complete section 9 (R1–R6, T01–T18) and live Guandu Steam QA before publishing Contract `v3.2.0` or merging.
