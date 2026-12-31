@@ -1,8 +1,11 @@
 package io.github.hvtklab.heroai.contract.event
 
 import io.github.hvtklab.heroai.contract.common.GameDate
+import io.github.hvtklab.heroai.contract.common.id.ClanId
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeClanSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeHouseholdSnapshot
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -15,4 +18,10 @@ data class DayTickEvent(
     val referencedHeroNames: Map<HeroId, String>? = null,
     /** Hero IDs explicitly confirmed deceased in the native world roster (`Death` status). */
     val deceasedHeroIds: Set<HeroId>? = null,
+    /** Static scenario gentry/clan records (`GentryInfo.json`), keyed by native [ClanId]. */
+    val scenarioClans: Map<ClanId, NativeClanSnapshot>? = null,
+    /** Live runtime clan records (`COFAFGHCFPE`), keyed by native [ClanId]. */
+    val liveClans: Map<ClanId, NativeClanSnapshot>? = null,
+    /** Active player's personal household retainer roster (`FDJBDOAONLG`). */
+    val playerHousehold: NativeHouseholdSnapshot? = null,
 ) : BridgeEvent
