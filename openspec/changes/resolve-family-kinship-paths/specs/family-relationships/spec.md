@@ -16,16 +16,16 @@ The server SHALL recompute supported family paths and quarantined claims from no
 - **THEN** the supporting evidence retains `observedDay = 100` and `effectiveDay = null` without treating day 100 as the start or end of parentage
 
 ### Requirement: Multi-generation descent path resolution
-The server SHALL derive parent, child, sibling, grandparent, grandchild, aunt, uncle, niece, nephew, and first-cousin paths in both directions from supported directed evidence (including deceased intermediaries), using `PARENT_SIBLING` or `SIBLING_CHILD` when sex is unknown or conflicting. Each path SHALL keep its supporting sources, directions, roles, and observation dates; reverse `CHILD` parental roles stay unspecified and explicit sibling reports remain usable.
+The server SHALL derive structural `PARENT`, `CHILD`, `SIBLING`, `GRANDPARENT`, `GRANDCHILD`, `PARENT_SIBLING`, `SIBLING_CHILD`, and `FIRST_COUSIN` paths in both directions from supported directed evidence (including deceased intermediaries) without guessing hero sex from family edges. Each path SHALL keep its supporting sources, directions, roles, lineage side, and observation dates; reverse `CHILD` parental roles stay unspecified and explicit sibling reports remain usable.
 
 #### Scenario: Shared deceased father with unknown, matching, or distinct mothers
 - **WHEN** Cao Pi and Cao Zhi both name deceased Cao Cao as father without a direct sibling record
 - **THEN** the paternal sibling path survives with full-versus-half unresolved while mothers are unknown, becomes full when both share the same maternal ID, and becomes half when they have distinct established maternal IDs
 
 #### Scenario: Evidence for a classification outside the route
-- **WHEN** two siblings share a father but have different established mothers, and a separate child names one sibling as father
-- **THEN** the paternal half-sibling explanation SHALL include the two maternal reports separately from the route
-- **AND** an uncle label relying on that separate child SHALL cite its father report, with no later evidence visible at an earlier cutoff
+- **WHEN** two siblings share a father but have different established mothers, and a child of one sibling queries the other sibling
+- **THEN** the paternal half-sibling and `PARENT_SIBLING` explanations SHALL include the two maternal reports in `classificationEvidence` separately from the route
+- **AND** an earlier cutoff before the second maternal report SHALL leave sibling certainty unresolved with no later evidence visible
 
 #### Scenario: Dual first-cousin paths and maternal control
 - **WHEN** Sun Ce and Sun Quan share Sun Jian and Lady Wu, and Sun Ce's daughter and Sun Deng are linked to their fathers

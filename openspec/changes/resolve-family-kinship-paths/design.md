@@ -4,7 +4,7 @@
 
 ## Goals / Non-Goals
 
-- **Goals:** Recompute `supportedPaths` and `quarantinedClaims` from non-reverted evidence active at a requested cutoff day; preserve `observedDay` separately from `effectiveDay` (`null` when unknown); derive parent, child, sibling (full/half/unresolved), grandparent, grandchild, aunt/uncle (`PARENT_SIBLING` when sex is unestablished), niece/nephew (`SIBLING_CHILD` when sex is unestablished), and first-cousin paths in both directions (including through deceased intermediaries and preserving each distinct lineage path, source, direction, and observation date); quarantine conflicting or impossible ancestry without input-order bias; keep unrelated clean paths intact.
+- **Goals:** Recompute `supportedPaths` and `quarantinedClaims` from non-reverted evidence active at a requested cutoff day; preserve `observedDay` separately from `effectiveDay` (`null` when unknown); derive structural `PARENT`, `CHILD`, `SIBLING` (full/half/unresolved), `GRANDPARENT`, `GRANDCHILD`, `PARENT_SIBLING` (aunt/uncle), `SIBLING_CHILD` (niece/nephew), and `FIRST_COUSIN` paths in both directions (including through deceased intermediaries and preserving each distinct lineage path, source, direction, and observation date); quarantine conflicting or impossible ancestry without input-order bias; keep unrelated clean paths intact.
 - **Non-Goals:** No Room 10 migration or schema change; no wire DTO or golden fixture change; no Bridge capture change; no changes to legacy `special_relations`, adoption, marriage, oaths, clan recognition, proposal rules (`#67`/`#68`), or viewer-facing UI lookup (`#69`).
 
 ## Decisions
@@ -20,7 +20,7 @@
    - Detect `ANCESTRY_CYCLE` via strongly connected components (Tarjan's algorithm) on the remaining parent-child graph so every edge participating in a cycle is quarantined symmetrically while acyclic branches survive.
    - After parent quarantine, exclude explicit sibling claims when both clean parent sets have two members and no overlap. Keep the claims reviewable as `DISJOINT_SIBLING_PARENTS`.
 5. **Derived path deduplication:** Group supporting evidence steps (`source`, `slot`, `role`, `direction`, `observedDay`, `effectiveDay`) on each genealogical hop so every distinct lineage route (for example, Sun Jian and Lady Wu for first cousins) produces its own `FamilyKinshipPath` without exponential duplication across `SCENARIO` and `LIVE` sources.
-   - Keep observations used to classify full or half siblings and sex-specific labels in `classificationEvidence` when the route does not already cite them. Preserve their stored direction and observation date.
+   - Keep observations used to classify full or half siblings in `classificationEvidence` when the route does not already cite them. Preserve their stored direction and observation date. Gendered UI labels (such as aunt/uncle or grandmother/grandson) remain a presentation concern for `#69` using hero metadata rather than sex heuristics on family edges.
 6. **Separation from non-descent ties:** `FamilyKinshipResolver` reads only `family_evidence_edges` and `family_evidence_coverage`. Adoption, marriage, oaths, clan recognition, and shared surnames never supply descent paths.
 7. **Component-scoped quarantine output:** `resolve(heroA, heroB, day)` returns quarantined claims in the connected component(s) touching `heroA` or `heroB` (across both supported and quarantined edges) so unrelated families in the same campaign do not clutter a clean query while disputes involving a queried hero (or their clean maternal line) remain visible.
 
