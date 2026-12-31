@@ -59,3 +59,19 @@ The server SHALL leave player bonds, non-kin bonds, and disputed/clan-only bonds
 #### Scenario: Stale local rows repaired without native command
 - **WHEN** complete native observations confirm an invalid bond is already absent while Server rows remain active
 - **THEN** Server closes the stale rows with `REVOKED_KINSHIP` without emitting a native command; unavailable observations alone never end a bond
+
+#### Scenario: A refused removal cannot change history
+- **WHEN** an oath removal receives missing, mismatched or incomplete proof
+- **THEN** the Server SHALL keep the repair pending without ending either row. A protected or superseded result SHALL retire that request without applying it.
+
+#### Scenario: Protected romance coexists with an oath
+- **WHEN** NPC relatives with a shared child have both an oath and a romance
+- **THEN** only the oath may end and the romance, child links and relationship levels SHALL survive
+
+#### Scenario: First proof of kinship coincides with native disappearance
+- **WHEN** a complete snapshot first shows a common father and the previous oath is gone in both directions
+- **THEN** the Server SHALL close those rows locally without divorce history. One missing direction SHALL defer closure.
+
+#### Scenario: An obsolete delivery encounters newer levels
+- **WHEN** the original bond is absent and newer levels differ from a stale command
+- **THEN** Bridge SHALL preserve them unless the current operation has proven partial progress

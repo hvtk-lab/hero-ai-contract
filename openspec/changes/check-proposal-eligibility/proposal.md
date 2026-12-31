@@ -5,6 +5,7 @@
 ## What Changes
 
 - Add canonical `FamilyEvidenceSource` (`SCENARIO`, `LIVE`, `CURATED_HISTORICAL`) in `hero-ai-contract` (`src/commonMain`) so Server (`#68`) and future Social Lookup (`#69`) share one origin enum.
+- Tie each repair to its source observation with optional `repairSnapshotId` on the tick and command. Earlier readers can decode the wire format. Rebuild JVM consumers against the changed constructors.
 - Add optional `DayTickEvent.scenarioProfile` (`NativeScenarioProfileSnapshot`) carrying audited build `27142855` catalogue SHA-256 hashes and loaded runtime Cao anchor family snapshots (including deceased anchors outside `heroes`), verified **independently** of stored DB rows (R2).
 - Add optional `NativeSocialSnapshot.mutableBonds` (`Map<HeroId, Set<BondType>>?`) so blood roles in `specialRelations` never hide simultaneous `SWORN_BOND`, `BELOVED`, `LOVER`, or `SPOUSE` bonds (R4).
 - Add `RevokeRelationCommand` (`SWORN_BOND`/`BELOVED`/`LOVER`, never `SPOUSE`) with optional directional `RelationLevel?` restoration, plus optional `BridgeAckCommandsRequest.repairResults` (`List<BondRepairResult>?`) carrying explicit Bridge verification outcomes (`APPLIED`, `ALREADY_APPLIED`, `SUPERSEDED`, `INCOMPLETE`, `SKIPPED_PROTECTED`) so transport ack alone never establishes repair completion (R3).
@@ -29,14 +30,14 @@ Implements `#68` on top of `#65`–`#67` in [Milestone 2 · 0C Technical Seam](.
 | hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource.kt` | Shared provenance (`SCENARIO`, `LIVE`, `CURATED_HISTORICAL`). |
 | hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot.kt` | Optional runtime profile ID, catalogue hashes, and anchor families. |
 | hero-ai-contract | Edit | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot.kt` | Add optional `mutableBonds` independent of `specialRelations` (R4). |
-| hero-ai-contract | Edit | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/event/DayTickEvent.kt` | Carry optional `scenarioProfile`. |
-| hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/RevokeRelationCommand.kt` | Non-`SPOUSE` NPC kinship revocation with optional friendship levels. |
+| hero-ai-contract | Edit | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/event/DayTickEvent.kt` | Carry optional `scenarioProfile` and `repairSnapshotId`. |
+| hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/RevokeRelationCommand.kt` | Scope NPC revocation to one capture with optional friendship levels. |
 | hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/BondRepairStatus.kt` | Explicit repair verification outcomes (R3). |
 | hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/BondRepairResult.kt` | Per-command verified repair outcome payload (R3). |
 | hero-ai-contract | Edit | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest.kt` | Carry optional `repairResults` alongside acked command IDs (R3). |
 | hero-ai-contract | Edit | `api/contract.api` | Record additive public Contract API. |
-| hero-ai-contract | Edit | `fixtures/v1/proposal-eligibility-replay.json` | Golden fixture for `scenarioProfile` and `mutableBonds`. |
-| hero-ai-contract | Edit | `fixtures/v1/revoke-relation-command.json` | Golden fixture for `RevokeRelationCommand`. |
+| hero-ai-contract | Add | `fixtures/v1/proposal-eligibility-replay.json` | Golden fixture for `scenarioProfile` and `mutableBonds`. |
+| hero-ai-contract | Add | `fixtures/v1/revoke-relation-command.json` | Golden fixture for `RevokeRelationCommand`. |
 | hero-ai-contract | Add | `fixtures/v1/bond-repair-ack.json` | Golden fixture for `BridgeAckCommandsRequest.repairResults`. |
 | hero-ai-contract | Edit | `docs/engineering/seams/milestone-2-relationship-graph.md` | Align `#68` seam, wire additions, and repair/child policy. |
 | hero-ai-contract | Edit | `openspec/specs/relationship-milestones/spec.md` | Sync at archive. |
@@ -59,22 +60,53 @@ Implements `#68` on top of `#65`–`#67` in [Milestone 2 · 0C Technical Seam](.
 | game-bridge | Edit | `tests/Hvtk.Bridge.Tests/Interop/SpecialRelationsNormalizerTests.cs` | Test kinship priority and friendship code map. |
 | game-bridge | Add | `tests/Hvtk.Bridge.Tests/Interop/BondRepairGuardTests.cs` | Test T06–T08 protected/partial/duplicate repair outcomes. |
 | hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/CuratedGenealogyCatalogue.kt` | Static versioned `cao-v1` catalogue (`placeholder:*`). |
-| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/VanillaCampaignVerifier.kt` | Independently verify loaded runtime anchors (R2). |
-| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/ProposalEligibility.kt` | Reuse shared `PreparedFamilyGraph` + compute `SharedChildStatus`. |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/VanillaCampaignVerifier.kt` | Independently verify loaded runtime anchors (R2). |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/ProposalEligibility.kt` | Reuse shared `PreparedFamilyGraph` + compute `SharedChildStatus`. |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/FamilyKinshipResolver.kt` | Shared `PreparedFamilyGraph` and graph-derived direct role lookup (R4). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/Relationship.kt` | Shared friendship restoration & capped-level rule (R5). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/SpecialRelationLifecycle.kt` | Add `REVOKED_KINSHIP`. |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/FamilyEvidenceRecorder.kt` | Keep runtime anchors separate from static `SCENARIO` evidence (R2). |
-| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/KinshipBondReconciler.kt` | Persisted row IDs, graph-derived direct roles, `SharedChildStatus` gate, capped friendship (R1, R4, R5). |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/service/KinshipBondReconciler.kt` | Persisted row IDs, graph-derived direct roles, `SharedChildStatus` gate, capped friendship (R1, R4, R5). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/SpecialRelationReconciler.kt` | Protect pending kinship repairs from ordinary `DIVORCED` path (R1). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/EventIngestionService.kt` | Seed before repair, persist before reconcile, retain scoped proof for standalone replies (R1, R6). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/CommandQueueService.kt` | Record/validate explicit `BondRepairResult` completions (R3). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/SocialOverviewService.kt` | Apply shared capped friendship level for extended-kin pairs (R5). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt` | Invalidate cached session/campaign profile proof on rewind/switch (R6). |
-| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/HeroAiApplication.kt` | Wire `familyEvidenceDao` into `SocialOverviewService`. |
-| hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/KinshipBondReconcilerTest.kt` | T01–T03, T09–T12, T15–T17. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/HeroAiApplication.kt` | Wire family evidence into lookup and transactional repair completion into the command queue. |
+| hero-ai-server | Add | `src/test/kotlin/io/github/hvtklab/heroai/server/service/KinshipBondReconcilerTest.kt` | T01–T03, T09–T12, T15–T17. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/EventToCommandFlowTest.kt` | T01–T03, T13–T14 end-to-end replay, standalone reply, rewind. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt` | T04–T05, T14 timeline verification. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/SocialOverviewServiceTest.kt` | T11–T12 lookup level parity vs unrelated `BONDED` control. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/CampaignIsolationAndRewindTest.kt` | T02, T14 isolation and rewind. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/CommandAckQueueTest.kt` | T07–T08 explicit repair result ack handling. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/StoredCommand.kt` | Keep the staged repair local to the pending command and remove it before transport. |
+| hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/service/KinshipRepair.kt` | Validate the staged role, row IDs and replacement on completion. |
+| hero-ai-server | Add | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/CuratedGenealogyAndVerifierTest.kt` | Reject a reversed or missing father slot. |
+| game-bridge | Add | `src/Hvtk.Bridge.Plugin/Interop/Bonds/BondRepairVerifier.cs` | Reject obsolete repairs and verify partial retries. |
+| game-bridge | Edit | `docs/native/relationship-verification.md` | Record control, failed replay and required native observations. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/NativeSocialRules.kt` | Keep friendship cap across simulation updates. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeSocialShadowReconciler.kt` | Use the relationship level for native diagnostics. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/NativeOutgoingReconciler.kt` | Exclude pending repairs from ghost removal. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/infra/database/dao/PendingCommandDao.kt` | Keep refused row identities scoped to their timeline. |
+| hero-ai-contract | Add | `src/commonTest/kotlin/io/github/hvtklab/heroai/contract/event/ProposalEligibilityWireTest.kt` | Verify legacy decoding and refusal of marriage commands. |
+| hero-ai-contract | Add | `src/commonTest/kotlin/io/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSourceTest.kt` | Check stable source names in serialized evidence. |
+| hero-ai-contract | Add | `src/jvmTest/kotlin/io/github/hvtklab/heroai/contract/event/ProposalEligibilityGoldenFixtureTest.kt` | Check the capture ID and proof across Kotlin and C# fixtures. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/PlayerDecisionProcessor.kt` | Pass the scoped family snapshot to the reply handlers. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/SocialDayTickCoordinator.kt` | Seed first and evaluate current evidence before monthly choices. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/MonthlyMajorEventsProcessor.kt` | Check all proposal paths before prompts and automatic bonds. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/ProposalDecisionHandler.kt` | Withdraw newly prohibited offers without a rejection. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/RomanceEligibility.kt` | Apply biological restrictions to confession and marriage. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/SwornBrotherhoodHandler.kt` | Guard oath creation and fallback selection. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/rivalry/LoveRivalDecisionHandler.kt` | Check the actual suitor and crush before changing points. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/FamilyEvidenceModel.kt` | Reuse the canonical Contract provenance type. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/MajorEventModels.kt` | Carry family decisions through monthly processing. |
+| hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/PlayerDecisionProcessorTest.kt` | Exercise the pending choice routing. |
+| hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/MonthlyMajorEventsProcessorTest.kt` | Keep clan-only proposals available. |
+| hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/ProposalDecisionHandlerTest.kt` | Check acceptance, withdrawal and rejection side effects. |
+| hero-ai-server | Add | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/ProposalEligibilityTest.kt` | Cover the #66 table and disputed paths. |
+| hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/rivalry/LoveRivalDecisionHandlerTest.kt` | Exercise all rival reply outcomes. |
+| game-bridge | Edit | `src/Hvtk.Bridge.Core/Sync/BridgeConnection.cs` | Send dated command outcomes with acknowledgments. |
+| game-bridge | Edit | `src/Hvtk.Bridge.Core/Sync/WorldSession.cs` | Keep command outcomes scoped to the loaded world. |
+| game-bridge | Edit | `src/Hvtk.Bridge.Plugin/Interop/Runtime/GameMetadata.cs` | Capture the installed catalogue identity. |
+| game-bridge | Edit | `tests/Hvtk.Bridge.Tests/Hvtk.Bridge.Tests.csproj` | Compile the pure repair verifier in the test project. |
+| hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/SocialDayTickCoordinatorTest.kt` | Verify a pending repair cannot generate journal or score changes during catch-up. |

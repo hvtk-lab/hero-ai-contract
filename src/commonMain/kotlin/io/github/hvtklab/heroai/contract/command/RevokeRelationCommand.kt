@@ -22,6 +22,8 @@ data class RevokeRelationCommand(
     val relation: BondType,
     val restoredLevelAToB: RelationLevel? = null,
     val restoredLevelBToA: RelationLevel? = null,
+    /** Opaque Bridge capture identity. Absent on older peers, which cannot authorize a native repair. */
+    val repairSnapshotId: String? = null,
 ) : ServerCommand {
     init {
         require(relation != BondType.SPOUSE) {

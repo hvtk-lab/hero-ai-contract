@@ -41,15 +41,15 @@
 ## 9. Reconciliation Plan (`HVTK-Issue-68-Reconciliation-Plan.md`, R1–R6 & T01–T18)
 - [x] Update OpenSpec deltas (`relationship-milestones`, `family-relationships`, `native-social-observations`) and Milestone 2 seam for R1–R6 and the shared-child policy.
 - [x] Add `NativeSocialSnapshot.mutableBonds`, `BondRepairStatus`, `BondRepairResult`, and `BridgeAckCommandsRequest.repairResults` with golden fixtures and T18 round-trip tests.
-- [x] **R2 (T04–T05):** Require loaded `scenarioProfile.anchorFamilies` independently in `VanillaCampaignVerifier`; keep unverified runtime anchors out of `SCENARIO` in `FamilyEvidenceRecorder`.
-- [x] **R6 (T13–T14):** Retain campaign/session/cutoff-scoped proof for standalone replies and invalidate on rewind/switch.
-- [x] **R3 (T06–T08, T10):** Emit `mutableBonds` from Bridge; recheck player/spouse/child/role immediately before mutation; verify both directions & levels without swallowing failures; emit `BondRepairResult`.
-- [x] **R1 (T01–T03):** Seed before repair, use persisted row IDs, protect pending repairs from `DIVORCED`, and close stale local rows without native commands when complete absence is confirmed.
-- [x] **R4 (T09–T10):** Derive viewer-directed direct kinship roles from `PreparedFamilyGraph` (`SAME_BLOOD`, `null` levels) without inventing labels.
-- [x] **R5 (T11–T12):** Unify `BEST_FRIEND` cap across `FriendshipStages`, `KinshipBondReconciler`, `SocialOverviewService`, and Bridge while preserving unrelated `BONDED`.
-- [x] **Child policy (T15–T17):** Enforce `SharedChildStatus` (`PRESENT`/`ABSENT`/`UNKNOWN`) across all heroes; keep unsupported native spouse separation disabled.
+- [ ] **R2 (T04–T05):** Require loaded `scenarioProfile.anchorFamilies` independently in `VanillaCampaignVerifier`; keep unverified runtime anchors out of `SCENARIO` in `FamilyEvidenceRecorder`.
+- [ ] **R6 (T13–T14):** Retain campaign/session/cutoff-scoped proof for standalone replies and invalidate on rewind/switch.
+- [ ] **R3 (T06–T08, T10):** Emit `mutableBonds` from Bridge; recheck player/spouse/child/role immediately before mutation; verify both directions & levels without swallowing failures; emit `BondRepairResult`.
+- [ ] **R1 (T01–T03):** Seed before repair, use persisted row IDs, protect pending repairs from `DIVORCED`, and close stale local rows without native commands when complete absence is confirmed.
+- [ ] **R4 (T09–T10):** Derive viewer-directed direct kinship roles from `PreparedFamilyGraph` (`SAME_BLOOD`, `null` levels) without inventing labels.
+- [ ] **R5 (T11–T12):** Unify `BEST_FRIEND` cap across `FriendshipStages`, `KinshipBondReconciler`, `SocialOverviewService`, and Bridge while preserving unrelated `BONDED`.
+- [ ] **Child policy (T15–T17):** Enforce `SharedChildStatus` (`PRESENT`/`ABSENT`/`UNKNOWN`) across all heroes; keep unsupported native spouse separation disabled.
 - [ ] Run Nero Nguyen's Guandu (`S10102`) live QA worksheet (save/reload, Profile → Connection, repair/rewind proof).
 
 ## Handoff
-- Branches: `feat/68-proposal-eligibility` in `hero-ai-contract`, `game-bridge`, and `hero-ai-server`.
-- Automated checks green across all three repos; remaining gates before publishing Contract `v3.2.0` or merging: Nero Nguyen's Guandu (`S10102`) live Steam QA worksheet. Native spouse separation remains disabled until verified with save/reload proof; F5 remains deferred.
+
+Reopened after the eight failures in [#68](https://github.com/hvtk-lab/hero-ai-contract/issues/68). Verify staged completion, protected roles, stale delivery, local disappearance, runtime anchors, viewer roles, level parity and reply fallback before release. Native proof is outstanding.

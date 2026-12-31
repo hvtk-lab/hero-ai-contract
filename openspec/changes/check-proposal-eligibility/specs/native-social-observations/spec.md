@@ -17,3 +17,7 @@
 #### Scenario: Partial or protected repair remains distinguishable from applied
 - **WHEN** Bridge encounters a one-sided write failure or a newly discovered spouse during a queued repair
 - **THEN** `repairResults` reports `INCOMPLETE` or `SKIPPED_PROTECTED` rather than `APPLIED`, and legacy `RevokeRelationCommand` continues rejecting `SPOUSE`
+
+#### Scenario: Replaying an old repair against a new oath
+- **WHEN** the current world or capture no longer matches the command’s optional `repairSnapshotId`
+- **THEN** the Bridge SHALL return SUPERSEDED without touching the current bond or its levels. A legacy tick without this capability SHALL NOT authorize a new native repair.

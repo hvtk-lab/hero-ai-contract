@@ -20,7 +20,8 @@
             },
             "relation": "BELOVED",
             "restoredLevelAToB": "BEST_FRIEND",
-            "restoredLevelBToA": "GOOD_FRIEND"
+            "restoredLevelBToA": "GOOD_FRIEND",
+            "repairSnapshotId": "capture-42"
         }
     ]
 }

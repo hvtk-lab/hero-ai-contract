@@ -111,7 +111,8 @@
                         }
                     }
                 }
-            }
+            },
+            "repairSnapshotId": "capture-42"
         }
     ],
     "sessionEpoch": 1,

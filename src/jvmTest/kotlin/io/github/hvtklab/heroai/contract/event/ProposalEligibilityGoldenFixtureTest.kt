@@ -29,6 +29,7 @@ class ProposalEligibilityGoldenFixtureTest {
             campaignKey = CampaignKey("example-profile"),
             events = listOf(
                 DayTickEvent(
+                    repairSnapshotId = "capture-42",
                     date = GameDate(200, 3, 1),
                     heroes = listOf(
                         HeroSnapshot(
@@ -94,6 +95,7 @@ class ProposalEligibilityGoldenFixtureTest {
                 ),
                 RevokeRelationCommand(
                     commandId = CommandId("cmd-revoke-extended"),
+                    repairSnapshotId = "capture-42",
                     pair = HeroPair.of(HeroId("anchor-A"), HeroId("anchor-R")),
                     relation = BondType.BELOVED,
                     restoredLevelAToB = RelationLevel.BEST_FRIEND,

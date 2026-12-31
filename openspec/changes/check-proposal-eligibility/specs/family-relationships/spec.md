@@ -39,3 +39,7 @@ Anonymous intermediary nodes created for curated ancestry SHALL use opaque non-h
 #### Scenario: Anonymous ancestor connects cousins without leaking identity
 - **WHEN** `cao-v1` establishes the four first-cousin pairs and two uncle–nephew pairs among Cao Song, Cao Cao, Cao De, Cao Ren, and Cao Chun
 - **THEN** each pair triggers the `#66` relationship and proposal restriction in both directions while no placeholder ID or fabricated historical name appears in commands, rosters, or notifications
+
+#### Scenario: A reverse child entry cannot replace a father
+- **WHEN** Cao Song lists Cao De as a child but Cao De reports no father or reports Cao Song only as mother
+- **THEN** the verifier SHALL disable the curated supplement while leaving native evidence available

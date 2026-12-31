@@ -27,4 +27,6 @@ data class DayTickEvent(
     val playerHousehold: NativeHouseholdSnapshot? = null,
     /** Optional runtime identity proof and anchor family records for vanilla profile verification (`#68`). */
     val scenarioProfile: NativeScenarioProfileSnapshot? = null,
+    /** Opaque Bridge capture identity. Absent on older peers, which cannot authorize a native repair. */
+    val repairSnapshotId: String? = null,
 ) : BridgeEvent
