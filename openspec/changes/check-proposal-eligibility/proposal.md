@@ -5,7 +5,7 @@
 ## What Changes
 
 - Add canonical `FamilyEvidenceSource` (`SCENARIO`, `LIVE`, `CURATED_HISTORICAL`) in `hero-ai-contract` (`src/commonMain`) so Server (`#68`) and future Social Lookup (`#69`) share one origin enum.
-- Tie each repair to its source observation with optional `repairSnapshotId` on the tick and command. Earlier readers can decode the wire format. Rebuild JVM consumers against the changed constructors.
+- Tie each repair to its loaded world with optional `repairSnapshotId` on the tick and command. Earlier readers can decode the wire format. Rebuild JVM consumers against the changed constructors.
 - Add optional `DayTickEvent.scenarioProfile` (`NativeScenarioProfileSnapshot`) carrying audited build `27142855` catalogue SHA-256 hashes and loaded runtime Cao anchor family snapshots (including deceased anchors outside `heroes`), verified **independently** of stored DB rows (R2).
 - Add optional `NativeSocialSnapshot.mutableBonds` (`Map<HeroId, Set<BondType>>?`) so blood roles in `specialRelations` never hide simultaneous `SWORN_BOND`, `BELOVED`, `LOVER`, or `SPOUSE` bonds (R4).
 - Add `RevokeRelationCommand` (`SWORN_BOND`/`BELOVED`/`LOVER`, never `SPOUSE`) with optional directional `RelationLevel?` restoration, plus optional `BridgeAckCommandsRequest.repairResults` (`List<BondRepairResult>?`) carrying explicit Bridge verification outcomes (`APPLIED`, `ALREADY_APPLIED`, `SUPERSEDED`, `INCOMPLETE`, `SKIPPED_PROTECTED`) so transport ack alone never establishes repair completion (R3).
@@ -31,7 +31,7 @@ Implements `#68` on top of `#65`–`#67` in [Milestone 2 · 0C Technical Seam](.
 | hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/social/observation/NativeScenarioProfileSnapshot.kt` | Optional runtime profile ID, catalogue hashes, and anchor families. |
 | hero-ai-contract | Edit | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/social/observation/NativeSocialSnapshot.kt` | Add optional `mutableBonds` independent of `specialRelations` (R4). |
 | hero-ai-contract | Edit | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/event/DayTickEvent.kt` | Carry optional `scenarioProfile` and `repairSnapshotId`. |
-| hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/RevokeRelationCommand.kt` | Scope NPC revocation to one capture with optional friendship levels. |
+| hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/RevokeRelationCommand.kt` | Scope NPC revocation to one loaded world with optional friendship levels. |
 | hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/BondRepairStatus.kt` | Explicit repair verification outcomes (R3). |
 | hero-ai-contract | Add | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/BondRepairResult.kt` | Per-command verified repair outcome payload (R3). |
 | hero-ai-contract | Edit | `src/commonMain/kotlin/io/github/hvtklab/heroai/contract/command/BridgeAckCommandsRequest.kt` | Carry optional `repairResults` alongside acked command IDs (R3). |
@@ -54,7 +54,7 @@ Implements `#68` on top of `#65`–`#67` in [Milestone 2 · 0C Technical Seam](.
 | game-bridge | Edit | `src/Hvtk.Bridge.Plugin/Interop/World/NativeRelationCodes.cs` | Add positive friendship restoration code map (1–4). |
 | game-bridge | Edit | `src/Hvtk.Bridge.Plugin/Interop/World/WorldInterop.cs` | Return verified `BondRepairResult` from `RevokeBond`; never write levels on skipped removal. |
 | game-bridge | Edit | `src/Hvtk.Bridge.Plugin/Commands/CommandExecutor.cs` | Enforce guards, handle `BondRepairStatus` outcomes without false ack. |
-| game-bridge | Edit | `src/Hvtk.Bridge.Plugin/Lifecycle/WorldLifecycleCoordinator.cs` | Attach `scenarioProfile` on `DayTick`. |
+| game-bridge | Edit | `src/Hvtk.Bridge.Plugin/Lifecycle/WorldLifecycleCoordinator.cs` | Attach `scenarioProfile` and reuse the world repair ID across day captures. |
 | game-bridge | Edit | `tests/Hvtk.Bridge.Tests/Wire/WireTests.cs` | Round-trip T18 fixtures including `mutableBonds` and `bond-repair-ack.json`. |
 | game-bridge | Add | `tests/Hvtk.Bridge.Tests/Interop/ScenarioProfileCaptureTests.cs` | Verify hash gating and deceased anchor capture. |
 | game-bridge | Edit | `tests/Hvtk.Bridge.Tests/Interop/SpecialRelationsNormalizerTests.cs` | Test kinship priority and friendship code map. |
@@ -72,7 +72,7 @@ Implements `#68` on top of `#65`–`#67` in [Milestone 2 · 0C Technical Seam](.
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/CommandQueueService.kt` | Record/validate explicit `BondRepairResult` completions (R3). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/SocialOverviewService.kt` | Apply shared capped friendship level for extended-kin pairs (R5). |
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/service/SessionService.kt` | Invalidate cached session/campaign profile proof on rewind/switch (R6). |
-| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/HeroAiApplication.kt` | Wire family evidence into lookup and transactional repair completion into the command queue. |
+| hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/HeroAiApplication.kt` | Wire family and organization evidence into lookup and transactional repair completion into the command queue. |
 | hero-ai-server | Add | `src/test/kotlin/io/github/hvtklab/heroai/server/service/KinshipBondReconcilerTest.kt` | T01–T03, T09–T12, T15–T17. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/EventToCommandFlowTest.kt` | T01–T03, T13–T14 end-to-end replay, standalone reply, rewind. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/BridgeTimelineTest.kt` | T04–T05, T14 timeline verification. |

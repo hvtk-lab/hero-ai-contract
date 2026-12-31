@@ -19,5 +19,10 @@
 - **THEN** `repairResults` reports `INCOMPLETE` or `SKIPPED_PROTECTED` rather than `APPLIED`, and legacy `RevokeRelationCommand` continues rejecting `SPOUSE`
 
 #### Scenario: Replaying an old repair against a new oath
-- **WHEN** the current world or capture no longer matches the command’s optional `repairSnapshotId`
+- **WHEN** the loaded world after exit, reload, rewind or player change no longer matches the command’s optional `repairSnapshotId`
 - **THEN** the Bridge SHALL return SUPERSEDED without touching the current bond or its levels. A legacy tick without this capability SHALL NOT authorize a new native repair.
+
+#### Scenario: Repair delivery crosses a day boundary
+- **WHEN** a repair arrives or retries during or after a later day capture in the same uninterrupted world
+- **THEN** Bridge SHALL reuse the world repair ID, retain partial progress for that command and recheck live protections and readback before reporting success
+- **AND** leaving the world SHALL discard partial progress and invalidate that ID

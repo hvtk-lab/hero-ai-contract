@@ -33,7 +33,7 @@ flowchart TD
     B -->|Yes| D{Exact role removable?}
     D -->|Protected or unknown| C
     D -->|Complete local absence| F[Close matching rows once]
-    D -->|Native role present| G[Stage repair for this capture]
+    D -->|Native role present| G[Stage repair for this world]
     G --> H{Bridge result}
     H -->|Verified| F
     H -->|Incomplete| I[Retry only verified remaining work]
@@ -48,4 +48,4 @@ For example, an oath and a protected romance may coexist. Remove only the oath a
 
 Missing proof after restart can require another tick. An explicit incompatible profile instead uses native evidence. Neither a reverse child list nor a mother slot can stand in for a required father slot.
 
-**Snapshot identity.** A fresh opaque `repairSnapshotId` on each captured DayTick scopes Bridge writes to that capture. Echo it on the command. Older ticks still decode but cannot authorize a native removal. A new capture retires an obsolete intent and permits reevaluation. Verified partial progress is local to the same operation. An absent role alone never authorizes new writes.
+**Loaded world identity.** Each WorldSession supplies one opaque `repairSnapshotId` across day captures. Server echoes it on each repair. Polling and incomplete retries may cross midnight. Bridge retains progress by command ID until world exit, then clears it. Reload, rewind and player change create a new world. Missing or mismatched IDs cannot authorize removal. Recheck live guards on every attempt. An absent role alone never authorizes new writes. The ID cannot distinguish an identical bond removed and recreated between observations.

@@ -75,3 +75,7 @@ The server SHALL leave player bonds, non-kin bonds, and disputed/clan-only bonds
 #### Scenario: An obsolete delivery encounters newer levels
 - **WHEN** the original bond is absent and newer levels differ from a stale command
 - **THEN** Bridge SHALL preserve them unless the current operation has proven partial progress
+
+#### Scenario: Lookup checks the same clan evidence as ingestion
+- **WHEN** scenario clan membership or explicit empty coverage contradicts Cao anchors at the lookup cutoff
+- **THEN** Social Lookup SHALL reject curated ancestry for that campaign and evaluate the friendship cap using native kinship alone
