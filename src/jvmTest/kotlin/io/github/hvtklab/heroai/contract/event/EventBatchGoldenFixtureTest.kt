@@ -252,6 +252,20 @@ class EventBatchGoldenFixtureTest {
                     spouse = emptySet(),
                 ),
             ),
+            NativeSocialSnapshot(
+                bonds = NativeBondSnapshot(
+                    romance = mapOf(HeroId("hero_beloved") to BondType.BELOVED),
+                    spouse = emptySet(),
+                    unclassifiedRomance = setOf(HeroId("hero_unknown_romance")),
+                ),
+            ),
+            NativeSocialSnapshot(
+                bonds = NativeBondSnapshot(
+                    romance = emptyMap(),
+                    spouse = emptySet(),
+                    unclassifiedRomance = setOf(HeroId("hero_npc_romance")),
+                ),
+            ),
         )
         assertMatchesGoldenFixture(
             fileName = "native-bond-slots.json",

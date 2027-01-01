@@ -1,11 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Independent mutable bond snapshot
-The wire SHALL replace collapsed `specialRelations` and `mutableBonds` fields on `NativeSocialSnapshot` with `bonds: NativeBondSnapshot?` containing independent nullable `sworn`, `romance`, and `spouse` slots. Each slot SHALL reject self-references, and `romance` SHALL carry only `BELOVED` or `LOVER` values.
+The wire SHALL replace collapsed `specialRelations` and `mutableBonds` fields on `NativeSocialSnapshot` with `bonds: NativeBondSnapshot?` containing independent nullable `sworn`, `romance`, and `spouse` slots plus optional `unclassifiedRomance: Set<HeroId>?`. Each slot SHALL reject self-references, and `romance` SHALL carry only `BELOVED` or `LOVER` values.
 
 #### Scenario: One bond slot fails while others succeed
-- **WHEN** `sworn` and `spouse` read successfully but `romance` (or auxiliary data needed to classify `romance`) is unavailable
+- **WHEN** `sworn` and `spouse` read successfully but `romance` (or auxiliary `spouse` data needed to separate married spouses) is unavailable
 - **THEN** `bonds` carries `sworn` and `spouse` while `romance` is omitted (`null`), never serialized as an empty map
+
+#### Scenario: Unmarried romance subtype cannot be proven
+- **WHEN** `romanticIds` and `spouseIds` both read successfully and a partner is confirmed unmarried-romantic but stage classification is unavailable or ambiguous (including NPC–NPC pairs and unknown stage codes)
+- **THEN** that partner is emitted in `unclassifiedRomance` (never guessed as `LOVER` or treated as `EMPTY`), while other classified partners remain in `romance`
 
 #### Scenario: All bond slots unavailable
 - **WHEN** `sworn`, `romance`, and `spouse` are all unavailable

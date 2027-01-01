@@ -46,5 +46,25 @@
             "romance": {},
             "spouse": []
         }
+    },
+    {
+        "bonds": {
+            "romance": {
+                "hero_beloved": "BELOVED"
+            },
+            "spouse": [],
+            "unclassifiedRomance": [
+                "hero_unknown_romance"
+            ]
+        }
+    },
+    {
+        "bonds": {
+            "romance": {},
+            "spouse": [],
+            "unclassifiedRomance": [
+                "hero_npc_romance"
+            ]
+        }
     }
 ]

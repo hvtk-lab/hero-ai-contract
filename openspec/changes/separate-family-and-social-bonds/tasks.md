@@ -47,9 +47,19 @@
 - [x] Pass `.\gradlew.bat desktopTest compileKotlinWasmJs :guide:jsBrowserDistribution`.
 - [x] Run semantic boundary trace and prepare handoff for Server `#68` and Nero's Steam QA (I06).
 
+## 9. Review Fixes F1–F9 (D22 / D23 / D20 Refinement)
+
+- [x] F1: Sweep-line `[start, end)` interval resolution in `Migration12To13`, SQLite trigger uniqueness + safe transactional reopen in `SocialBondDao`, tests F1.1–F1.4.
+- [x] F2–F4: Current-tick freshness & readability tracking in `SocialBondReconciler`, full protected downgrade guard, tests F2.1–F4.2.
+- [x] F5–F6: Reply-path `UNVERIFIED` guard + enqueue guard and roster-independent monthly decay lifecycle load, tests F5.1–F6.2.
+- [x] F7 (D22): Optional `unclassifiedRomance` on unpublished protocol v3, pure C# `NativeBondReader` classification helper, preserve prior subtype on Server, tests F7.1–F7.3.
+- [x] F8 (D23): Nullable `native_confirmed_game_day` in unpublished Room v13, confirmation tracking and rewind clearing, bilateral absence post-confirmation for `SIMULATION`, tests F8.1–F8.3.
+- [x] F9 (D20): Move `EvidenceTimeline` to `src/test` as shared reference oracle across Family, Organization, and Bond DAOs, tests F9.1–F9.2.
+- [x] Extended packaged Windows `smoke.py` (DayTick v3 ingest, Lookup read, replay) and full verification matrix.
+
 ## Handoff
 
-- **Completed:** Sections 1–8 implemented and verified locally on `feat/separate-family-and-social-bonds` across `hero-ai-contract`, `hero-ai-server`, `game-bridge`, and `game-companion` (nothing pushed or merged to `main`).
-- **Remaining:** Manual Steam QA (I06, including live check of `BondInterop.RevokeWithVerification`, which built cleanly but is not compiled into `Hvtk.Bridge.Tests`), Contract publish + `-PusePublishedContract=true` verification + `release/inputs.json` pin bump after human push, and Server `#68` refactor items (World Context loader, `ScenarioProofStore`, `GameEventProcessor` rename, `ReconciliationOrchestrator`, lookup neutral-score SQL fix, `freshPendingBondPairs` removal, ghost-bond reproducer, diagnostics histogram).
-- **Blockers / Decisions:** All decisions D1–D21 approved; no `#75` baseline or Server `#67` retention added; two stale doc comments referencing `specialRole` remain in `hero-ai-server` (`NativeSocialRules.kt:392`, `NativeOutgoingReconciler.kt:68`) and can be cleaned up in `#68`.
-- **Next action:** Review the four local feature branches, run manual Steam QA (I06), then push and publish Contract when ready.
+- **Completed:** Sections 1–9 implemented and verified locally on `feat/separate-family-and-social-bonds` across all four repos (Contract 60/60, Server 267/267 + extended `smoke.py`, Bridge 255/255 + Plugin/Sidecar.Host/Social.UI 0 warnings/errors, Companion unchanged since `e3bd3ef`).
+- **Remaining:** Manual Steam QA (I06, including live check of `BondInterop.RevokeWithVerification` and NPC–NPC romance D22 behavior), Contract publish + `-PusePublishedContract=true` + `release/inputs.json` pin bump after human push, and Server `#68` refactor items.
+- **Blockers / Decisions:** D1–D23 approved; protocol v3 and Room v13 remain unpublished on `feat/separate-family-and-social-bonds`.
+- **Next action:** Review F1–F9 diffs and re-verify before taking a fresh baseline for Server `#68`.

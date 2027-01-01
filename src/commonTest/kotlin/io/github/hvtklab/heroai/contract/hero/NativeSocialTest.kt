@@ -95,6 +95,22 @@ class NativeSocialTest {
                 ContractJson.decodeFromString<NativeBondSnapshot>("""{"romance":{"b":"$invalid"}}""")
             }
         }
+        assertFailsWith<IllegalArgumentException> {
+            NativeBondSnapshot(romance = mapOf(b to BondType.BELOVED), unclassifiedRomance = setOf(b))
+        }
+        val mixed = NativeBondSnapshot(
+            romance = mapOf(b to BondType.BELOVED),
+            unclassifiedRomance = setOf(c),
+        )
+        assertEquals(mixed, ContractJson.decodeFromString<NativeBondSnapshot>(ContractJson.encodeToString(mixed)))
+        val onlyUnclassified = NativeBondSnapshot(
+            romance = emptyMap(),
+            unclassifiedRomance = setOf(c),
+        )
+        assertEquals(
+            onlyUnclassified,
+            ContractJson.decodeFromString<NativeBondSnapshot>(ContractJson.encodeToString(onlyUnclassified)),
+        )
     }
 
     @Test
@@ -179,6 +195,7 @@ class NativeSocialTest {
             NativeSocialSnapshot(bonds = NativeBondSnapshot(sworn = setOf(a))),
             NativeSocialSnapshot(bonds = NativeBondSnapshot(romance = mapOf(a to BondType.BELOVED))),
             NativeSocialSnapshot(bonds = NativeBondSnapshot(spouse = setOf(a))),
+            NativeSocialSnapshot(bonds = NativeBondSnapshot(unclassifiedRomance = setOf(a))),
         )) {
             assertFailsWith<IllegalArgumentException> { HeroSnapshot(a, "A", nativeSocial = source) }
         }

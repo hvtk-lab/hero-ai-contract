@@ -1950,17 +1950,19 @@ public final class io/github/hvtklab/heroai/contract/social/model/SiblingRole$Co
 public final class io/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot$Companion;
 	public fun <init> ()V
-	public fun <init> (Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;)V
-	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/Set;
 	public final fun component2 ()Ljava/util/Map;
 	public final fun component3 ()Ljava/util/Set;
-	public final fun copy (Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;)Lio/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot;
-	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot;Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;)Lio/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot;Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/observation/NativeBondSnapshot;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getRomance ()Ljava/util/Map;
 	public final fun getSpouse ()Ljava/util/Set;
 	public final fun getSworn ()Ljava/util/Set;
+	public final fun getUnclassifiedRomance ()Ljava/util/Set;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
