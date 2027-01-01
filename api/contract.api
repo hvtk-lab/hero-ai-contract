@@ -1185,6 +1185,11 @@ public final class io/github/hvtklab/heroai/contract/session/BridgeSyncSessionRe
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/session/ContractProtocol {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/session/ContractProtocol;
+	public static final field VERSION I
+}
+
 public final class io/github/hvtklab/heroai/contract/session/ServerStatusDto {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/session/ServerStatusDto$Companion;
 	public synthetic fun <init> (ZLio/github/hvtklab/heroai/contract/common/CampaignRef;Ljava/lang/String;Lio/github/hvtklab/heroai/contract/common/GameDate;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -1415,6 +1420,43 @@ public final class io/github/hvtklab/heroai/contract/social/journal/SocialEventD
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/hvtklab/heroai/contract/social/journal/SocialJournalDto {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/journal/SocialJournalDto$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;Ljava/util/List;ZZLjava/util/List;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;Ljava/util/List;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;Ljava/util/List;ZZLjava/util/List;)Lio/github/hvtklab/heroai/contract/social/journal/SocialJournalDto;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/journal/SocialJournalDto;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;Ljava/util/List;ZZLjava/util/List;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/journal/SocialJournalDto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanMarkCrush ()Z
+	public final fun getCrushHeroIds ()Ljava/util/List;
+	public final fun getLookup ()Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;
+	public final fun getRecentEvents ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isCrush ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/social/journal/SocialJournalDto$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/social/journal/SocialJournalDto$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/social/journal/SocialJournalDto;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/social/journal/SocialJournalDto;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/journal/SocialJournalDto$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/hvtklab/heroai/contract/social/journal/SocialReasonDto {
 	public static final field Companion Lio/github/hvtklab/heroai/contract/social/journal/SocialReasonDto$Companion;
 	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -1442,6 +1484,287 @@ public final synthetic class io/github/hvtklab/heroai/contract/social/journal/So
 }
 
 public final class io/github/hvtklab/heroai/contract/social/journal/SocialReasonDto$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice : java/lang/Enum {
+	public static final field CLAN_INCOMPLETE Lio/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice$Companion;
+	public static final field FAMILY_INCOMPLETE Lio/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice;
+	public static final field HOUSEHOLD_INCOMPLETE Lio/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupCoverageNotice$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory : java/lang/Enum {
+	public static final field BOND Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public static final field CLAN Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory$Companion;
+	public static final field FAMILY Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public static final field HOSTILE Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public static final field HOUSEHOLD Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactCode : java/lang/Enum {
+	public static final field BELOVED Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field BORROWED_RETAINER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field BROTHER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field CHILD Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field CLANMATE Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field CLAN_AFFILIATION Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field CLAN_HEAD Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field CLAN_MEMBER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode$Companion;
+	public static final field FATHER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field FELLOW_RETAINER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field FIRST_COUSIN Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field FIRST_COUSIN_CHILD Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field GRANDCHILD Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field GRANDPARENT Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field HOSTILE Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field HOUSEHOLD_PRINCIPAL Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field HOUSEHOLD_RETAINER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field LOVER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field MOTHER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field PARENT Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field PARENT_FIRST_COUSIN Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field PARENT_SIBLING Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field SIBLING Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field SIBLING_CHILD Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field SISTER Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field SPOUSE Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static final field SWORN_BOND Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactCode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactDto {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactDto$Companion;
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public final fun component2 ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public final fun component4 ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;
+	public final fun component5 ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;
+	public final fun component6 ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;
+	public final fun component7-taVY_bc ()Ljava/lang/String;
+	public final fun copy-uUezSS0 (Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactDto;
+	public static synthetic fun copy-uUezSS0$default (Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactDto;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;Ljava/lang/String;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactDto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCategory;
+	public final fun getClanId-taVY_bc ()Ljava/lang/String;
+	public final fun getCode ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactCode;
+	public final fun getLineage ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;
+	public final fun getSiblingCertainty ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;
+	public final fun getSource ()Lio/github/hvtklab/heroai/contract/social/model/FamilyEvidenceSource;
+	public final fun getStatus ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/social/lookup/LookupFactDto$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactDto$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactDto;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactDto;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactDto$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus : java/lang/Enum {
+	public static final field ACTIVE Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;
+	public static final field AT_SCENARIO_START Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus$Companion;
+	public static final field LAST_KNOWN Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFactStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFilter : java/lang/Enum {
+	public static final field ALL Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+	public static final field BONDS Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+	public static final field CLAN Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter$Companion;
+	public static final field FAMILY Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+	public static final field HOSTILE Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+	public static final field HOUSEHOLD Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupFilter;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupFilter$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupLineage : java/lang/Enum {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage$Companion;
+	public static final field MATERNAL Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;
+	public static final field PATERNAL Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupLineage;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupLineage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus : java/lang/Enum {
+	public static final field ACTIVE Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus$Companion;
+	public static final field DECEASED Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;
+	public static final field NOT_IN_PLAY Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty : java/lang/Enum {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty$Companion;
+	public static final field FULL Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;
+	public static final field HALF Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;
+	public static fun values ()[Lio/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/LookupSiblingCertainty$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-wklxklI ()Ljava/lang/String;
+	public final fun component2-wklxklI ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy-X4AU4eQ (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;
+	public static synthetic fun copy-X4AU4eQ$default (Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCoverageNotices ()Ljava/util/List;
+	public final fun getRows ()Ljava/util/List;
+	public final fun getSelectedHeroId-wklxklI ()Ljava/lang/String;
+	public final fun getViewerHeroId-wklxklI ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupDto$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto$Companion;
+	public fun <init> (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;Ljava/util/Set;Ljava/util/List;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/hvtklab/heroai/contract/hero/HeroRef;
+	public final fun component2 ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;Ljava/util/Set;Ljava/util/List;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto;Lio/github/hvtklab/heroai/contract/hero/HeroRef;Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFacts ()Ljava/util/List;
+	public final fun getFilters ()Ljava/util/Set;
+	public final fun getPartner ()Lio/github/hvtklab/heroai/contract/hero/HeroRef;
+	public final fun getPartnerStatus ()Lio/github/hvtklab/heroai/contract/social/lookup/LookupPartnerStatus;
+	public final fun getScore ()Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupRowDto$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto {
+	public static final field Companion Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto$Companion;
+	public fun <init> (Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationStage;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;)V
+	public synthetic fun <init> (Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationStage;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;
+	public final fun component2 ()Lio/github/hvtklab/heroai/contract/social/model/RelationStage;
+	public final fun component3 ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun copy (Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationStage;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;
+	public static synthetic fun copy$default (Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;Lio/github/hvtklab/heroai/contract/social/model/RelationStage;Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;ILjava/lang/Object;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMetrics ()Lio/github/hvtklab/heroai/contract/social/model/RelationMetrics;
+	public final fun getRelationLevel ()Lio/github/hvtklab/heroai/contract/social/model/RelationLevel;
+	public final fun getRelationStage ()Lio/github/hvtklab/heroai/contract/social/model/RelationStage;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/hvtklab/heroai/contract/social/lookup/SocialLookupScoreDto$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 

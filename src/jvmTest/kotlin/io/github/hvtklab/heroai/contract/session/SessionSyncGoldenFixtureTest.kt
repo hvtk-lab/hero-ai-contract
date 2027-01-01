@@ -15,7 +15,7 @@ class SessionSyncGoldenFixtureTest {
     @Test
     fun sessionSyncRequestMatchesGoldenFixture() {
         val sample = BridgeSyncSessionRequest(
-            schemaVersion = 1,
+            schemaVersion = ContractProtocol.VERSION,
             campaign = CampaignRef(
                 playerId = HeroId("hero_caocao"),
                 scenarioId = ScenarioId("scenario_190"),
