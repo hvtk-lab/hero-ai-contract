@@ -111,6 +111,25 @@ class NativeSocialTest {
             onlyUnclassified,
             ContractJson.decodeFromString<NativeBondSnapshot>(ContractJson.encodeToString(onlyUnclassified)),
         )
+        // R1c: Nonempty unclassifiedRomance requires a complete romance map (never null/omitted).
+        assertFailsWith<IllegalArgumentException> {
+            NativeBondSnapshot(romance = null, unclassifiedRomance = setOf(c))
+        }
+        assertFailsWith<IllegalArgumentException> {
+            ContractJson.decodeFromString<NativeBondSnapshot>("""{"romance":null,"unclassifiedRomance":["c"]}""")
+        }
+        assertFailsWith<IllegalArgumentException> {
+            ContractJson.decodeFromString<NativeBondSnapshot>("""{"unclassifiedRomance":["c"]}""")
+        }
+        // Empty unclassifiedRomance or both omitted remain valid.
+        assertEquals(
+            NativeBondSnapshot(romance = null, unclassifiedRomance = emptySet()),
+            ContractJson.decodeFromString<NativeBondSnapshot>("""{"romance":null,"unclassifiedRomance":[]}"""),
+        )
+        assertEquals(
+            NativeBondSnapshot(),
+            ContractJson.decodeFromString<NativeBondSnapshot>("""{}"""),
+        )
     }
 
     @Test
@@ -195,7 +214,7 @@ class NativeSocialTest {
             NativeSocialSnapshot(bonds = NativeBondSnapshot(sworn = setOf(a))),
             NativeSocialSnapshot(bonds = NativeBondSnapshot(romance = mapOf(a to BondType.BELOVED))),
             NativeSocialSnapshot(bonds = NativeBondSnapshot(spouse = setOf(a))),
-            NativeSocialSnapshot(bonds = NativeBondSnapshot(unclassifiedRomance = setOf(a))),
+            NativeSocialSnapshot(bonds = NativeBondSnapshot(romance = emptyMap(), unclassifiedRomance = setOf(a))),
         )) {
             assertFailsWith<IllegalArgumentException> { HeroSnapshot(a, "A", nativeSocial = source) }
         }

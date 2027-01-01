@@ -64,12 +64,18 @@
 - [x] R3: Distinguish explicit bilateral subtype transitions (`BELOVED <-> LOVER`) from competing-claim conflicts without emitting `DIVORCED` (R3.1–R3.4).
 - [x] R4: Scope `unclassifiedRomance` protection strictly to `ROMANCE` so `SWORN_BOND` and `SPOUSE` evaluate their own slots independently (R4.1–R4.4).
 
+## 11. Pre-#68 Fixes R1a, R1b, R1c
+
+- [x] R1a: Bidirectional native romance partner index per `MonthlyRound` (including `unclassifiedRomance`) and reply-path third-party romance deferral (`R1a.1`–`R1a.5`).
+- [x] R1b: Unified `blockingPlayerCrushPartners` helper wired into `SocialOverviewService` (`BondEvidenceDao`), `journal`, `setCrush`, and `DayTick` crush sweep (`R1b.1`–`R1b.5`).
+- [x] R1c: Reject non-empty `unclassifiedRomance` with `null`/omitted `romance` map in Kotlin DTO and C# mirror before ingestion, returning 400 Bad Request without mutating DB or batch receipts (`R1c.1`–`R1c.3`).
+
 ## Handoff
 
-- **Completed:** Sections 1–10 implemented and verified locally on `feat/separate-family-and-social-bonds` across all four repos (nothing pushed or merged to `main`).
+- **Completed:** Sections 1–11 implemented and verified locally on `feat/separate-family-and-social-bonds` across all four repos (nothing pushed or merged to `main`).
 - **Remaining:** Manual Steam QA (I06 by Nero), Contract publish + `-PusePublishedContract=true` + `release/inputs.json` pin bump after push, and Server `#68` refactor items:
-  - Step 0: Freeze characterization baseline (including R1–R4).
+  - Step 0: Freeze characterization baseline (including R1–R4 and R1a–R1c).
   - Step 1 (D6): Rename `EventIngestionService` -> `GameEventProcessor` and `ingest(request)` -> `process(request)` in a dedicated refactor commit.
-  - Step 2 (R5): Unify `SocialBondReconciler` observation input path (remove `useCurrentTickObservations` fallback via `WorldContextLoader`), plus `ScenarioProofStore`, `ReconciliationOrchestrator`, lookup neutral-score fix, `freshPendingBondPairs` removal, and diagnostics histogram.
+  - Step 2 (R5): Unify `SocialBondReconciler` observation input path (remove `useCurrentTickObservations` fallback via `WorldContextLoader`, reusing R1a/R1b helpers), plus `ScenarioProofStore`, `ReconciliationOrchestrator`, lookup neutral-score fix, `freshPendingBondPairs` removal, and diagnostics histogram.
 - **Blockers / Decisions:** D1–D23 approved; protocol v3 and Room v13 remain unpublished on `feat/separate-family-and-social-bonds`.
-- **Next action:** Review R1–R4 diffs and take a fresh baseline for Server `#68`.
+- **Next action:** Re-review R1a–R1c diffs and take a fresh baseline for Server `#68`.

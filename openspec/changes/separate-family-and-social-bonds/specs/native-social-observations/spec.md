@@ -11,6 +11,10 @@ The wire SHALL replace collapsed `specialRelations` and `mutableBonds` fields on
 - **WHEN** `romanticIds` and `spouseIds` both read successfully and a partner is confirmed unmarried-romantic but stage classification is unavailable or ambiguous (including NPC–NPC pairs and unknown stage codes)
 - **THEN** that partner is emitted in `unclassifiedRomance` (never guessed as `LOVER` or treated as `EMPTY`), while other classified partners remain in `romance`
 
+#### Scenario: Nonempty unclassifiedRomance without romance map is rejected
+- **WHEN** a payload carries a non-empty `unclassifiedRomance` while `romance` is `null` or omitted
+- **THEN** DTO validation rejects the contradictory payload before ingestion without mutating stored bond evidence or advancing batch receipts
+
 #### Scenario: All bond slots unavailable
 - **WHEN** `sworn`, `romance`, and `spouse` are all unavailable
 - **THEN** `bonds` is omitted (`null`) on the wire

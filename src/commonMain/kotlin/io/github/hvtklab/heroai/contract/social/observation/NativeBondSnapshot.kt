@@ -24,6 +24,9 @@ data class NativeBondSnapshot(
             romance?.values?.all { it == BondType.BELOVED || it == BondType.LOVER } != false,
         ) { "romance slot accepts only BELOVED or LOVER" }
         require(
+            unclassifiedRomance.isNullOrEmpty() || romance != null,
+        ) { "A nonempty unclassifiedRomance requires a complete romance map" }
+        require(
             romance == null || unclassifiedRomance == null ||
                 romance.keys.none { it in unclassifiedRomance },
         ) { "partner cannot appear in both romance and unclassifiedRomance" }
