@@ -54,3 +54,5 @@ Implements the `#67` slice of [Milestone 2 · 0C Technical Seam](../../../docs/e
 | hero-ai-server | Edit | `src/main/kotlin/io/github/hvtklab/heroai/server/HeroAiApplication.kt` | Wire `organizationEvidenceDao()` into ingestion and session services. |
 | hero-ai-server | Add | `src/test/kotlin/io/github/hvtklab/heroai/server/service/OrganizationEvidenceTest.kt` | Test K19, K9, K16–K18, K20, Room `10 → 11` upgrade, replay, reload, rewind, and campaign isolation. |
 | hero-ai-server | Add | `src/test/resources/organization-replay.json` | Verbatim exported golden fixture for standalone CI. |
+
+> **Superseded clauses (`#81`):** `OrganizationCoverageStatus` is unified into `EvidenceCoverageStatus` and shares the pure Kotlin diff/coverage engine under [`separate-family-and-social-bonds`](../separate-family-and-social-bonds/proposal.md). Organization slot semantics and history remain intact.

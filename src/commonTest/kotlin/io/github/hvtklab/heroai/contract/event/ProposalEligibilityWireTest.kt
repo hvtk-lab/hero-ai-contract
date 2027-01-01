@@ -14,13 +14,11 @@ import io.github.hvtklab.heroai.contract.social.model.BondType
 import io.github.hvtklab.heroai.contract.social.model.HeroPair
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.SiblingRole
-import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
+import io.github.hvtklab.heroai.contract.social.observation.NativeBondSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeFamilySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeRelationLevel
 import io.github.hvtklab.heroai.contract.social.observation.NativeScenarioProfileSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeSocialSnapshot
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.encodeToString
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -86,29 +84,38 @@ class ProposalEligibilityWireTest {
     }
 
     @Test
-    fun t18MutableBondsAndRepairResultsPreserveAbsentEmptyZeroAndPartialStates() {
-        // Legacy snapshot omits mutableBonds -> decodes as null (unavailable).
-        val legacySnap = ContractJson.decodeFromString<NativeSocialSnapshot>("""{}""")
-        assertNull(legacySnap.mutableBonds)
+    fun bondSlotsAndRepairResultsPreserveAbsentEmptyZeroAndPartialStates() {
+        val emptySnap = ContractJson.decodeFromString<NativeSocialSnapshot>("""{}""")
+        assertNull(emptySnap.bonds)
 
-        // Explicit empty map stays distinct from null; explicit zero level stays preserved.
         val emptyAndZero = NativeSocialSnapshot(
             outgoingLevels = mapOf(HeroId("x") to NativeRelationLevel(level = RelationLevel.UNACQUAINTED)),
-            specialRelations = mapOf(HeroId("sib") to SpecialRelationType.BROTHER),
-            mutableBonds = mapOf(HeroId("sib") to setOf(BondType.SWORN_BOND)),
+            liveFamily = NativeFamilySnapshot(siblings = mapOf(HeroId("sib") to SiblingRole.BROTHER)),
+            bonds = NativeBondSnapshot(
+                sworn = setOf(HeroId("sib")),
+                romance = null,
+                spouse = emptySet(),
+            ),
         )
         val encodedSnap = ContractJson.encodeToString(emptyAndZero)
-        assertEquals(emptyAndZero, ContractJson.decodeFromString<NativeSocialSnapshot>(encodedSnap))
-        val confirmedEmpty = NativeSocialSnapshot(mutableBonds = emptyMap())
-        assertEquals(emptyMap(), ContractJson.decodeFromString<NativeSocialSnapshot>(ContractJson.encodeToString(confirmedEmpty)).mutableBonds)
+        val decodedSnap = ContractJson.decodeFromString<NativeSocialSnapshot>(encodedSnap)
+        assertEquals(emptyAndZero, decodedSnap)
+        assertNull(decodedSnap.bonds?.romance)
+        assertEquals(emptySet(), decodedSnap.bonds?.spouse)
 
-        // Legacy BridgeAckCommandsRequest omits repairResults -> decodes as null.
+        val confirmedEmpty = NativeSocialSnapshot(
+            bonds = NativeBondSnapshot(sworn = emptySet(), romance = emptyMap(), spouse = emptySet()),
+        )
+        assertEquals(
+            confirmedEmpty,
+            ContractJson.decodeFromString<NativeSocialSnapshot>(ContractJson.encodeToString(confirmedEmpty)),
+        )
+
         val legacyAck = ContractJson.decodeFromString<BridgeAckCommandsRequest>(
             """{"campaignKey":"c1","commandIds":["cmd-1"],"appliedGameDay":10}""",
         )
         assertNull(legacyAck.repairResults)
 
-        // Explicit repairResults round-trip all statuses.
         val ack = BridgeAckCommandsRequest(
             campaignKey = CampaignKey("c1"),
             commandIds = listOf(CommandId("cmd-1"), CommandId("cmd-2")),

@@ -34,13 +34,17 @@
                     "historicalAffinity": {},
                     "isPlayerCrush": false,
                     "nativeSocial": {
-                        "specialRelations": {
-                            "anchor-D": "BROTHER"
+                        "bonds": {
+                            "sworn": [
+                                "anchor-D"
+                            ],
+                            "romance": {},
+                            "spouse": []
                         },
-                        "mutableBonds": {
-                            "anchor-D": [
-                                "SWORN_BOND"
-                            ]
+                        "liveFamily": {
+                            "siblings": {
+                                "anchor-D": "BROTHER"
+                            }
                         }
                     }
                 },

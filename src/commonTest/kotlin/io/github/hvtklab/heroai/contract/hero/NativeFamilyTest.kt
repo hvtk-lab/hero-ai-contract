@@ -26,9 +26,8 @@ class NativeFamilyTest {
 
     @Test
     fun legacyRolesSupplyNoFamilySource() {
-        val legacy = """{"specialRelations":{"b":"FATHER","c":"SWORN_BOND"}}"""
-        assertEquals(legacy, roundTrip(legacy))
-        assertEquals("{}", roundTrip("""{"liveFamily":null,"scenarioFamily":null}"""))
+        val empty = """{"liveFamily":null,"scenarioFamily":null,"bonds":null}"""
+        assertEquals("{}", roundTrip(empty))
     }
 
     @Test

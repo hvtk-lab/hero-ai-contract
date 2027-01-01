@@ -42,3 +42,5 @@ Implements the `#69` slice of [Milestone 2 · 0C Technical Seam](../../../docs/e
 | game-bridge | Edit | `src/Hvtk.Social.UI/Formatting/LookupDetailFormatter.cs` | Format gendered/neutral kinship, household, clan, and Details lines from `SocialLookup`. |
 | game-bridge | Edit | `src/Hvtk.Social.UI/Locales/*.json` | Sync six locales for new filters, roles, qualifiers, and Details copy. |
 | game-companion | Edit | `guide/src/jsMain/resources/content/*.json` | Update six-locale player guide for Lookup filters and Details. |
+
+> **Superseded clauses (`#81`):** Legacy blood fallback from `relationships.special_role` / `special_relations` and `SocialRelationshipDto.specialRole` are superseded by `social_bonds` and `SocialRelationshipDto.bond` + `familyFacts` under [`separate-family-and-social-bonds`](../separate-family-and-social-bonds/proposal.md). Lookup DTO shape, ordering, filters, and six-locale UI decisions remain intact.

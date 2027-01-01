@@ -110,3 +110,5 @@ Implements `#68` on top of `#65`–`#67` in [Milestone 2 · 0C Technical Seam](.
 | game-bridge | Edit | `src/Hvtk.Bridge.Plugin/Interop/Runtime/GameMetadata.cs` | Capture the installed catalogue identity. |
 | game-bridge | Edit | `tests/Hvtk.Bridge.Tests/Hvtk.Bridge.Tests.csproj` | Compile the pure repair verifier in the test project. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/domain/social/SocialDayTickCoordinatorTest.kt` | Verify a pending repair cannot generate journal or score changes during catch-up. |
+
+> **Superseded clauses (`#81`):** `NativeSocialSnapshot.specialRelations`, `mutableBonds`, `SpecialRelationReconciler`, and `special_relations` row IDs are superseded by `NativeBondSnapshot`, `bond_evidence_*`, `social_bonds`, and `SocialBondReconciler` under [`separate-family-and-social-bonds`](../separate-family-and-social-bonds/proposal.md). Eligibility, shared-child, refusal, and `repairSnapshotId` decisions remain intact.

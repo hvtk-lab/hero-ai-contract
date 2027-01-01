@@ -2,7 +2,7 @@ package io.github.hvtklab.heroai.contract.social.model
 
 import kotlinx.serialization.Serializable
 
-/** Mutable social bond that can be established or changed during play via `SetRelationCommand`. */
+/** Mutable social bond that can be established or changed during play via `SetRelationCommand` or `RevokeRelationCommand`. */
 @Serializable
 enum class BondType {
     SWORN_BOND,
@@ -13,12 +13,4 @@ enum class BondType {
     /** Extramarital romantic partner / affair (native stage `LOVER`, "Lover" / 情人). */
     LOVER,
     SPOUSE,
-    ;
-
-    fun toSpecialRelationType(): SpecialRelationType = when (this) {
-        SWORN_BOND -> SpecialRelationType.SWORN_BOND
-        BELOVED -> SpecialRelationType.BELOVED
-        LOVER -> SpecialRelationType.LOVER
-        SPOUSE -> SpecialRelationType.SPOUSE
-    }
 }
