@@ -51,3 +51,5 @@ D11–D13, D21–D25, D31–D32, D60–D65 and D79–D84 already cover provenanc
 | game-bridge | Add | `tests/Hvtk.Bridge.Tests/Interop/FamilyReaderTests.cs` | Check live and scenario controls. |
 | game-bridge | Edit | `tests/Hvtk.Bridge.Tests/Wire/WireTests.cs` | Read the exported example. |
 | game-bridge | Edit | `docs/native/binding-map.md` | Record build evidence and limits. |
+
+> **Superseded clauses (`#81`):** References to collapsed `specialRelations` compatibility preservation are superseded by [`separate-family-and-social-bonds`](../separate-family-and-social-bonds/proposal.md) (protocol v3 `NativeBondSnapshot` and Room v13 separation). Directed family evidence history and decisions remain intact.

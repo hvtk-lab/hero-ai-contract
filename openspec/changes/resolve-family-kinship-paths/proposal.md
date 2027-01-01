@@ -26,3 +26,5 @@ Follows the `#66` slice of [Milestone 2 · 0C Technical Seam](../../../docs/engi
 | hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/FamilyKinshipModels.kt` | Define pure Server-side kinship explanation, path, step, coverage, and quarantine models. |
 | hero-ai-server | Add | `src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/FamilyKinshipResolver.kt` | Derive multi-generation paths and quarantine conflicting/impossible ancestry deterministically at a cutoff day. |
 | hero-ai-server | Edit | `src/test/kotlin/io/github/hvtklab/heroai/server/service/FamilyEvidenceTest.kt` | Verify Cao Pi/Cao Zhi, Sun family + maternal control, Liu Feng, quarantine/order independence, upgrade, replay, reload, rewind, and campaign isolation. |
+
+> **Superseded clauses (`#81`):** Any reliance on legacy `specialRelations` or `relationships.special_role` blood labels is superseded by [`separate-family-and-social-bonds`](../separate-family-and-social-bonds/proposal.md). Directed kinship path derivation and history remain intact.
