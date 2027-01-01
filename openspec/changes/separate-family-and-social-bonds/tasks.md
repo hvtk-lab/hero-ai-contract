@@ -57,9 +57,19 @@
 - [x] F9 (D20): Move `EvidenceTimeline` to `src/test` as shared reference oracle across Family, Organization, and Bond DAOs, tests F9.1–F9.2.
 - [x] Extended packaged Windows `smoke.py` (DayTick v3 ingest, Lookup read, replay) and full verification matrix.
 
+## 10. Re-Review Fixes R1–R4
+
+- [x] R1: Shared pure ROMANCE interpreter (`observeRomanceToward`), internal `BondEvidenceType.ROMANCE_UNCLASSIFIED` stored evidence token, and guards across recorder, eligibility, outgoing, player sync, rival, crush, and reply paths (R1.1–R1.4).
+- [x] R2: Defer kinship romantic repairs on unclassified romance in `KinshipBondReconciler` and Bridge `BondRepairVerifier.CheckSnapshotRoles` without false local closure or level overwrites (R2.1–R2.4).
+- [x] R3: Distinguish explicit bilateral subtype transitions (`BELOVED <-> LOVER`) from competing-claim conflicts without emitting `DIVORCED` (R3.1–R3.4).
+- [x] R4: Scope `unclassifiedRomance` protection strictly to `ROMANCE` so `SWORN_BOND` and `SPOUSE` evaluate their own slots independently (R4.1–R4.4).
+
 ## Handoff
 
-- **Completed:** Sections 1–9 implemented and verified locally on `feat/separate-family-and-social-bonds` across all four repos (Contract 60/60, Server 267/267 + extended `smoke.py`, Bridge 255/255 + Plugin/Sidecar.Host/Social.UI 0 warnings/errors, Companion unchanged since `e3bd3ef`).
-- **Remaining:** Manual Steam QA (I06, including live check of `BondInterop.RevokeWithVerification` and NPC–NPC romance D22 behavior), Contract publish + `-PusePublishedContract=true` + `release/inputs.json` pin bump after human push, and Server `#68` refactor items.
+- **Completed:** Sections 1–10 implemented and verified locally on `feat/separate-family-and-social-bonds` across all four repos (nothing pushed or merged to `main`).
+- **Remaining:** Manual Steam QA (I06 by Nero), Contract publish + `-PusePublishedContract=true` + `release/inputs.json` pin bump after push, and Server `#68` refactor items:
+  - Step 0: Freeze characterization baseline (including R1–R4).
+  - Step 1 (D6): Rename `EventIngestionService` -> `GameEventProcessor` and `ingest(request)` -> `process(request)` in a dedicated refactor commit.
+  - Step 2 (R5): Unify `SocialBondReconciler` observation input path (remove `useCurrentTickObservations` fallback via `WorldContextLoader`), plus `ScenarioProofStore`, `ReconciliationOrchestrator`, lookup neutral-score fix, `freshPendingBondPairs` removal, and diagnostics histogram.
 - **Blockers / Decisions:** D1–D23 approved; protocol v3 and Room v13 remain unpublished on `feat/separate-family-and-social-bonds`.
-- **Next action:** Review F1–F9 diffs and re-verify before taking a fresh baseline for Server `#68`.
+- **Next action:** Review R1–R4 diffs and take a fresh baseline for Server `#68`.
