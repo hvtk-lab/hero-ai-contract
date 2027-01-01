@@ -62,7 +62,7 @@ class SocialJournalGoldenFixtureTest {
                             metrics = RelationMetrics(favor = 0, respect = 0, gratitude = 0, approval = 0),
                             relationLevel = RelationLevel.UNACQUAINTED,
                         ),
-                        filters = setOf(LookupFilter.BONDS, LookupFilter.FAMILY, LookupFilter.CLAN),
+                        filters = setOf(LookupFilter.BONDS, LookupFilter.FAMILY),
                         facts = listOf(
                             LookupFactDto(
                                 category = LookupFactCategory.BOND,

@@ -10,5 +10,6 @@ data class SocialJournalDto(
     val lookup: SocialLookupDto? = null,
     val recentEvents: List<SocialEventDto> = emptyList(),
     val isCrush: Boolean = false,
+    val canMarkCrush: Boolean = false,
     val crushHeroIds: List<HeroId> = emptyList(),
 )
