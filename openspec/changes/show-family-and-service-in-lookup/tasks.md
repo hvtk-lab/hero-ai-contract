@@ -9,6 +9,7 @@
 - [x] Add `hero_directory` entity, DAO, and Room `11 → 12` `@AutoMigration` with rewind and diff-only upsert
 - [x] Add `SocialLookupProjector` and update `SocialOverviewService.journal` to return `SocialJournalDto`
 - [x] Add unit, integration, rewind/isolation, and roster-scale performance tests and run full Gradle suite
+- [x] Fix F1 (fellow-retainer co-service), F2 (path-level family freshness & coverage), and F4 (single deduplicated sibling fact) with regression tests
 
 ## 3. Bridge
 
@@ -16,6 +17,7 @@
 - [x] Expand `HeroInterop.ReferencedNames` across family, clan, and household snapshots and plumb `HeroGender` via `SocialSession`
 - [x] Update `LookupDetailFormatter`, `SocialWindow` (full-width 6-filter bar, 10 rows, Details view), and six locale files
 - [x] Run `dotnet test` and build Plugin, Sidecar Host, and Social UI
+- [x] Fix F1 (`LAST_KNOWN` fellow-retainer Details note) and F2 (combined `Last known` + `Historical` label) with regression tests
 
 ## 4. Player Guide & Verification
 
