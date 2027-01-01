@@ -29,8 +29,8 @@ Before closing, trace a case across the affected sources, reconcile contradictio
 - Use `Bridge` and `Server` for message origin, `Native` for data observed in the game. Use `Event` for facts, `Command` for actions, `Snapshot` for point-in-time state, `Ref` for entity references and `Dto` for query projections. Domain values need no transport suffix.
 - Organize by responsibility. Keep one primary public type per file, named after the type. Check existing models before adding one. Keep identity in `hero`, shared social vocabulary in `social/model` and native observations in `social/observation`.
 - Use typed IDs for identity. Choose maps for keyed lookup, sets for membership and lists for sequences. Avoid repeating a map key inside its value. Display names never identify a hero.
-- Encode known categories as stable string enums. Never serialize ordinals. Preserve unrecognized native codes explicitly. Derive paths from known stages. Keep existing wire compatibility and document migrations.
-- Keep `ContractJson.explicitNulls = false`. For optional observations, absent and null both mean unavailable. An empty collection confirms an empty source. Preserve explicit zero. Test each distinction and legacy decoding.
+- Encode known categories as stable string enums. Never serialize ordinals. Preserve unrecognized native codes explicitly. Derive paths from known stages. Because Contract, Server, Bridge, and Companion ship together per milestone, prefer clean dedicated DTOs over legacy dual-path compatibility layers; update API baselines and golden fixtures in the same change and document intentional wire breaks in the milestone seam.
+- Keep `ContractJson.explicitNulls = false`. For optional observations and query fields, absent and null both mean unavailable. An empty collection confirms an empty source. Preserve explicit zero. Test each distinction in unit tests and golden fixtures.
 
 ## 4. Build and verification
 
