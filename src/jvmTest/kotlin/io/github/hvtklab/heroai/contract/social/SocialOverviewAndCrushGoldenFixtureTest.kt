@@ -17,6 +17,12 @@ import io.github.hvtklab.heroai.contract.social.crush.PlayerCrushesDto
 import io.github.hvtklab.heroai.contract.social.journal.ReasonCode
 import io.github.hvtklab.heroai.contract.social.journal.SocialEventDto
 import io.github.hvtklab.heroai.contract.social.journal.SocialReasonDto
+import io.github.hvtklab.heroai.contract.social.lookup.LookupFactCategory
+import io.github.hvtklab.heroai.contract.social.lookup.LookupFactCode
+import io.github.hvtklab.heroai.contract.social.lookup.LookupFactDto
+import io.github.hvtklab.heroai.contract.social.lookup.LookupFactStatus
+import io.github.hvtklab.heroai.contract.social.model.BondType
+import io.github.hvtklab.heroai.contract.social.model.FamilyEvidenceSource
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.social.overview.SocialOverviewDto
@@ -45,6 +51,22 @@ class SocialOverviewAndCrushGoldenFixtureTest {
                     heroB = HeroRef(HeroId("hero_dongzhuo"), "Dong Zhuo"),
                     metrics = RelationMetrics(favor = -193),
                     relationLevel = RelationLevel.GRUDGE,
+                ),
+                SocialRelationshipDto(
+                    heroA = HeroRef(HeroId("hero_liubei"), "Liu Bei", FactionId("faction_shu")),
+                    heroB = HeroRef(HeroId("hero_guanyu"), "Guan Yu", FactionId("faction_shu")),
+                    metrics = RelationMetrics(favor = 1200, respect = 300, gratitude = 200, approval = 100),
+                    bond = BondType.SWORN_BOND,
+                    familyFacts = listOf(
+                        LookupFactDto(
+                            category = LookupFactCategory.FAMILY,
+                            code = LookupFactCode.BROTHER,
+                            source = FamilyEvidenceSource.LIVE,
+                            status = LookupFactStatus.ACTIVE,
+                        ),
+                    ),
+                    relationStage = io.github.hvtklab.heroai.contract.social.model.RelationStage.GOOD_BROTHER,
+                    relationLevel = RelationLevel.KINDRED,
                 ),
             ),
             recentEvents = listOf(

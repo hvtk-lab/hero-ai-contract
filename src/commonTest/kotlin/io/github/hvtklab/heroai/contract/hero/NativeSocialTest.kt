@@ -3,10 +3,12 @@ package io.github.hvtklab.heroai.contract.hero
 import io.github.hvtklab.heroai.contract.ContractJson
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.event.DayTickEvent
+import io.github.hvtklab.heroai.contract.social.model.BondType
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationPath
 import io.github.hvtklab.heroai.contract.social.model.RelationStage
-import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
+import io.github.hvtklab.heroai.contract.social.observation.NativeBondSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeFamilySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerMetrics
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerRelationship
 import io.github.hvtklab.heroai.contract.social.observation.NativeRelationLevel
@@ -24,6 +26,7 @@ import kotlinx.serialization.json.jsonObject
 class NativeSocialTest {
     private val a = HeroId("a")
     private val b = HeroId("b")
+    private val c = HeroId("c")
 
     @Test
     fun legacyTickHasNoObservations() {
@@ -43,42 +46,68 @@ class NativeSocialTest {
     @Test
     fun omittedAndNullAreUnavailableButEmptyAndZeroAreObservations() {
         val unavailable = ContractJson.decodeFromString<NativeSocialSnapshot>(
-            """{"outgoingLevels":null,"specialRelations":null,"playerRelationship":null}""",
+            """{"outgoingLevels":null,"bonds":null,"playerRelationship":null}""",
         )
         assertEquals(NativeSocialSnapshot(), unavailable)
         assertEquals("{}", ContractJson.encodeToString(unavailable))
-        val json = """{"outgoingLevels":{"b":{"level":"UNACQUAINTED"}},"specialRelations":{}}"""
-        val read = ContractJson.decodeFromString<NativeSocialSnapshot>(json)
+
+        val partialJson = """{"outgoingLevels":{"b":{"level":"UNACQUAINTED"}},"bonds":{"sworn":[],"spouse":[]}}"""
+        val read = ContractJson.decodeFromString<NativeSocialSnapshot>(partialJson)
         assertEquals(RelationLevel.UNACQUAINTED, read.outgoingLevels?.get(b)?.level)
-        assertEquals(json, ContractJson.encodeToString(read))
+        assertEquals(emptySet(), read.bonds?.sworn)
+        assertNull(read.bonds?.romance)
+        assertEquals(emptySet(), read.bonds?.spouse)
+        assertEquals(partialJson, ContractJson.encodeToString(read))
     }
 
     @Test
-    fun specialRelationIsScalarAndRelativeToTheOwner() {
-        val json = """{"specialRelations":{"a":"FATHER","b":"CHILD"}}"""
-        val snapshot = ContractJson.decodeFromString<NativeSocialSnapshot>(json)
-        assertEquals(mapOf(a to SpecialRelationType.FATHER, b to SpecialRelationType.CHILD), snapshot.specialRelations)
-        assertEquals(json, ContractJson.encodeToString(snapshot))
+    fun bondSlotsAreIndependentAndExcludeLegacyKeys() {
+        val allThree = NativeSocialSnapshot(
+            bonds = NativeBondSnapshot(
+                sworn = setOf(b),
+                romance = mapOf(c to BondType.BELOVED),
+                spouse = setOf(HeroId("d")),
+            ),
+        )
+        val encoded = ContractJson.encodeToString(allThree)
+        assertFalse("specialRelations" in encoded)
+        assertFalse("mutableBonds" in encoded)
+        assertEquals(allThree, ContractJson.decodeFromString<NativeSocialSnapshot>(encoded))
+
+        val missingSworn = NativeBondSnapshot(romance = mapOf(c to BondType.LOVER), spouse = emptySet())
+        val missingRomance = NativeBondSnapshot(sworn = setOf(b), spouse = emptySet())
+        val missingSpouse = NativeBondSnapshot(sworn = emptySet(), romance = emptyMap())
+        for (slotSnapshot in listOf(missingSworn, missingRomance, missingSpouse)) {
+            assertEquals(
+                slotSnapshot,
+                ContractJson.decodeFromString<NativeBondSnapshot>(ContractJson.encodeToString(slotSnapshot)),
+            )
+        }
     }
 
     @Test
-    fun rejectArrayValuedSpecialRelations() {
-        for (roles in listOf("""["FATHER"]""", """["FATHER","BROTHER"]""", "[]")) {
-            assertFailsWith<SerializationException> {
-                ContractJson.decodeFromString<NativeSocialSnapshot>("""{"specialRelations":{"b":$roles}}""")
+    fun romanceSlotRejectsSpouseAndSwornBond() {
+        for (invalid in listOf(BondType.SPOUSE, BondType.SWORN_BOND)) {
+            assertFailsWith<IllegalArgumentException> {
+                NativeBondSnapshot(romance = mapOf(b to invalid))
+            }
+            assertFailsWith<IllegalArgumentException> {
+                ContractJson.decodeFromString<NativeBondSnapshot>("""{"romance":{"b":"$invalid"}}""")
             }
         }
     }
 
     @Test
-    fun independentSourcesDoNotSynthesizeReverseLevelsOrRoles() {
+    fun independentSourcesDoNotSynthesizeReverseLevelsOrBonds() {
         val rows = listOf(
             HeroSnapshot(a, "A", nativeSocial = NativeSocialSnapshot(
                 outgoingLevels = mapOf(b to NativeRelationLevel(RelationLevel.ANTAGONISTIC)),
-                specialRelations = mapOf(b to SpecialRelationType.FATHER),
+                bonds = NativeBondSnapshot(sworn = setOf(b)),
+                liveFamily = NativeFamilySnapshot(fathers = setOf(b)),
             )),
             HeroSnapshot(b, "B", nativeSocial = NativeSocialSnapshot(
-                outgoingLevels = emptyMap(), specialRelations = emptyMap(),
+                outgoingLevels = emptyMap(),
+                bonds = NativeBondSnapshot(sworn = emptySet(), romance = emptyMap(), spouse = emptySet()),
                 playerRelationship = NativePlayerRelationship(
                     NativeRelationStage(RelationStage.NONE),
                     NativeRelationLevel(RelationLevel.ANTAGONISTIC), NativePlayerMetrics(-350, 0, 0, 0), -340,
@@ -88,7 +117,7 @@ class NativeSocialTest {
         val decoded = ContractJson.decodeFromString<List<HeroSnapshot>>(ContractJson.encodeToString(rows))
         assertEquals(rows, decoded)
         assertNull(decoded.last().nativeSocial!!.outgoingLevels!![a])
-        assertNull(decoded.last().nativeSocial!!.specialRelations!![a])
+        assertFalse(a in decoded.last().nativeSocial!!.bonds!!.sworn!!)
     }
 
     @Test
@@ -147,7 +176,9 @@ class NativeSocialTest {
     fun rejectSelfReferencesForEverySource() {
         for (source in listOf(
             NativeSocialSnapshot(outgoingLevels = mapOf(a to NativeRelationLevel(RelationLevel.UNACQUAINTED))),
-            NativeSocialSnapshot(specialRelations = mapOf(a to SpecialRelationType.CHILD)),
+            NativeSocialSnapshot(bonds = NativeBondSnapshot(sworn = setOf(a))),
+            NativeSocialSnapshot(bonds = NativeBondSnapshot(romance = mapOf(a to BondType.BELOVED))),
+            NativeSocialSnapshot(bonds = NativeBondSnapshot(spouse = setOf(a))),
         )) {
             assertFailsWith<IllegalArgumentException> { HeroSnapshot(a, "A", nativeSocial = source) }
         }

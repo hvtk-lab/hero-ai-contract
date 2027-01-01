@@ -59,9 +59,17 @@
                             "total": 75
                         },
                         "outgoingLevels": {},
-                        "specialRelations": {
-                            "hero_child": "CHILD",
-                            "hero_liubei": "SWORN_BOND"
+                        "bonds": {
+                            "sworn": [
+                                "hero_liubei"
+                            ],
+                            "romance": {},
+                            "spouse": []
+                        },
+                        "liveFamily": {
+                            "children": [
+                                "hero_child"
+                            ]
                         }
                     }
                 },
@@ -124,10 +132,19 @@
                     "isPlayerCrush": false,
                     "nativeSocial": {
                         "outgoingLevels": {},
-                        "specialRelations": {
-                            "hero_zhangxiong": "CHILD",
-                            "hero_lover": "LOVER",
-                            "hero_spouse": "SPOUSE"
+                        "bonds": {
+                            "sworn": [],
+                            "romance": {
+                                "hero_lover": "LOVER"
+                            },
+                            "spouse": [
+                                "hero_spouse"
+                            ]
+                        },
+                        "liveFamily": {
+                            "children": [
+                                "hero_zhangxiong"
+                            ]
                         }
                     }
                 }

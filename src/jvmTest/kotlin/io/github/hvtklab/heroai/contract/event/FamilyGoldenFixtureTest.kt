@@ -7,7 +7,6 @@ import io.github.hvtklab.heroai.contract.common.id.CampaignKey
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.social.model.SiblingRole
-import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.social.observation.NativeFamilySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeSocialSnapshot
 import kotlin.test.Test
@@ -22,7 +21,6 @@ class FamilyGoldenFixtureTest {
             GameDate(0, 4, day),
             listOf(
                 HeroSnapshot(child, "A", nativeSocial = NativeSocialSnapshot(
-                    specialRelations = mapOf(father to SpecialRelationType.FATHER),
                     scenarioFamily = scenario,
                     liveFamily = NativeFamilySnapshot(
                         fathers = fathers,

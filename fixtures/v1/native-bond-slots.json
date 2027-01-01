@@ -1,0 +1,50 @@
+[
+    {
+        "outgoingLevels": {
+            "hero_zero": {
+                "level": "UNACQUAINTED"
+            }
+        },
+        "bonds": {
+            "sworn": [
+                "hero_sworn"
+            ],
+            "romance": {
+                "hero_beloved": "BELOVED",
+                "hero_lover": "LOVER"
+            },
+            "spouse": [
+                "hero_spouse"
+            ]
+        }
+    },
+    {
+        "bonds": {
+            "romance": {
+                "hero_beloved": "BELOVED"
+            },
+            "spouse": []
+        }
+    },
+    {
+        "bonds": {
+            "sworn": [
+                "hero_sworn"
+            ],
+            "spouse": []
+        }
+    },
+    {
+        "bonds": {
+            "sworn": [],
+            "romance": {}
+        }
+    },
+    {
+        "bonds": {
+            "sworn": [],
+            "romance": {},
+            "spouse": []
+        }
+    }
+]

@@ -5,7 +5,6 @@ import io.github.hvtklab.heroai.contract.GoldenFixtureAssertions.assertMatchesGo
 import io.github.hvtklab.heroai.contract.social.model.BondType
 import io.github.hvtklab.heroai.contract.social.model.HeroPair
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
-import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
 import io.github.hvtklab.heroai.contract.common.i18n.CityParam
 import io.github.hvtklab.heroai.contract.common.i18n.HeroParam
 import io.github.hvtklab.heroai.contract.common.i18n.LocalizedText
@@ -99,13 +98,7 @@ class CommandBatchGoldenFixtureTest {
     }
 
     @Test
-    fun bondTypeCoversOnlyMutableBondsAndExcludesBloodRelatives() {
-        for (bond in BondType.entries) {
-            assertEquals(bond, bond.toSpecialRelationType().toBondTypeOrNull())
-        }
-        for (special in SpecialRelationType.entries.filter { it.isBloodRelative }) {
-            assertNull(special.toBondTypeOrNull())
-        }
+    fun bondTypeCoversOnlyMutableBonds() {
         assertEquals(
             setOf(BondType.SWORN_BOND, BondType.BELOVED, BondType.LOVER, BondType.SPOUSE),
             BondType.entries.toSet(),

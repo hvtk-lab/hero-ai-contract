@@ -12,10 +12,12 @@ import io.github.hvtklab.heroai.contract.common.id.ProvinceId
 import io.github.hvtklab.heroai.contract.hero.HeroGender
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.hero.HeroStats
+import io.github.hvtklab.heroai.contract.social.model.BondType
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.RelationMetrics
 import io.github.hvtklab.heroai.contract.social.model.RelationStage
-import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
+import io.github.hvtklab.heroai.contract.social.observation.NativeBondSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeFamilySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerMetrics
 import io.github.hvtklab.heroai.contract.social.observation.NativePlayerRelationship
 import io.github.hvtklab.heroai.contract.social.observation.NativeRelationLevel
@@ -59,9 +61,11 @@ class EventBatchGoldenFixtureTest {
         )
         val snapshot = NativeSocialSnapshot(
             playerRelationship = beloved,
-            specialRelations = mapOf(
-                HeroId("hero_beloved") to SpecialRelationType.BELOVED,
-                HeroId("hero_affair") to SpecialRelationType.LOVER,
+            bonds = NativeBondSnapshot(
+                romance = mapOf(
+                    HeroId("hero_beloved") to BondType.BELOVED,
+                    HeroId("hero_affair") to BondType.LOVER,
+                ),
             ),
         )
         val encodedBeloved = ContractJsonPretty.encodeToString(snapshot)
@@ -131,9 +135,13 @@ class EventBatchGoldenFixtureTest {
                                     total = 75,
                                 ),
                                 outgoingLevels = emptyMap(),
-                                specialRelations = mapOf(
-                                    HeroId("hero_child") to SpecialRelationType.CHILD,
-                                    HeroId("hero_liubei") to SpecialRelationType.SWORN_BOND,
+                                bonds = NativeBondSnapshot(
+                                    sworn = setOf(HeroId("hero_liubei")),
+                                    romance = emptyMap(),
+                                    spouse = emptySet(),
+                                ),
+                                liveFamily = NativeFamilySnapshot(
+                                    children = setOf(HeroId("hero_child")),
                                 ),
                             ),
                             historicalAffinity = mapOf(HeroId("hero_liubei") to 8),
@@ -153,10 +161,13 @@ class EventBatchGoldenFixtureTest {
                             name = "Zhang He",
                             nativeSocial = NativeSocialSnapshot(
                                 outgoingLevels = emptyMap(),
-                                specialRelations = mapOf(
-                                    HeroId("hero_zhangxiong") to SpecialRelationType.CHILD,
-                                    HeroId("hero_lover") to SpecialRelationType.LOVER,
-                                    HeroId("hero_spouse") to SpecialRelationType.SPOUSE,
+                                bonds = NativeBondSnapshot(
+                                    sworn = emptySet(),
+                                    romance = mapOf(HeroId("hero_lover") to BondType.LOVER),
+                                    spouse = setOf(HeroId("hero_spouse")),
+                                ),
+                                liveFamily = NativeFamilySnapshot(
+                                    children = setOf(HeroId("hero_zhangxiong")),
                                 ),
                             ),
                         ),
@@ -199,6 +210,54 @@ class EventBatchGoldenFixtureTest {
             actual = sample,
             encode = { ContractJsonPretty.encodeToString(it) },
             decode = { ContractJsonPretty.decodeFromString<BridgeSendEventsRequest>(it) },
+        )
+    }
+
+    @Test
+    fun nativeBondSlotsCoverFullPartialEmptyAndZero() {
+        val samples = listOf(
+            NativeSocialSnapshot(
+                outgoingLevels = mapOf(HeroId("hero_zero") to NativeRelationLevel(RelationLevel.UNACQUAINTED)),
+                bonds = NativeBondSnapshot(
+                    sworn = setOf(HeroId("hero_sworn")),
+                    romance = mapOf(
+                        HeroId("hero_beloved") to BondType.BELOVED,
+                        HeroId("hero_lover") to BondType.LOVER,
+                    ),
+                    spouse = setOf(HeroId("hero_spouse")),
+                ),
+            ),
+            NativeSocialSnapshot(
+                bonds = NativeBondSnapshot(
+                    romance = mapOf(HeroId("hero_beloved") to BondType.BELOVED),
+                    spouse = emptySet(),
+                ),
+            ),
+            NativeSocialSnapshot(
+                bonds = NativeBondSnapshot(
+                    sworn = setOf(HeroId("hero_sworn")),
+                    spouse = emptySet(),
+                ),
+            ),
+            NativeSocialSnapshot(
+                bonds = NativeBondSnapshot(
+                    sworn = emptySet(),
+                    romance = emptyMap(),
+                ),
+            ),
+            NativeSocialSnapshot(
+                bonds = NativeBondSnapshot(
+                    sworn = emptySet(),
+                    romance = emptyMap(),
+                    spouse = emptySet(),
+                ),
+            ),
+        )
+        assertMatchesGoldenFixture(
+            fileName = "native-bond-slots.json",
+            actual = samples,
+            encode = { ContractJsonPretty.encodeToString(it) },
+            decode = { ContractJsonPretty.decodeFromString<List<NativeSocialSnapshot>>(it) },
         )
     }
 

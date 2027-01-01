@@ -8,5 +8,5 @@ package io.github.hvtklab.heroai.contract.session
  * clients omitting `schemaVersion` are rejected rather than silently upgraded.
  */
 object ContractProtocol {
-    const val VERSION: Int = 2
+    const val VERSION: Int = 3
 }

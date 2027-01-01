@@ -7,9 +7,9 @@
 
 ## 2. Contract v3 DTOs, API & Fixtures
 
-- [ ] Add `NativeBondSnapshot`, update `NativeSocialSnapshot`, retire `SpecialRelationType`, clean `BondType`, update `SocialRelationshipDto`, bump `ContractProtocol.VERSION = 3`.
-- [ ] Regenerate `api/contract.api` and golden fixtures (covering full, partial-slot, empty, zero, no legacy keys).
-- [ ] Pass `.\gradlew.bat apiCheck jvmTest compileKotlinWasmJs`.
+- [x] Add `NativeBondSnapshot`, update `NativeSocialSnapshot`, retire `SpecialRelationType`, clean `BondType`, update `SocialRelationshipDto`, bump `ContractProtocol.VERSION = 3`.
+- [x] Regenerate `api/contract.api` and golden fixtures (covering full, partial-slot, empty, zero, no legacy keys).
+- [x] Pass `.\gradlew.bat apiCheck jvmTest compileKotlinWasmJs`.
 
 ## 3. Server Shared Diff & Coverage Engine
 

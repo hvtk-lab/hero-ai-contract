@@ -16,7 +16,7 @@ import io.github.hvtklab.heroai.contract.social.model.BondType
 import io.github.hvtklab.heroai.contract.social.model.HeroPair
 import io.github.hvtklab.heroai.contract.social.model.RelationLevel
 import io.github.hvtklab.heroai.contract.social.model.SiblingRole
-import io.github.hvtklab.heroai.contract.social.model.SpecialRelationType
+import io.github.hvtklab.heroai.contract.social.observation.NativeBondSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeFamilySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeScenarioProfileSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeSocialSnapshot
@@ -36,8 +36,14 @@ class ProposalEligibilityGoldenFixtureTest {
                             HeroId("anchor-A"),
                             "A",
                             nativeSocial = NativeSocialSnapshot(
-                                specialRelations = mapOf(HeroId("anchor-D") to SpecialRelationType.BROTHER),
-                                mutableBonds = mapOf(HeroId("anchor-D") to setOf(BondType.SWORN_BOND)),
+                                bonds = NativeBondSnapshot(
+                                    sworn = setOf(HeroId("anchor-D")),
+                                    romance = emptyMap(),
+                                    spouse = emptySet(),
+                                ),
+                                liveFamily = NativeFamilySnapshot(
+                                    siblings = mapOf(HeroId("anchor-D") to SiblingRole.BROTHER),
+                                ),
                             ),
                         ),
                         HeroSnapshot(HeroId("anchor-R"), "R"),

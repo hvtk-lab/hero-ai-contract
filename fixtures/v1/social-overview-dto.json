@@ -32,7 +32,37 @@
                 "gratitude": 0,
                 "approval": 0
             },
+            "familyFacts": [],
             "relationLevel": "GRUDGE"
+        },
+        {
+            "heroA": {
+                "heroId": "hero_liubei",
+                "name": "Liu Bei",
+                "factionId": "faction_shu"
+            },
+            "heroB": {
+                "heroId": "hero_guanyu",
+                "name": "Guan Yu",
+                "factionId": "faction_shu"
+            },
+            "metrics": {
+                "favor": 1200,
+                "respect": 300,
+                "gratitude": 200,
+                "approval": 100
+            },
+            "bond": "SWORN_BOND",
+            "familyFacts": [
+                {
+                    "category": "FAMILY",
+                    "code": "BROTHER",
+                    "source": "LIVE",
+                    "status": "ACTIVE"
+                }
+            ],
+            "relationStage": "GOOD_BROTHER",
+            "relationLevel": "KINDRED"
         }
     ],
     "recentEvents": [
