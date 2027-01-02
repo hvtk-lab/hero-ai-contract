@@ -11,7 +11,7 @@
 - **D7:** Protocol v3 minor (`3.1.0`): trailing `DayTickEvent.heroIdentities: NativeHeroIdentitySnapshot? = null` is wire-compatible with `ContractJson` (`explicitNulls = false`, `ignoreUnknownKeys = true`). Missing/null means unavailable read (preserves prior aliases); `{ "replacements": {} }` means confirmed empty after world readiness; structurally invalid payload (missing `replacements` or blank IDs) is rejected before persistence.
 - **D8:** Resolves F2 (false `DECEASED` status from historical ID when runtime ID is alive) and metadata-gap gender labels (falls back to verified historical metadata for the same hero when non-conflicting).
 
-## Anomaly Quarantine
+## Anomaly Quarantine & Write Guards (R1–R4)
 
 `HeroIdentityResolver` deterministically quarantines (independent of map/roster iteration order) any alias entry exhibiting:
 - Self-mapping (`a -> a`)
@@ -19,5 +19,10 @@
 - Chain (`a -> b -> c`)
 - Duplicate runtime target (`a -> x`, `b -> x`)
 - Duplicate historical source (`a -> x`, `a -> y`)
+- Both endpoints simultaneously active (`BOTH_ENDPOINTS_ACTIVE`), evaluated from one unified cutoff `ACTIVE` hero set across Lookup, DayTick, Reply, Overview, and Crush APIs (R1).
 
-Quarantined pairs remain isolated (valid entries in the same snapshot continue working), emit DEBUG diagnostics outside the domain resolver, and defer automatic destructive/write actions on affected pairs.
+Quarantined pairs remain isolated (valid entries in the same snapshot continue working), emit DEBUG diagnostics outside the domain resolver, and defer automatic destructive/write actions (kinship repairs, proposals, and new Crush marks; exact-ID unmark remains allowed without touching other IDs, R4).
+
+When `hero_identity_coverage` at cutoff is `UNAVAILABLE`, observed aliases remain active for read paths (Lookup) while mutating kinship repairs that depend on direct or intermediate aliases are deferred until confirmed `PRESENT` again; independent unaliased repairs are unaffected (R2). On Bridge, `RepairSnapshotId` binds the session ID to a deterministic hash of normalized live identities (stable across midnight when aliases are unchanged) and `BondRepairVerifier.CheckIdentityFence` re-verifies live identities, conflicts, and target liveness immediately before any native write—stopping with `SUPERSEDED` and zero writes on mismatch.
+
+When a runtime hero ID is absent from `hero_directory` at cutoff, `WorldContextLoader.mergeDirectory` falls back only to the historical display name with `LookupPartnerStatus.NOT_IN_PLAY` and never copies historical `DECEASED` or `ACTIVE` status (R3).
