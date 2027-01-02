@@ -32,4 +32,30 @@ data class DayTickEvent(
     val repairSnapshotId: String? = null,
     /** Verified native historical-to-runtime hero identity replacements (`FDJBDOAONLG.GNHKEFIMIMC`, M2 F1). */
     val heroIdentities: NativeHeroIdentitySnapshot? = null,
-) : BridgeEvent
+    /**
+     * Raw hero IDs observed as native `Death` while `birthYear > gameYear` in this capture (M2 F2a, D23).
+     *
+     * - `null` (or omitted): unavailable coverage (including legacy Bridge peers); never clears prior D23 flags.
+     * - `emptySet()`: confirmed capture with zero pre-birth deaths observed this tick; never clears prior D23 flags.
+     * - Non-empty: must be disjoint from [deceasedHeroIds] and active [heroes].
+     */
+    val preBirthDeathHeroIds: Set<HeroId>? = null,
+) : BridgeEvent {
+    init {
+        if (preBirthDeathHeroIds != null) {
+            if (deceasedHeroIds != null) {
+                val deceasedOverlap = deceasedHeroIds.intersect(preBirthDeathHeroIds)
+                require(deceasedOverlap.isEmpty()) {
+                    "deceasedHeroIds and preBirthDeathHeroIds must be disjoint: $deceasedOverlap"
+                }
+            }
+            if (heroes.isNotEmpty() && preBirthDeathHeroIds.isNotEmpty()) {
+                val activeIds = heroes.mapTo(HashSet(heroes.size)) { it.heroId }
+                val activeOverlap = activeIds.intersect(preBirthDeathHeroIds)
+                require(activeOverlap.isEmpty()) {
+                    "heroes and preBirthDeathHeroIds must be disjoint: $activeOverlap"
+                }
+            }
+        }
+    }
+}
