@@ -4,13 +4,25 @@
 
 ## Where to stop now
 
-**Pause broad planning after 0B.3, before D213.** Deliver [Milestone 2 · Relationship Graph Foundation](https://github.com/hvtk-lab/hero-ai-contract/milestone/2) first (see its [0C Technical Seam](engineering/seams/milestone-2-relationship-graph.md)). Players should see supported family and service ties and avoid proposals ruled out by those relationships. Follow the [December Workshop updates](https://steamcommunity.com/workshop/filedetails/discussion/3855394991/563676326119117436/) and the [kinship and clan decisions](architecture/relationships/README.md#kinship-marriage-and-lineage).
+[Milestone 2](https://github.com/hvtk-lab/hero-ai-contract/milestone/2) closed with [Workshop 1.5.0](../openspec/feature-map.md#workshop-150). Review [player feedback](https://steamcommunity.com/workshop/filedetails/discussion/3855394991/563676326119117436/) alongside the [technical seam](engineering/seams/milestone-2-relationship-graph.md).
 
-**Start with [#65](https://github.com/hvtk-lab/hero-ai-contract/issues/65).** Trace one parent and child from capture to ingestion, then replay a partial observation. Verify that an unavailable source cannot erase the known relationship. Extend that evidence to family paths, clan leadership, households and retainer service. Use the results in existing proposal checks and Social Lookup. A missing clan label alone cannot establish a departure.
-
-**After the kinship release**, review player feedback and use it to scope the **Player Act Intervention System**. [Rival challenges and crush marking (#32)](https://github.com/hvtk-lab/hero-ai-contract/issues/32) belong within that system, outside Milestone 2. Keep the [released rival choice and future challenge](vision/social-simulation.md#challenges-and-disputes) distinct. The same design should later support opportunities to protect family or close friends.
+**Resume 0B.4 at [D213](architecture/domain-overview.md#phase-0b-decision-index).** Which transitions between advice, an order and completed work need confirmation? Trace an NPC activity to its outcome without player input first. Then identify where a player could learn of it and still influence it. Use [rival challenges (#32)](https://github.com/hvtk-lab/hero-ai-contract/issues/32) as a test case. Keep the [released rival choice and proposed challenge](vision/social-simulation.md#challenges-and-disputes) distinct.
 
 **Every activity we design from D213 onward should explicitly address player intervention.** Apply the [activity questions](architecture/activities/README.md#player-intervention) even when the player cannot intervene. Explain why and what the player can still learn or do.
+
+## Learning from experience across phases
+
+Follow [Level 3 campaign adaptation](vision/autonomous-decision-making.md#learning-from-campaign-experience) without machine learning or training. These are questions to revisit as needed. No algorithm or release scope is settled here.
+
+| Phase | Question to discuss |
+|---|---|
+| 0B.4 · Activities | Where can an attempt fail, be refused or be interrupted? Compare state machines and behavior trees for one concrete activity. |
+| 0B.5 · Development | How can a hero [learn the wrong lesson](vision/autonomous-decision-making.md#heroes-can-learn-the-wrong-lesson) from failure or lucky success? Trace confidence, trust and actual skill separately through correction and rewind. |
+| 0B.6 · Agency | Under [bounded rationality](vision/autonomous-decision-making.md#bounded-rationality), which options does a hero miss, misunderstand or knowingly decline? Compare beliefs, desires and intentions (BDI) with utility scoring for choices that include waiting. |
+| 0B.7 · Intervention | What can each participant discover in time? Who may advise, resist or redirect the action? |
+| 0B.8 · Planning | How do time, evidence and competence limit the plans a hero considers? When do goals justify search (GOAP) or hierarchical task decomposition (HTN)? |
+| 0B.9 · Simulation | How do agents compete for resources with different knowledge? Measure bounded reconsideration, CPU, memory, storage and replay on modest hardware. |
+| 0B.10 · Native integration | What can the game confirm about an attempt, its outcome and who could observe it? |
 
 ## When to switch from planning to delivery
 

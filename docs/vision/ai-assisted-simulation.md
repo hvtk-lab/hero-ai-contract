@@ -6,6 +6,8 @@ plan and explain the request in a voice the player recognizes. These
 [consequences](deliberation.md) should survive a change of model or a
 campaign played entirely offline.
 
+[Learning from campaign experience](autonomous-decision-making.md#learning-from-campaign-experience) belongs to the offline simulation. The optional ideas below remain separate research questions. Hero judgment, memory and development must work with all assistance disabled.
+
 ## Where assistance could help
 
 - **Preparation.** Draft character profiles from the game's writing and
