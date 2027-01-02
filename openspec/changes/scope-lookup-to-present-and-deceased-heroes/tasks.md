@@ -1,8 +1,9 @@
-## 1. Server Visibility & Regressions (`a0ef6ea`)
+## 1. Server Visibility & Regressions (`a0ef6ea` → `e97fd15`)
 
-- [x] Gate `SocialLookupProjector` and direct `SocialOverviewService.journal` queries through `SocialLookupProjector.isLookupVisibleStatus` (`ACTIVE` or `DECEASED` only when lifecycle directory is populated), preserving full internal family graph and shared-child protection.
+- [x] Gate `SocialLookupProjector`, direct `SocialOverviewService.journal` queries, and `SocialOverviewService.overview` (Dashboard, limit 50 after visibility) unconditionally through `SocialLookupProjector.isLookupVisibleStatus` (`ACTIVE` or `DECEASED` only, even when directory is empty, L-R2/L-R3), preserving full internal family graph and shared-child protection.
+- [x] Lock Crush writes (`setCrush(true)` and `journal().canMarkCrush`) to `ACTIVE` targets via `SocialLookupProjector.isCrushMarkableStatus` (HTTP `400 cannot_crush_target`, zero DB writes for hidden/`DECEASED`/unknown IDs), filter returned `isCrush`/`crushHeroIds` to visible heroes, and keep `setCrush(false)` able to remove legacy marks cleanly (L-R1).
 - [x] Update `reviewR3` to assert internal `NOT_IN_PLAY` directory status with zero emitted Lookup rows until runtime hero becomes `ACTIVE` or `DECEASED`.
-- [x] Add `HeroLifecycleVisibilityTest` (`L01–L09`) and verify full Server suite (`318` discovered, `314` passed, `4` opt-in benchmarks skipped, `0` failed, `0` errors) + Windows ZIP `scripts/smoke.py`.
+- [x] Add `HeroLifecycleVisibilityTest` (`L01–L09`, `lr1`, `lr3`, `lr2`, and positive controls) + HTTP route test and verify full Server suite from fresh XML (**`discovered=322, passed=318, skipped=4` (opt-in benchmarks), `failures=0, errors=0`**).
 
 ## 2. Bridge UI & Companion (`da34b4b`, Companion `feat/resolve-native-hero-identities`)
 
