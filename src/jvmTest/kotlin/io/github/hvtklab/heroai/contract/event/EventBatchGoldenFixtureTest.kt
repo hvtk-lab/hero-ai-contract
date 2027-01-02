@@ -305,6 +305,35 @@ class EventBatchGoldenFixtureTest {
         val legacyJson = """{"type":"day_tick","date":{"year":195,"month":5,"day":27},"heroes":[]}"""
         val decodedLegacy = ContractJsonPretty.decodeFromString<BridgeEvent>(legacyJson) as DayTickEvent
         kotlin.test.assertEquals(null, decodedLegacy.deceasedHeroIds)
+        kotlin.test.assertEquals(null, decodedLegacy.preBirthDeathHeroIds)
+    }
+
+    @Test
+    fun preBirthDeathHeroIdsMatchGoldenFixture() {
+        val sample = linkedMapOf<String, BridgeEvent>(
+            "guanduCaoCao" to DayTickEvent(
+                date = GameDate(year = 200, month = 6, day = 14),
+                heroes = emptyList(),
+                deceasedHeroIds = setOf(HeroId("WJ10136"), HeroId("WJ10819")),
+                preBirthDeathHeroIds = setOf(HeroId("WJ1005215"), HeroId("WJ1000115"), HeroId("WJ1014415")),
+            ),
+            "confirmedEmpty" to DayTickEvent(
+                date = GameDate(year = 200, month = 6, day = 14),
+                heroes = emptyList(),
+                deceasedHeroIds = emptySet(),
+                preBirthDeathHeroIds = emptySet(),
+            ),
+            "omittedLegacy" to DayTickEvent(
+                date = GameDate(year = 200, month = 6, day = 14),
+                heroes = emptyList(),
+            ),
+        )
+        assertMatchesGoldenFixture(
+            fileName = "pre-birth-death-hero-ids.json",
+            actual = sample,
+            encode = { ContractJsonPretty.encodeToString(it) },
+            decode = { ContractJsonPretty.decodeFromString<Map<String, BridgeEvent>>(it) },
+        )
     }
 
     @Test

@@ -1,0 +1,19 @@
+# Design: Scope Lookup to Present and Deceased Heroes (D9–D25)
+
+Technical seam: [milestone-2-relationship-graph.md](../../../docs/engineering/seams/milestone-2-relationship-graph.md).
+Related identity resolution design: `resolve-native-hero-identities` (D8).
+
+## Decisions
+
+- **D9:** Remove `Not in play` from Lookup rows, filters, counts, pages, icons, legend, Details status tags, and guide copy. Only `You` and `Deceased` (`†`) status indicators remain.
+- **D10:** Separate campaign lifecycle state (`ALIVE` / `DECEASED` / `UNKNOWN`), Lookup visibility (`ACTIVE` or `DECEASED` only), and per-action gameplay eligibility.
+- **D11:** Keep `UNKNOWN` (`NOT_IN_PLAY` / absent) nodes and raw evidence inside `PreparedFamilyEvidence.graph` so shared ancestors, shared-child protection, proposal eligibility, Crush, and rewind remain exact without leaking hidden ancestor names or IDs.
+- **D12:** Present children captured by native `heroes` (`ACTIVE`) appear as living heroes in Lookup without granting simulation or proposal eligibility beyond existing rules.
+- **D13–D15:** Keep Protocol v3 wire-compatible. Preserve `LookupPartnerStatus.NOT_IN_PLAY` in the wire enum and internal `hero_directory`, never emit it in new Lookup rows, and defensively filter legacy `NOT_IN_PLAY` rows in `LookupDetailFormatter.VisibleConnections`. Supersedes the earlier R3 API expectation of emitting a `NOT_IN_PLAY` row for absent runtime heroes (internal directory stays `NOT_IN_PLAY`; Lookup hides the row until confirmed `ACTIVE` or `DECEASED`).
+- **D16, D21–D25 (F2a — Pre-Birth Death Suppression):**
+  - Wire: Add optional trailing `preBirthDeathHeroIds: Set<HeroId>? = null` to `DayTickEvent` (Protocol v3 additive; `null`/omitted = unavailable coverage, `emptySet()` = confirmed read with zero new pre-birth deaths). Reject blank IDs and any overlap with `deceasedHeroIds` or active `heroes` before persistence (legacy `heroes ∩ deceasedHeroIds` remains allowed with active winning).
+  - Bridge: Classify native `Death` records with `birthYear > gameYear` (positive native `BirthYear`, exact-ID metadata fallback) once per capture in `WorldLifecycleCoordinator`, excluding active heroes from both sets and keeping `BondRepairVerifier` fencing strict.
+  - Server: Bump Room `14 → 15` (`AutoMigration`) adding `pre_birth_death` (`INTEGER NOT NULL DEFAULT 0`) to `hero_directory`. Persist per `(campaign_key, hero_id, observed_day)` with cutoff/rewind (`is_reverted = 0`) semantics. Reaching `birthYear` never auto-unblocks; only genuine `ACTIVE` observation of the same raw ID (or rewind before the flag) clears `pre_birth_death`. Resolve effective `deceasedHeroIds` inside `ReconciliationOrchestrator` before loader and all simulation/reconciliation consumers so suppressed IDs neither appear as `DECEASED` nor trigger `PARTNER_DIED`. Stale `DECEASED` rows in legacy v14 DBs are healed by appending a `NOT_IN_PLAY` (`pre_birth_death = 1`) row on a covered tick (limitation: campaigns first upgraded after `birthYear` without prior pre-birth evidence cannot retroactively infer D23 from plain `Death`).
+- **D17 / D8 (F3 — Gender Label Fallback):** Merge runtime gender with confirmed, non-conflicting historical metadata via `HeroIdentityNormalizer` in Bridge Core for UI labels only (never overwrite known runtime gender, never infer male from `female == false`, never mutate `HeroSnapshot.Gender` sent to Server).
+- **D18–D19 (F4–F5 — Compact Relation Column):** Remove `· +N` secondary-role suffix from `FormatRelationColumn` and split compact Relation labels (`FIRST_COUSIN` → `Cousin`, lineage/source/secondary roles in Details) while preserving Full/Half, gender, hostility, level, filter, and sort semantics.
+- **D20 (F6 — Extended-Kin Score Floor Preservation):** Lock existing seeder (`HistoricalRelationSeeder`) and repair (`KinshipBondReconciler`) separation via Server regression tests (`R01–R04`) without altering scores, thresholds, or marriage repair scope.

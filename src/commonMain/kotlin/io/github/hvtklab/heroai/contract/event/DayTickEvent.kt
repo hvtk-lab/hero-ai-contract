@@ -5,6 +5,7 @@ import io.github.hvtklab.heroai.contract.common.id.ClanId
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeClanSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeHeroIdentitySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeHouseholdSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeScenarioProfileSnapshot
 import kotlinx.serialization.SerialName
@@ -29,4 +30,32 @@ data class DayTickEvent(
     val scenarioProfile: NativeScenarioProfileSnapshot? = null,
     /** Opaque Bridge capture identity. Absent on older peers, which cannot authorize a native repair. */
     val repairSnapshotId: String? = null,
-) : BridgeEvent
+    /** Verified native historical-to-runtime hero identity replacements (`FDJBDOAONLG.GNHKEFIMIMC`, M2 F1). */
+    val heroIdentities: NativeHeroIdentitySnapshot? = null,
+    /**
+     * Raw hero IDs observed as native `Death` while `birthYear > gameYear` in this capture (M2 F2a, D23).
+     *
+     * - `null` (or omitted): unavailable coverage (including legacy Bridge peers); never clears prior D23 flags.
+     * - `emptySet()`: confirmed capture with zero pre-birth deaths observed this tick; never clears prior D23 flags.
+     * - Non-empty: must be disjoint from [deceasedHeroIds] and active [heroes].
+     */
+    val preBirthDeathHeroIds: Set<HeroId>? = null,
+) : BridgeEvent {
+    init {
+        if (preBirthDeathHeroIds != null) {
+            if (deceasedHeroIds != null) {
+                val deceasedOverlap = deceasedHeroIds.intersect(preBirthDeathHeroIds)
+                require(deceasedOverlap.isEmpty()) {
+                    "deceasedHeroIds and preBirthDeathHeroIds must be disjoint: $deceasedOverlap"
+                }
+            }
+            if (heroes.isNotEmpty() && preBirthDeathHeroIds.isNotEmpty()) {
+                val activeIds = heroes.mapTo(HashSet(heroes.size)) { it.heroId }
+                val activeOverlap = activeIds.intersect(preBirthDeathHeroIds)
+                require(activeOverlap.isEmpty()) {
+                    "heroes and preBirthDeathHeroIds must be disjoint: $activeOverlap"
+                }
+            }
+        }
+    }
+}

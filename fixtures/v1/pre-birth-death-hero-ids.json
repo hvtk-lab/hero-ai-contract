@@ -1,0 +1,40 @@
+{
+    "guanduCaoCao": {
+        "type": "day_tick",
+        "date": {
+            "year": 200,
+            "month": 6,
+            "day": 14
+        },
+        "heroes": [],
+        "deceasedHeroIds": [
+            "WJ10136",
+            "WJ10819"
+        ],
+        "preBirthDeathHeroIds": [
+            "WJ1005215",
+            "WJ1000115",
+            "WJ1014415"
+        ]
+    },
+    "confirmedEmpty": {
+        "type": "day_tick",
+        "date": {
+            "year": 200,
+            "month": 6,
+            "day": 14
+        },
+        "heroes": [],
+        "deceasedHeroIds": [],
+        "preBirthDeathHeroIds": []
+    },
+    "omittedLegacy": {
+        "type": "day_tick",
+        "date": {
+            "year": 200,
+            "month": 6,
+            "day": 14
+        },
+        "heroes": []
+    }
+}
