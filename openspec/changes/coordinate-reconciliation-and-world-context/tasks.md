@@ -107,11 +107,39 @@ Final graph diagnostics record one preparation per DayTick and Lookup and zero o
 
 - [x] The Windows ZIP built against the sibling Contract and passed readiness, session sync, Protocol v3 DayTick, Lookup, replay, journal and clean host-pipe shutdown. Artifact `build/distributions/hero-ai-server-0.1.0-world-review.zip`. Smoke log `build/review-findings-after/windows-smoke.txt`.
 - [x] OpenSpec strict validation, the seam checker and both repositories' diff checks pass.
-- [ ] The published Contract 3.0.0 suite and package are blocked at dependency resolution. Gradle received no GitHub Packages username. See `build/review-findings-after/published-contract.txt`.
+- [ ] The published Contract 3.0.0 suite and package are blocked at dependency resolution. Gradle failed with `PKIX path building failed` (`certificate_unknown`) when contacting `https://maven.pkg.github.com/hvtk-lab/hero-ai-contract` (host clock `2027-01-02` / JDK truststore).
 - [ ] Attach evidence to the Server PR and have Nero Nguyen check old and new Steam saves before closing Milestone 2. Retention remains tracked by Server #67.
+
+## R1 & R2 pre-merge remediation (Server `dc3d7ce`)
+
+- [x] **R1 (`c7ac5e1`)**: Reject legacy `POST /api/v1/session/sync` omitting `sessionEpoch` once an epoch-backed session is active by checking `BridgeSessionDao.requireNoActiveSession` inside the writer transaction before rewind calculation or campaign mutation (shared with `GameEventProcessor`). Reproduced red on `1a1e627` (`ServerRoutesTest.r1_1_legacySyncMissingEpochIsRejectedAndReplayPreservesSwornBond` returned HTTP 200 with `rewoundFromDay=70757` and `session_rewind`); passes after fix with HTTP 409 `session_required` (`currentEpoch=1`), replay HTTP 202 preserving partner B and bond, and sequence 2 processing cleanly. `SessionEpochGuardTest` covers R1.2 (same/earlier/later day, same/different campaign, zero table/proof/journal mutation), R1.3 (legacy allowed before epoch, blocked after upgrade, same-epoch replay preserves proof, epoch 2 rewinds and accepts sequence 1), and R1.4 (rewind rollback + retry, two-writer commit visibility).
+- [x] **R1.5 (`903c995`, `dc3d7ce`)**: Apply the same `requireNoActiveSession` guard to `CommandQueueService.poll` and `CommandQueueService.ack` so legacy poll/ACK cannot access or mutate an epoch-backed queue or finish bond repairs (`ServerRoutesTest.r1_5_legacyPollAndAckBlockedWhenEpochActiveAndAllowedBeforeEpoch`), while keeping legacy paths working before any epoch exists.
+- [x] **R2 (`902c000`)**: Add `BondEvidenceDao.findEdgesByHeroAt` using two indexed `UNION` branches (`owner_id = :heroId` and `target_id = :heroId`) on existing Room v13 indices for `WorldContextLoader.lookup` and `hasBlockingCrushBond`, make `SnapshotWorldContext` bond-edge indexing lazy, and reuse `SocialLookupProjector`'s clan index instead of re-grouping all organization affiliations per Lookup. `LookupBondEvidenceOptimizationTest` verifies `EXPLAIN QUERY PLAN` index usage, full DTO and `canMarkCrush` parity across directional/unclassified/ended/reverted/future/rewind/multi-campaign cases (R2.2), and constant row count and SQL read count with 500 added unrelated NPC bond edges (R2.3).
+- [x] **Full sibling-Contract suite & Windows ZIP smoke**: 300 tests pass (4 opt-in benchmark tests skipped, 0 failures) on `dc3d7ce`; packaged Windows ZIP `scripts/smoke.py` passes `/ready` (`protocolVersion=3`), DayTick v3 ingest, R1.1 legacy-sync `409 session_required` (`currentEpoch=1`), replay `202` preserving partner B in Lookup, valid sequence 2, and clean stdin-EOF shutdown.
+
+### R2 paired benchmark results (`884fe24` vs `902c000`, JDK 21, `-Xmx128m`, WARN)
+
+Three alternating pairs (20 warm-up + 100 measured samples each), raw XML saved in Server `build/world-benchmarks/r2-paired/`. Every workload passes the p95 gate (`>10%` AND `>2 ms` regression), 600-hero Lookup mean stays well under 250 ms (`9.694 ms` family-clan, `8.357 ms` social), and 1,200-hero runs complete without OOM (heap pool peaks `37.3 MiB` social, `39.1 MiB` family-clan; Lookup SQL `18` statements / `12` reads / `0` repeats).
+
+| Scope | Fixture | Heroes | Workload | Base p50 | Final p50 | Base p95 | Final p95 | p95 delta | Gate |
+|---|---|---:|---|---:|---:|---:|---:|---:|---|
+| Full suite | family-clan | 600 | lookup | 9.343 | 8.796 | 16.208 | 15.417 | -0.791 ms (-4.9%) | PASS |
+| Full suite | family-clan | 600 | regular | 15.067 | 14.028 | 30.213 | 20.011 | -10.202 ms (-33.8%) | PASS |
+| Full suite | family-clan | 600 | monthly | 15.223 | 13.997 | 27.350 | 22.049 | -5.301 ms (-19.4%) | PASS |
+| Full suite | family-clan | 1200 | lookup | 12.660 | 12.620 | 14.994 | 15.071 | +0.077 ms (+0.5%) | PASS |
+| Full suite | family-clan | 1200 | regular | 20.993 | 20.411 | 22.966 | 23.010 | +0.044 ms (+0.2%) | PASS |
+| Full suite | family-clan | 1200 | monthly | 20.890 | 20.680 | 23.923 | 23.748 | -0.175 ms (-0.7%) | PASS |
+| Full suite | social | 600 | lookup | 8.451 | 8.195 | 10.432 | 9.729 | -0.703 ms (-6.7%) | PASS |
+| Full suite | social | 600 | regular | 26.687 | 20.666 | 30.472 | 23.658 | -6.814 ms (-22.4%) | PASS |
+| Full suite | social | 600 | monthly | 27.180 | 21.391 | 30.556 | 26.224 | -4.332 ms (-14.2%) | PASS |
+| Full suite | social | 1200 | lookup | 16.638 | 15.423 | 19.869 | 18.741 | -1.128 ms (-5.7%) | PASS |
+| Full suite | social | 1200 | regular | 54.224 | 41.869 | 71.591 | 65.296 | -6.295 ms (-8.8%) | PASS |
+| Full suite | social | 1200 | monthly | 55.546 | 43.249 | 64.446 | 54.611 | -9.835 ms (-15.3%) | PASS |
+| Isolated | social | 1200 | lookup | 17.173 | 16.491 | 22.559 | 20.590 | -1.969 ms (-8.7%) | PASS |
+| Isolated | social | 600 | monthly | 33.830 | 26.746 | 55.272 | 45.218 | -10.054 ms (-18.2%) | PASS |
 
 ## Handoff
 
-Server `refactor/world-context-and-reconciliation` and Contract `docs/81-world-context-and-reconciliation` start at their merged #81 baselines. D6 is `cf411e1`, R5 is `a70044f`, and D10 is `64b21ca`. Protocol v3 and Room v13 define the release boundary. Verify the published package when Maven read access is available, then review the branch and have Nero Nguyen run the Steam release checks.
+Server `refactor/world-context-and-reconciliation` (`dc3d7ce`) and Contract `docs/81-world-context-and-reconciliation` start at their merged #81 baselines. D6 is `cf411e1`, R5 is `a70044f`, D10 is `64b21ca`, R1 is `c7ac5e1`, R1.5 is `903c995`/`dc3d7ce`, and R2 is `902c000`. Protocol v3 and Room v13 define the release boundary. Verify `-PusePublishedContract=true` against published Contract `3.0.0` in CI or with valid TLS/package access, attach evidence to the Server PR, and have Nero Nguyen verify old and new Steam saves before closing Milestone 2.
 
 The Server checkout holds the full suite report under `build/world-release-suite-final/`, the D10 baseline and refactored XML under `build/world-characterization/`, and the latency and SQL evidence under `build/world-benchmarks/`. Its packaged smoke used `build/distributions/hero-ai-server-0.1.0-world-context.zip`.
