@@ -10,6 +10,14 @@
 
 **Every activity we design from D213 onward should explicitly address player intervention.** Apply the [activity questions](architecture/activities/README.md#player-intervention) even when the player cannot intervene. Explain why and what the player can still learn or do.
 
+## Information access across phases
+
+Use [a hybrid approach by domain](vision/information-and-beliefs.md#information-access-by-domain). **Shared information does not imply shared understanding. Native visibility does not automatically grant in-world knowledge or authority.** Preserve the real-time map and native controls.
+
+- **0B.4 and 0B.6.** For each activity, distinguish routine news, operational reports and private knowledge. Trace when two heroes learn a fact, how they interpret it and why they might choose differently.
+- **0B.7 and 0B.8.** Separate what the player sees from what the character can advise, authorize or carry out. Recheck command and resources when a plan becomes an order and again at dispatch.
+- **0B.9 and 0B.10.** Verify which map details the game exposes and when they change. Decide where shared updates suffice and where delayed or incomplete reports matter. Test a changed garrison count while an older report is still in transit.
+
 ## Learning from experience across phases
 
 Follow [Level 3 campaign adaptation](vision/autonomous-decision-making.md#learning-from-campaign-experience) without machine learning or training. These are questions to revisit as needed. No algorithm or release scope is settled here.

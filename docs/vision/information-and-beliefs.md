@@ -1,14 +1,20 @@
 # Information and beliefs
 
-Start with broad strategic awareness for NPCs. An officer can know which
-faction holds a city and where the major fronts are. Precise enemy orders,
-secret negotiations and private motives need a plausible source. A hero
-may infer a plan from troop movements and still guess wrong.
+## Information access by domain
 
-The [player](player-experience.md) keeps the game's strategic overview.
-Seeing troop numbers on the map does not automatically share them with
-every adviser. The examples below explore how more detailed intelligence
-and delays could develop over time.
+Keep the [player's strategic overview and native controls](player-experience.md). Decide how information travels for each kind of activity. The same city can have a widely known ruler, a garrison count available to a few officers and a commander with a private plan. This hybrid approach needs no extra fog of war on the player's map.
+
+**Shared information does not imply shared understanding.** Two advisers receive the same report of 5,000 defenders. One sees a chance to attack. The other suspects a trap. Both can misjudge the risk and [learn the wrong lesson](autonomous-decision-making.md#heroes-can-learn-the-wrong-lesson) afterward. Keep the report, each interpretation and later corrections separate under [D1–D10](../architecture/foundations/knowledge-and-perspective.md).
+
+**Native visibility does not automatically grant in-world knowledge or authority.** The player may see that count before either adviser receives it. The player's character may have grounds to recommend an attack while someone else holds command. Check [the actor's mandate and jurisdiction](../architecture/relationships/jurisdiction-and-delegation.md) and [control of the troops at dispatch](../architecture/relationships/command-and-handover.md) under D125–D148. Even an authorized commander may lack available troops or time to act.
+
+| Information | How a hero might learn it |
+|---|---|
+| Broad strategic news | Abstract routine news of city ownership or major fronts when the audience and timing are clear. |
+| Operational details | For troop counts, garrison commanders or movements, establish who can inspect a roster, observe the force or receive a report. Preserve the date and uncertainty of an estimate. |
+| Private matters | Motives, secret orders and personal memories stay with their holders. Others can hear a disclosure or infer a motive from conduct and still be wrong. |
+
+These examples guide design. Verify what the game exposes for each activity before deciding who receives which details and how quickly.
 
 ## Follow one report
 
