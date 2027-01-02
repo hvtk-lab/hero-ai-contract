@@ -5,6 +5,7 @@ import io.github.hvtklab.heroai.contract.common.id.ClanId
 import io.github.hvtklab.heroai.contract.common.id.HeroId
 import io.github.hvtklab.heroai.contract.hero.HeroSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeClanSnapshot
+import io.github.hvtklab.heroai.contract.social.observation.NativeHeroIdentitySnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeHouseholdSnapshot
 import io.github.hvtklab.heroai.contract.social.observation.NativeScenarioProfileSnapshot
 import kotlinx.serialization.SerialName
@@ -29,4 +30,6 @@ data class DayTickEvent(
     val scenarioProfile: NativeScenarioProfileSnapshot? = null,
     /** Opaque Bridge capture identity. Absent on older peers, which cannot authorize a native repair. */
     val repairSnapshotId: String? = null,
+    /** Verified native historical-to-runtime hero identity replacements (`FDJBDOAONLG.GNHKEFIMIMC`, M2 F1). */
+    val heroIdentities: NativeHeroIdentitySnapshot? = null,
 ) : BridgeEvent

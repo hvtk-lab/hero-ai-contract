@@ -1,0 +1,51 @@
+{
+  "caoCaoElevenPairs": {
+    "type": "day_tick",
+    "date": { "year": 200, "month": 6, "day": 14 },
+    "heroes": [],
+    "heroIdentities": {
+      "replacements": {
+        "WJ10109": "WJ5",
+        "WJ10112": "WJ9",
+        "WJ1014515": "WJ7",
+        "WJ1015515": "WJ6",
+        "WJ10199": "WJ10",
+        "WJ1029215": "WJ0",
+        "WJ10425": "WJ1",
+        "WJ10644": "WJ3",
+        "WJ10817": "WJ4",
+        "WJ10966": "WJ2",
+        "WJ10968": "WJ8"
+      }
+    }
+  },
+  "maChaoCampaignWj0": {
+    "type": "day_tick",
+    "date": { "year": 200, "month": 6, "day": 14 },
+    "heroes": [],
+    "heroIdentities": {
+      "replacements": {
+        "WJ11049": "WJ0"
+      }
+    }
+  },
+  "confirmedEmpty": {
+    "type": "day_tick",
+    "date": { "year": 200, "month": 6, "day": 14 },
+    "heroes": [],
+    "heroIdentities": {
+      "replacements": {}
+    }
+  },
+  "omittedUnavailable": {
+    "type": "day_tick",
+    "date": { "year": 200, "month": 6, "day": 14 },
+    "heroes": []
+  },
+  "explicitNullUnavailable": {
+    "type": "day_tick",
+    "date": { "year": 200, "month": 6, "day": 14 },
+    "heroes": [],
+    "heroIdentities": null
+  }
+}
