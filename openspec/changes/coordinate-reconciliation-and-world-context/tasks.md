@@ -138,10 +138,21 @@ Three alternating pairs (20 warm-up + 100 measured samples each), raw XML saved 
 | Isolated | social | 1200 | lookup | 17.173 | 16.491 | 22.559 | 20.590 | -1.969 ms (-8.7%) | PASS |
 | Isolated | social | 600 | monthly | 33.830 | 26.746 | 55.272 | 45.218 | -10.054 ms (-18.2%) | PASS |
 
+## Diagnostics separation D1–D4 (Server `e6fc2fe`)
+
+- [x] **D1–D4 (`e6fc2fe`)**: Extracted per-DayTick `ReconciliationDiagnostics` for `native_outgoing_reconcile`, `bond_claim_conflict` (from typed `BondClaimConflict`), `kinship_repair_planned`/`committed`/`queued` (from typed `PlannedKinshipRepair`), `player_crush_reconcile`, `proposal_withdrawn`, `scenario_proof_rejected`, and `reconciliation_stages` stage timing. Removed all `DiagLog`/SLF4J/`summaryLine`/`conflictLogs`/`auditLines` references from the three reconcilers and removed inline log formatting and timing maps from `ReconciliationOrchestrator`. Verified `stageClock` is never read and the planned-repair formatter is never called when DEBUG is disabled; `GameEventProcessor.process` retains the post-commit audit boundary.
+- [x] **Default sibling-Contract suite (`e6fc2fe`)**: XML totals `discovered=306`, `passed=302`, `skipped=4` (opt-in benchmarks), `failures=0`, `errors=0` (keeping the `dc3d7ce` milestone of `300/296/4/0/0`). Added `ReconciliationDiagnosticsTest` (D1.1–D4.5) and updated `SocialBondReconcilerTest` and `Review81R1ToR4RegressionTest` to assert typed `BondClaimConflict` records.
+- [x] **Separate benchmarks (`e6fc2fe`, JDK 21, `-Xmx128m`)**:
+  - `build/world-benchmarks/diagnostics-cleanup/` (WARN, 3 runs): all 12 workloads beat baseline `884fe24` at p95 (`social 1200 lookup` `19.869 → 18.250 ms` `-8.1%`, `social 600 monthly` `30.556 → 24.715 ms` `-19.1%`, `social 1200 monthly` `64.446 → 51.581 ms` `-20.0%`); max heap pool peaks `36.6 MiB` (`social 1200`), `37.9 MiB` (`family-clan 1200`).
+  - `build/world-benchmarks/diagnostics-debug/` (DEBUG + SQL, 1 run): Lookup `18` statements / `12` reads / `0` repeats, `reconciliation_stages=1444`, `kinship_repair_planned=244`, `kinship_repair_queued=240`.
+- [x] **Windows ZIP smoke (`e6fc2fe`)**: `distZip -PbundleWindowsRuntime=true` + `python scripts/smoke.py <launcher>` passed `/ready` (`protocolVersion=3`), DayTick v3, R1.1 legacy sync `409 session_required` (`currentEpoch=1`), replay `202` preserving partner `b`, sequence `2`, and clean stdin-EOF shutdown.
+- [ ] **Published Contract 3.0.0 (`-PusePublishedContract=true`)**: Blocked locally by TLS/PKIX (`certificate_unknown`, host clock `2027-01-02`); run in CI or with valid truststore/credentials before merge.
+- [ ] **Human QA**: Nero Nguyen to compare a repair tick with DEBUG on vs off and check old/new saves on Steam before closing Milestone 2.
+
 ## Handoff
 
 Server `dc3d7ce` verification with the sibling Contract recorded 296 passed and 4 skipped out of 300 tests, with 0 failures and 0 errors. The four opt-in benchmarks ran separately. See the R2 results above and `build/world-benchmarks/r2-paired/` for the raw XML.
 
-Server `refactor/world-context-and-reconciliation` (`dc3d7ce`) and Contract `docs/81-world-context-and-reconciliation` start at their merged #81 baselines. D6 is `cf411e1`, R5 is `a70044f`, D10 is `64b21ca`, R1 is `c7ac5e1`, R1.5 is `903c995`/`dc3d7ce`, and R2 is `902c000`. Protocol v3 and Room v13 define the release boundary. Verify `-PusePublishedContract=true` against published Contract `3.0.0` in CI or with valid TLS/package access, attach evidence to the Server PR, and have Nero Nguyen verify old and new Steam saves before closing Milestone 2.
+Server `refactor/world-context-and-reconciliation` (`e6fc2fe`) and Contract `docs/81-world-context-and-reconciliation` start at their merged #81 baselines. D6 is `cf411e1`, R5 is `a70044f`, D10 is `64b21ca`, R1 is `c7ac5e1`, R1.5 is `903c995`/`dc3d7ce`, R2 is `902c000`, and D1–D4 diagnostics separation is `e6fc2fe`. Protocol v3 and Room v13 define the release boundary. Verify `-PusePublishedContract=true` against published Contract `3.0.0` in CI or with valid TLS/package access, attach evidence to the Server PR, and have Nero Nguyen verify old and new Steam saves before closing Milestone 2.
 
 The Server checkout holds the full suite report under `build/world-release-suite-final/`, the D10 baseline and refactored XML under `build/world-characterization/`, and the latency and SQL evidence under `build/world-benchmarks/`. Its packaged smoke used `build/distributions/hero-ai-server-0.1.0-world-context.zip`.
